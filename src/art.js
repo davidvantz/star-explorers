@@ -34,6 +34,10 @@ function ears(type, c, inner) {
     case 'side': return `<circle cx="17" cy="56" r="11" fill="${c}" ${ln}/><circle cx="83" cy="56" r="11" fill="${c}" ${ln}/>`
       + `<circle cx="17" cy="56" r="5.5" fill="${inner}"/><circle cx="83" cy="56" r="5.5" fill="${inner}"/>`;
     case 'floppy': return `<ellipse cx="21" cy="52" rx="10" ry="20" transform="rotate(18 21 52)" fill="${c}" ${ln}/><ellipse cx="79" cy="52" rx="10" ry="20" transform="rotate(-18 79 52)" fill="${c}" ${ln}/>`;
+    case 'tall': return `<ellipse cx="33" cy="20" rx="7" ry="19" transform="rotate(-18 33 20)" fill="${c}" ${ln}/><ellipse cx="67" cy="20" rx="7" ry="19" transform="rotate(18 67 20)" fill="${c}" ${ln}/>`
+      + `<ellipse cx="33" cy="22" rx="3.2" ry="12" transform="rotate(-18 33 22)" fill="${inner}"/><ellipse cx="67" cy="22" rx="3.2" ry="12" transform="rotate(18 67 22)" fill="${inner}"/>`;
+    case 'bigpoint': return `<path d="M24 46 L10 4 L48 30 Z" fill="${c}" ${ln}/><path d="M76 46 L90 4 L52 30 Z" fill="${c}" ${ln}/>`
+      + `<path d="M26 37 L18 14 L40 30 Z" fill="${inner}"/><path d="M74 37 L82 14 L60 30 Z" fill="${inner}"/>`;
     case 'pig': return `<path d="M24 38 L22 18 L42 28 Z" fill="${c}" ${ln}/><path d="M76 38 L78 18 L58 28 Z" fill="${c}" ${ln}/>`;
     default: return '';
   }
@@ -169,15 +173,125 @@ const DRAW = {
     top: `<path d="M34 28 L26 6 L42 22 Z M66 28 L74 6 L58 22 Z" fill="#fff6e3" ${ln} stroke-width="3"/>`,
     marks: `<path d="M44 20 L50 32 L56 20 Z" fill="#2c8f7e"/>`,
     features: muzzle('#8fe0cf', 69, 17, 11) + eyes(50, 13) + cheeks(60, 23) + `<ellipse cx="44" cy="67" rx="2.2" ry="3" fill="${INK}"/><ellipse cx="56" cy="67" rx="2.2" ry="3" fill="${INK}"/>` + `<path d="M42 75 Q50 80 58 75" ${thin}/>` }),
+
+  /* ---- set 2: remaining animals ---- */
+  shark: () => face({ c: '#6f9fd8', head: 'wide',
+    behind: `<path d="M50 6 Q66 18 66 34 L36 34 Q40 16 50 6 Z" fill="#5a88c2" ${ln}/>`,
+    marks: `<path d="M10 64 Q50 56 90 64 L90 95 L10 95 Z" fill="#eef4ff"/>`,
+    features: eyes(50, 15) + cheeks(60, 27) + `<path d="M30 68 Q50 80 70 68 Z" fill="#fff" ${ln} stroke-width="3"/><path d="M36 69 L39 74 L42 70 M46 71 L49 76 L52 71 M56 70 L59 74 L62 69" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>` }),
+  croc: () => svg(
+    `<circle cx="34" cy="28" r="11" fill="#4f9e4a" ${ln}/><circle cx="66" cy="28" r="11" fill="#4f9e4a" ${ln}/>`
+    + `<path d="M12 56 C12 36 30 30 50 30 C70 30 88 36 88 56 L88 70 C88 84 70 90 50 90 C30 90 12 84 12 70 Z" fill="#5fb85a" ${ln}/>`
+    + `<circle cx="34" cy="27" r="6.5" fill="#fff6c9"/><circle cx="66" cy="27" r="6.5" fill="#fff6c9"/><ellipse cx="34.5" cy="27.5" rx="2" ry="4.5" fill="${INK}"/><ellipse cx="66.5" cy="27.5" rx="2" ry="4.5" fill="${INK}"/>`
+    + `<ellipse cx="42" cy="52" rx="2.4" ry="3" fill="${INK}"/><ellipse cx="58" cy="52" rx="2.4" ry="3" fill="${INK}"/>`
+    + `<path d="M20 70 Q50 80 80 70" ${thin} stroke-width="3.4"/><path d="M28 72 L31 77 L34 73 M44 75 L47 80 L50 75 M56 75 L59 80 L62 74 M70 72 L73 76 L76 71" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`
+    + `<circle cx="36" cy="44" r="3" fill="#4f9e4a"/><circle cx="64" cy="44" r="3" fill="#4f9e4a"/><circle cx="50" cy="40" r="3" fill="#4f9e4a"/>` + cheeks(62, 28)),
+  eagle: () => face({ c: '#ffffff', head: 'tall',
+    marks: `<path d="M10 74 Q50 66 90 74 L90 95 L10 95 Z" fill="#8a5a33"/>`,
+    features: eyes(46, 13) + `<path d="M30 40 L44 43 M70 40 L56 43" ${thin} stroke-width="3"/>` + `<path d="M40 54 Q50 48 60 54 Q60 66 50 72 Q52 64 46 62 Q40 60 40 54 Z" fill="#ffc83d" ${ln} stroke-width="3"/>` + cheeks(56, 22) }),
+  mammoth: () => face({ c: '#9b6a45', ear: 'floppy', earC: '#7d5234',
+    top: `<path d="M38 20 Q44 10 50 18 Q56 8 62 20" ${thin} stroke-width="3.4"/>`,
+    features: eyes(46, 13) + cheeks(56, 22)
+      + `<path d="M32 66 Q22 80 34 88 M68 66 Q78 80 66 88" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M32 66 Q22 80 34 88 M68 66 Q78 80 66 88" fill="none" stroke="#fff6e3" stroke-width="5" stroke-linecap="round"/>`
+      + `<path d="M44 54 Q44 76 52 84 Q60 90 62 82 Q56 80 56 70 L56 54 Q50 50 44 54 Z" fill="#c99a70" ${ln} stroke-width="3"/><path d="M45 62 H55 M46 70 H56" ${thin} stroke-width="1.8" opacity=".5"/>` }),
+  turtle: () => face({ c: '#7ccf6a', head: 'round',
+    behind: `<path d="M14 50 Q14 14 50 12 Q86 14 86 50 Z" fill="#b8863d" ${ln}/><path d="M30 26 L42 20 L58 20 L70 26 M36 40 L50 30 L64 40" ${thin} stroke-width="2.4"/>`,
+    features: eyes(56, 12) + cheeks(67, 21) + `<path d="M42 72 Q50 78 58 72" ${thin}/>` }),
+  ladybug: () => svg(
+    `<path d="M40 14 Q34 4 28 6 M60 14 Q66 4 72 6" ${thin} stroke-width="3"/>`
+    + `<circle cx="50" cy="58" r="36" fill="#ff4d4d" ${ln}/><path d="M50 26 L50 94" ${thin} stroke-width="3"/>`
+    + `<circle cx="32" cy="58" r="6" fill="${INK}"/><circle cx="68" cy="58" r="6" fill="${INK}"/><circle cx="34" cy="78" r="5" fill="${INK}"/><circle cx="66" cy="78" r="5" fill="${INK}"/>`
+    + `<path d="M22 36 Q50 4 78 36 Q50 46 22 36 Z" fill="${INK}"/>`
+    + `<circle cx="40" cy="28" r="4.5" fill="#fff"/><circle cx="60" cy="28" r="4.5" fill="#fff"/><circle cx="41" cy="29" r="2.4" fill="${INK}"/><circle cx="61" cy="29" r="2.4" fill="${INK}"/>`),
+  bee: () => face({ c: '#ffd84d', head: 'round',
+    behind: `<ellipse cx="24" cy="30" rx="14" ry="10" transform="rotate(-30 24 30)" fill="#dff3ff" ${ln} stroke-width="3"/><ellipse cx="76" cy="30" rx="14" ry="10" transform="rotate(30 76 30)" fill="#dff3ff" ${ln} stroke-width="3"/>`,
+    top: `<path d="M42 26 Q38 10 32 10 M58 26 Q62 10 68 10" ${thin} stroke-width="3"/><circle cx="31" cy="10" r="3.6" fill="${INK}"/><circle cx="69" cy="10" r="3.6" fill="${INK}"/>`,
+    marks: `<path d="M10 72 L90 72 L90 82 L10 82 Z M10 36 L90 36 L90 30 L10 30 Z" fill="${INK}"/>`,
+    features: eyes(53, 11) + cheeks(62, 20) + smile(64) }),
+  butterfly: () => svg(
+    `<path d="M48 48 C30 16 8 22 12 40 C14 54 32 56 48 52 Z" fill="#ff9ccf" ${ln} stroke-width="3.4"/><path d="M52 48 C70 16 92 22 88 40 C86 54 68 56 52 52 Z" fill="#ff9ccf" ${ln} stroke-width="3.4"/>`
+    + `<path d="M48 56 C30 58 16 70 22 82 C28 90 42 80 48 62 Z" fill="#8fd3ff" ${ln} stroke-width="3.4"/><path d="M52 56 C70 58 84 70 78 82 C72 90 58 80 52 62 Z" fill="#8fd3ff" ${ln} stroke-width="3.4"/>`
+    + `<circle cx="26" cy="38" r="5" fill="#fff" opacity=".7"/><circle cx="74" cy="38" r="5" fill="#fff" opacity=".7"/>`
+    + `<path d="M46 26 Q40 12 34 12 M54 26 Q60 12 66 12" ${thin} stroke-width="2.6"/>`
+    + `<rect x="42" y="24" width="16" height="62" rx="8" fill="#7a5cff" ${ln} stroke-width="3.4"/>`
+    + `<circle cx="47" cy="36" r="2.4" fill="#fff"/><circle cx="53" cy="36" r="2.4" fill="#fff"/><path d="M46 42 Q50 45 54 42" ${thin} stroke="#fff" stroke-width="2"/>`),
+  crab: () => svg(
+    `<path d="M22 46 Q8 40 12 24 Q18 16 26 22 L22 30 L30 30 Q32 40 22 46 Z" fill="#ff6b4a" ${ln} stroke-width="3.4"/><path d="M78 46 Q92 40 88 24 Q82 16 74 22 L78 30 L70 30 Q68 40 78 46 Z" fill="#ff6b4a" ${ln} stroke-width="3.4"/>`
+    + `<path d="M38 44 L38 28 M62 44 L62 28" ${ln}/><circle cx="38" cy="26" r="7" fill="#fff" ${ln} stroke-width="3"/><circle cx="62" cy="26" r="7" fill="#fff" ${ln} stroke-width="3"/><circle cx="39" cy="27" r="3.4" fill="${INK}"/><circle cx="63" cy="27" r="3.4" fill="${INK}"/>`
+    + `<path d="M18 80 L8 88 M24 84 L18 94 M82 80 L92 88 M76 84 L82 94" ${ln}/>`
+    + `<ellipse cx="50" cy="66" rx="34" ry="24" fill="#ff6b4a" ${ln}/>` + cheeks(68, 20) + `<path d="M42 70 Q50 76 58 70" ${thin}/>`),
+  hedgehog: () => face({ c: '#e8c49c', head: 'round', ear: 'small', earC: '#e8c49c',
+    behind: `<path d="M10 62 L4 44 L16 46 L12 28 L26 32 L26 14 L38 22 L44 6 L52 18 L60 6 L64 22 L76 14 L76 32 L90 28 L84 46 L96 44 L90 62 Z" fill="#7d5a3c" ${ln}/>`,
+    features: eyes(56, 11) + cheeks(66, 20) + `<circle cx="50" cy="66" r="4" fill="#ff7a8a" ${ln} stroke-width="2.4"/>` + `<path d="M44 74 Q50 77 56 74" ${thin}/>` }),
+  snake: () => face({ c: '#6fd37a', head: 'wide',
+    marks: `<path d="M38 30 L44 36 L50 30 L56 36 L62 30 L56 24 L50 30 L44 24 Z" fill="#3fa457"/>`,
+    features: eyes(52, 14) + cheeks(62, 25) + `<path d="M40 68 Q50 74 60 68" ${thin}/>` + `<path d="M50 72 L50 84 M50 84 L45 90 M50 84 L55 90" stroke="#ff4d6d" stroke-width="3" stroke-linecap="round" fill="none"/>` }),
+  parrot: () => face({ c: '#3cc46a', head: 'round',
+    top: `<path d="M42 26 Q40 6 50 4 Q46 16 52 24 Q56 10 66 12 Q58 18 58 28 Z" fill="#ff5a4d" ${ln} stroke-width="3"/>`,
+    marks: `<circle cx="36" cy="52" r="11" fill="#fff6c9"/><circle cx="64" cy="52" r="11" fill="#fff6c9"/>`,
+    features: eyes(52, 14) + `<path d="M40 60 Q50 52 62 60 Q64 74 52 82 Q54 72 48 70 Q40 68 40 60 Z" fill="#ffc83d" ${ln} stroke-width="3"/>` }),
+  octopus: () => svg(
+    `<path d="M20 70 Q12 84 20 90 Q26 82 30 74 M36 76 Q32 92 40 94 Q44 86 44 78 M56 78 Q56 86 60 94 Q68 92 64 76 M70 74 Q74 82 80 90 Q88 84 80 70" fill="#b07cf5" ${ln}/>`
+    + `<path d="M50 10 C76 10 86 32 84 52 C82 70 68 80 50 80 C32 80 18 70 16 52 C14 32 24 10 50 10 Z" fill="#b07cf5" ${ln}/>`
+    + `<circle cx="32" cy="30" r="4" fill="#d6b8ff"/><circle cx="66" cy="24" r="3" fill="#d6b8ff"/>` + eyes(52, 12) + cheeks(62, 22) + smile(64)),
+  squid: () => svg(
+    `<path d="M30 66 Q24 84 30 94 M40 70 Q38 86 42 96 M50 70 L50 96 M60 70 Q62 86 58 96 M70 66 Q76 84 70 94" ${thin} stroke="#ff7fa8" stroke-width="7"/><path d="M30 66 Q24 84 30 94 M40 70 Q38 86 42 96 M50 70 L50 96 M60 70 Q62 86 58 96 M70 66 Q76 84 70 94" ${thin} stroke-width="2" opacity=".35"/>`
+    + `<path d="M50 4 L66 24 Q76 46 72 66 Q62 76 50 76 Q38 76 28 66 Q24 46 34 24 Z" fill="#ff9cbb" ${ln}/>`
+    + `<path d="M34 24 L18 30 L30 42 Z M66 24 L82 30 L70 42 Z" fill="#ff7fa8" ${ln} stroke-width="3"/>` + eyes(52, 10) + cheeks(62, 17) + smile(63)),
+  flamingo: () => face({ c: '#ff9ccf', head: 'round',
+    top: `<path d="M46 26 Q48 14 56 12" ${thin} stroke-width="3"/>`,
+    features: eyes(48, 12) + cheeks(58, 22) + `<path d="M44 58 Q56 56 64 66 Q66 76 58 80 Q60 70 54 66 Q48 64 44 58 Z" fill="#fff6e3" ${ln} stroke-width="3"/><path d="M58 70 Q64 72 62 79 Q58 80 57 76 Z" fill="${INK}"/>` }),
+  peacock: () => {
+    let fan = '';
+    for (let i = 0; i < 7; i++) {
+      const a = Math.PI * (1.05 + i * 0.15), x = 50 + Math.cos(a) * 34, y = 58 + Math.sin(a) * 34;
+      fan += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="#2fb7a6" ${ln} stroke-width="3"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#2f5fd0"/>`;
+    }
+    return face({ c: '#2f7fe0', head: 'tall', behind: fan,
+      top: `<path d="M44 22 L40 10 M50 20 L50 6 M56 22 L60 10" ${thin} stroke-width="2.4"/><circle cx="40" cy="9" r="3" fill="#2fb7a6" ${ln} stroke-width="2"/><circle cx="50" cy="5" r="3" fill="#2fb7a6" ${ln} stroke-width="2"/><circle cx="60" cy="9" r="3" fill="#2fb7a6" ${ln} stroke-width="2"/>`,
+      marks: `<ellipse cx="38" cy="50" rx="9" ry="7" fill="#fff"/><ellipse cx="62" cy="50" rx="9" ry="7" fill="#fff"/>`,
+      features: eyes(50, 12) + `<path d="M44 60 L56 60 L50 70 Z" fill="#ffc83d" ${ln} stroke-width="3"/>` + cheeks(64, 20) });
+  },
+  sloth: () => face({ c: '#b99472', head: 'wide',
+    marks: `<ellipse cx="50" cy="60" rx="30" ry="24" fill="#e9d3b5"/><path d="M26 50 Q36 44 44 54 Q40 60 30 58 Z M74 50 Q64 44 56 54 Q60 60 70 58 Z" fill="#5a3f2b"/>`,
+    features: `<circle cx="37" cy="53" r="3" fill="#fff"/><circle cx="63" cy="53" r="3" fill="#fff"/>` + `<ellipse cx="50" cy="64" rx="5" ry="3.6" fill="${INK}"/>` + `<path d="M40 70 Q50 78 60 70" ${thin}/>` + cheeks(66, 24) }),
+  otter: () => face({ c: '#9a6a46', ear: 'small', earC: '#9a6a46',
+    marks: `<ellipse cx="50" cy="72" rx="30" ry="18" fill="#f1dcc2"/>`,
+    features: eyes(52, 12) + cheeks(64, 22) + nose(64, INK, 5) + smile(70) + whiskers(70) }),
+  llama: () => face({ c: '#fff3df', head: 'tall', ear: 'tall', earIn: '#f2c9a0',
+    top: `<circle cx="42" cy="22" r="8" fill="#fff3df" ${ln} stroke-width="3"/><circle cx="52" cy="18" r="9" fill="#fff3df" ${ln} stroke-width="3"/><circle cx="61" cy="23" r="7" fill="#fff3df" ${ln} stroke-width="3"/>`,
+    features: muzzle('#f2dcc0', 70, 14, 11) + eyes(50, 12) + cheeks(60, 22) + `<path d="M46 67 Q48 69 50 67 Q52 69 54 67 M50 68 L50 73" ${thin}/>` + `<path d="M44 76 Q50 79 56 76" ${thin}/>` }),
+  kangaroo: () => face({ c: '#c98a52', head: 'round', ear: 'tall', earIn: '#f1c59b',
+    features: muzzle('#f1d3ae', 68, 16, 12) + eyes(50, 12) + cheeks(60, 22) + nose(63, INK, 5) + smile(71) }),
+  scorpion: () => face({ c: '#f2a65a', head: 'wide',
+    behind: `<path d="M74 52 Q94 40 88 18 Q82 6 70 12 Q78 16 76 24" fill="none" ${ln} stroke="#d9823a" stroke-width="9"/><path d="M74 52 Q94 40 88 18 Q82 6 70 12" fill="none" ${thin}/><path d="M70 12 L62 8 L68 18 Z" fill="${INK}"/>`
+      + `<path d="M16 58 Q4 50 8 38 Q14 32 20 38 L16 44 L24 44 Q26 52 16 58 Z" fill="#f2a65a" ${ln} stroke-width="3"/>`,
+    features: eyes(54, 13) + cheeks(64, 24) + smile(66) }),
+  bat: () => face({ c: '#7a6aa8', head: 'round', ear: 'bigpoint', earIn: '#c7b8ee',
+    behind: `<path d="M20 56 Q4 40 2 60 Q10 62 12 72 Q20 66 26 74 Z M80 56 Q96 40 98 60 Q90 62 88 72 Q80 66 74 74 Z" fill="#5e4f8c" ${ln} stroke-width="3"/>`,
+    features: eyes(54, 11) + cheeks(64, 21) + `<path d="M42 68 Q50 74 58 68" ${thin}/><path d="M45 69 L46.5 73 L48 69.6 M52 69.6 L53.5 73 L55 69" fill="#fff" stroke="${INK}" stroke-width="1.6"/>` }),
+  swan: () => face({ c: '#ffffff', head: 'round',
+    features: eyes(50, 12) + cheeks(60, 22) + `<path d="M40 58 Q50 52 60 58 L50 72 Z" fill="#ff9a3c" ${ln} stroke-width="3"/><path d="M42 57 Q50 52 58 57 L56 60 Q50 57 44 60 Z" fill="${INK}"/>` }),
+  whale: () => svg(
+    `<path d="M50 20 Q44 10 36 12 M50 20 Q50 8 50 4 M50 20 Q56 10 64 12" ${thin} stroke="#6ec6ff" stroke-width="4"/>`
+    + `<ellipse cx="50" cy="60" rx="40" ry="30" fill="#4f8fe0" ${ln}/>`
+    + `<path d="M12 66 Q50 92 88 66 Q86 88 50 90 Q14 88 12 66 Z" fill="#dff0ff"/><ellipse cx="50" cy="60" rx="40" ry="30" fill="none" ${ln}/>`
+    + eyes(54, 14) + cheeks(64, 26) + `<path d="M40 70 Q50 76 60 70" ${thin}/>`),
+  dodo: () => face({ c: '#8f9cc2', head: 'round',
+    top: `<path d="M48 26 Q44 12 50 8 Q52 16 56 14 Q54 22 54 26" fill="#fff6e3" ${ln} stroke-width="3"/>`,
+    features: eyes(48, 13) + cheeks(58, 23) + `<path d="M38 58 Q50 50 62 58 Q66 72 54 80 Q56 70 50 68 Q40 66 38 58 Z" fill="#ffd77a" ${ln} stroke-width="3"/>` }),
 };
 
 /** Shop ids that use a drawing; the key is the category, the value maps item id to drawing name. */
 const MAP = {
   hero: { fox: 'fox', frog: 'frog', monkey: 'monkey', panda: 'panda', koala: 'koala', tiger: 'tiger', lion: 'lion', unicorn: 'unicorn',
     wolf: 'wolf', bear: 'bear', rhino: 'rhino', hippo: 'hippo', leopard: 'leopard', gorilla: 'gorilla', ghost: 'ghost',
-    robot: 'robot', alien: 'alien', trex: 'trex', dragon: 'dragon' },
+    robot: 'robot', alien: 'alien', trex: 'trex', dragon: 'dragon', shark: 'shark', croc: 'croc', eagle: 'eagle', mammoth: 'mammoth' },
   pet: { chick: 'chick', puppy: 'puppy', kitten: 'kitten', mouse: 'mouse', hamster: 'hamster', bunny: 'bunny', pig: 'pig',
-    penguin: 'penguin', owl: 'owl' },
+    penguin: 'penguin', owl: 'owl', turtle: 'turtle', ladybug: 'ladybug', bee: 'bee', butterfly: 'butterfly', crab: 'crab',
+    hedgehog: 'hedgehog', snake: 'snake', parrot: 'parrot', octopus: 'octopus', squid: 'squid', flamingo: 'flamingo',
+    peacock: 'peacock', sloth: 'sloth', otter: 'otter', llama: 'llama', kangaroo: 'kangaroo', scorpion: 'scorpion', bat: 'bat',
+    swan: 'swan', dino: 'trex', whale: 'whale', dodo: 'dodo', babydragon: 'dragon' },
 };
 
 /** SVG markup for a shop item, or null when it still uses its emoji. */
