@@ -2,7 +2,7 @@
 import {sfx} from './audio.js';
 import {EGG, GEMS, KIND_IC, MULTI, NSTK, PRACTICE, SHOP, STK, WORLDS, needStars, rarity, skey} from './data.js';
 import {G, armHold, drawCards, smsg} from './game.js';
-import {pic} from './art.js';
+import {artify, pic} from './art.js';
 import {burst, confetti, enter} from './fx.js';
 import {t} from './i18n.js';
 import {S, item, totalStars, worldStars} from './state.js';
@@ -51,8 +51,8 @@ const R={
  quiz(){const q=G.q,pre=q.pre&&!G.shown;
   app.innerHTML=playBar(`<div class="dots">${Array.from({length:G.total},(_,i)=>`<i class="${i<G.n-1?'on':''}"></i>`).join('')}</div>`)+
   `<div class="prompt"><button class="btn sm" data-a="say" aria-label="listen">🔊</button><span>${pre?q.preQ:q.q}</span></div>
-  <div class="vis">${pre?q.pre:q.vis}</div>
-  <div class="opts" data-n="${q.opts.length}" style="--n:${q.opts.length}${pre?';visibility:hidden':''}">${q.opts.map((o,i)=>`<button class="btn opt" data-a="ans" data-v="${i}">${o.h}</button>`).join('')}</div>`},
+  <div class="vis">${artify(pre?q.pre:q.vis)}</div>
+  <div class="opts" data-n="${q.opts.length}" style="--n:${q.opts.length}${pre?';visibility:hidden':''}">${q.opts.map((o,i)=>`<button class="btn opt" data-a="ans" data-v="${i}">${artify(o.h)}</button>`).join('')}</div>`},
  memory(){const cols=G.a<=3?3:G.a>=10?5:4;
   app.innerHTML=playBar('<span class="sp"></span>')+`<div class="prompt"><button class="btn sm" data-a="say" aria-label="listen">🔊</button><span>${t('q_memory')}</span></div><div class="cards" id="cards" style="grid-template-columns:repeat(${cols},1fr)"></div>`;drawCards()},
  simon(){app.innerHTML=playBar(`<div class="dots">${Array.from({length:G.rounds},(_,i)=>`<i class="${i<G.round?'on':''}"></i>`).join('')}</div>`)+

@@ -156,3 +156,21 @@ test('every drawing belongs to a real shop item and renders as an SVG', async ()
     assert.ok(!/undefined|NaN/.test(s), `${cat}/${id}`);
   }
 });
+
+test('question pictures: each emoji maps to its own drawing, and drawings keep options distinct', async () => {
+  const { DRAW, EMOJI, artify } = await import('../src/art.js');
+  const names = Object.values(EMOJI);
+  assert.equal(new Set(names).size, names.length, 'two emoji share one drawing');
+  for (const [e, n] of Object.entries(EMOJI)) assert.ok(DRAW[n], `${e} -> ${n} missing`);
+  // drawn options must still differ once their emoji become SVG (ignoring the unique clip-path ids)
+  const norm = h => artify(h).replace(/\bh\d+\b/g, 'h');
+  load({ coins: 0 });
+  for (const lang of LANGS) {
+    S.lang = lang;
+    for (const { st } of quizStages()) for (let i = 0; i < 60; i++) {
+      const q = GEN[st.k](st.a, st.b);
+      if (q.spell || st.k === 'odd') continue;
+      assert.equal(new Set(q.opts.map(o => norm(o.h))).size, q.opts.length, `${lang} ${st.k}`);
+    }
+  }
+});

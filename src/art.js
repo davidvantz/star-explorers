@@ -78,6 +78,18 @@ function person({ skin, hair = '', back = '', ears: earShape = 'round', front = 
 const BANGS = 'M20 54 C18 28 34 20 50 20 C66 20 82 28 80 54 Q72 40 60 38 Q54 46 44 40 Q32 42 20 54 Z';
 const BOB = 'M20 58 C16 28 34 18 50 18 C66 18 84 28 80 58 Q74 44 66 40 Q50 44 34 40 Q26 44 20 58 Z';
 
+
+/** Food with a tiny face. `fy` places the face (0 = no face); `small` makes it smaller; `slice` hides the cheeks. */
+function food(body, fy = 58, fx = 50, small = false, slice = false) {
+  if (!fy) return svg(body);
+  const k = small ? 0.75 : 1, gx = 8 * k, r = 3.4 * k;
+  const face = `<ellipse cx="${fx - gx}" cy="${fy}" rx="${r}" ry="${r * 1.25}" fill="${INK}"/><ellipse cx="${fx + gx}" cy="${fy}" rx="${r}" ry="${r * 1.25}" fill="${INK}"/>`
+    + `<circle cx="${fx - gx + 1.1}" cy="${fy - 1.4}" r="${1.2 * k}" fill="#fff"/><circle cx="${fx + gx + 1.1}" cy="${fy - 1.4}" r="${1.2 * k}" fill="#fff"/>`
+    + (slice ? '' : `<ellipse cx="${fx - gx - 5 * k}" cy="${fy + 6 * k}" rx="${4 * k}" ry="${2.4 * k}" fill="${BLUSH}" opacity=".6"/><ellipse cx="${fx + gx + 5 * k}" cy="${fy + 6 * k}" rx="${4 * k}" ry="${2.4 * k}" fill="${BLUSH}" opacity=".6"/>`)
+    + `<path d="M${fx - 4 * k} ${fy + 5 * k} Q${fx} ${fy + 9 * k} ${fx + 4 * k} ${fy + 5 * k}" ${thin} stroke-width="${2.2 * k}"/>`;
+  return svg(body + face);
+}
+
 /* ---------- characters ---------- */
 const lionMane = c => {
   let s = '';
@@ -337,6 +349,48 @@ const DRAW = {
     back: `<ellipse cx="18" cy="42" rx="16" ry="22" transform="rotate(-25 18 42)" fill="#dff3ff" ${ln} stroke-width="3" opacity=".95"/><ellipse cx="82" cy="42" rx="16" ry="22" transform="rotate(25 82 42)" fill="#dff3ff" ${ln} stroke-width="3" opacity=".95"/>`
       + `<ellipse cx="20" cy="74" rx="11" ry="15" transform="rotate(25 20 74)" fill="#ffe0f1" ${ln} stroke-width="3"/><ellipse cx="80" cy="74" rx="11" ry="15" transform="rotate(-25 80 74)" fill="#ffe0f1" ${ln} stroke-width="3"/>`,
     top: `<circle cx="34" cy="25" r="5" fill="#ffd25c" ${ln} stroke-width="2.4"/><circle cx="50" cy="20" r="5.5" fill="#ff6b9a" ${ln} stroke-width="2.4"/><circle cx="66" cy="25" r="5" fill="#8fd3ff" ${ln} stroke-width="2.4"/>` }),
+
+  /* ---- set 4: fruit and vegetables (question pictures) ---- */
+  apple: () => food(`<path d="M50 30 C30 16 10 34 15 56 C20 80 38 92 50 85 C62 92 80 80 85 56 C90 34 70 16 50 30 Z" fill="#ff5a4d" ${ln}/>`
+    + `<path d="M50 30 Q50 18 56 12" ${thin} stroke-width="3.4"/><path d="M56 22 Q66 10 76 16 Q68 26 56 22 Z" fill="#5ccf6a" ${ln} stroke-width="3"/>`, 56),
+  banana: () => food(`<path d="M18 30 Q20 74 56 82 Q80 84 88 66 Q60 70 44 56 Q30 42 28 24 Z" fill="#ffd84d" ${ln}/><path d="M18 30 L22 18 L30 22 L28 24" fill="#8a5a33" ${ln} stroke-width="3"/><path d="M88 66 L92 70" ${ln}/>`, 62, 52),
+  grapes: () => {
+    const g = [[38, 34], [54, 32], [70, 36], [30, 50], [46, 48], [62, 50], [38, 64], [54, 64], [46, 78]];
+    return food(`<path d="M50 30 Q52 16 60 10" ${thin} stroke-width="3.4"/><path d="M58 18 Q72 8 80 18 Q70 26 58 18 Z" fill="#5ccf6a" ${ln} stroke-width="3"/>`
+      + g.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="10" fill="#9b6bf2" ${ln} stroke-width="3"/>`).join(''), 49, 46, true);
+  },
+  strawberry: () => food(`<path d="M50 90 C26 78 12 52 18 36 C24 24 40 26 50 30 C60 26 76 24 82 36 C88 52 74 78 50 90 Z" fill="#ff4d6d" ${ln}/>`
+    + [[34, 44], [50, 46], [66, 44], [28, 58], [72, 58], [40, 70], [60, 70], [50, 80]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="1.8" ry="2.6" fill="#ffe28a"/>`).join('')
+    + `<path d="M30 30 L40 20 L46 28 L50 14 L54 28 L60 20 L70 30 Q50 38 30 30 Z" fill="#5ccf6a" ${ln} stroke-width="3"/>`, 56),
+  watermelon: () => food(`<path d="M8 36 A42 42 0 0 0 92 36 Z" fill="#3fb85a" ${ln}/><path d="M16 36 A34 34 0 0 0 84 36 Z" fill="#ff5a6e"/>`
+    + `<path d="M8 36 H92" ${ln}/>` + [[32, 48], [50, 54], [68, 48], [42, 62], [58, 62]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2" ry="3" fill="${INK}"/>`).join(''), 44, 50, false, true),
+  orange: () => food(`<circle cx="50" cy="56" r="34" fill="#ff9a2e" ${ln}/><path d="M50 22 Q50 14 54 10" ${thin} stroke-width="3.4"/><path d="M52 18 Q64 8 74 14 Q66 24 52 18 Z" fill="#5ccf6a" ${ln} stroke-width="3"/>`
+    + `<circle cx="34" cy="40" r="1.6" fill="#e07d14"/><circle cx="68" cy="42" r="1.6" fill="#e07d14"/><circle cx="70" cy="70" r="1.6" fill="#e07d14"/>`, 56),
+  cherries: () => food(`<path d="M34 64 Q40 34 60 14 M68 62 Q64 36 60 14" ${thin} stroke-width="3.4"/><path d="M60 14 Q74 4 84 12 Q74 22 60 14 Z" fill="#5ccf6a" ${ln} stroke-width="3"/>`
+    + `<circle cx="32" cy="70" r="17" fill="#e8304a" ${ln}/><circle cx="68" cy="68" r="17" fill="#e8304a" ${ln}/><circle cx="26" cy="64" r="4" fill="#fff" opacity=".5"/>`, 70, 32),
+  lemon: () => food(`<path d="M12 56 Q16 30 50 26 Q84 30 88 56 Q84 82 50 86 Q16 82 12 56 Z" fill="#ffe14d" ${ln}/><path d="M88 56 L95 54 M12 56 L5 58" ${ln}/>`, 58),
+  pineapple: () => food(`<path d="M50 30 L38 8 L46 14 L50 2 L54 14 L62 8 Z M50 30 L30 16 L44 22 Z M50 30 L70 16 L56 22 Z" fill="#3fb85a" ${ln} stroke-width="3"/>`
+    + `<ellipse cx="50" cy="62" rx="28" ry="32" fill="#ffc83d" ${ln}/><path d="M30 46 L70 86 M24 62 L54 92 M40 34 L76 70 M70 46 L30 86 M76 62 L46 92 M60 34 L24 70" stroke="#e09a1a" stroke-width="2.4" fill="none"/>`, 62, 50, true),
+  pear: () => food(`<path d="M50 20 C40 20 38 34 36 42 C22 52 18 70 24 80 C32 92 68 92 76 80 C82 70 78 52 64 42 C62 34 60 20 50 20 Z" fill="#b7e05a" ${ln}/><path d="M50 20 Q50 12 54 8" ${thin} stroke-width="3.4"/><path d="M53 14 Q63 6 70 12 Q62 20 53 14 Z" fill="#5ccf6a" ${ln} stroke-width="3"/>`, 66),
+  peach: () => food(`<path d="M50 28 C26 22 12 44 16 62 C20 82 40 90 50 86 C60 90 80 82 84 62 C88 44 74 22 50 28 Z" fill="#ffb27a" ${ln}/><path d="M50 28 Q58 50 50 86" ${thin} stroke-width="2.4" opacity=".5"/><path d="M50 28 Q60 12 74 16 Q66 28 50 28 Z" fill="#5ccf6a" ${ln} stroke-width="3"/>`, 58),
+  kiwi: () => food(`<circle cx="50" cy="54" r="38" fill="#9a6a46" ${ln}/><circle cx="50" cy="54" r="31" fill="#8fd14f"/><ellipse cx="50" cy="54" rx="11" ry="8" fill="#f4f7d6"/>`
+    + Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5; return `<ellipse cx="${(50 + Math.cos(a) * 17).toFixed(1)}" cy="${(54 + Math.sin(a) * 15).toFixed(1)}" rx="1.6" ry="2.4" fill="${INK}"/>`; }).join(''), 0),
+  coconut: () => food(`<circle cx="50" cy="54" r="36" fill="#8a5a33" ${ln}/><path d="M24 40 L30 36 M70 32 L76 38 M78 58 L84 60 M20 62 L26 64 M40 84 L46 86" stroke="#6b4325" stroke-width="2.6" stroke-linecap="round"/>`, 56),
+  mango: () => food(`<path d="M20 58 C16 32 42 18 64 24 C86 30 90 56 78 74 C66 92 32 90 20 58 Z" fill="#ffb02e" ${ln}/><path d="M64 24 Q66 12 72 8" ${thin} stroke-width="3.4"/><path d="M70 14 Q82 6 88 14 Q80 22 70 14 Z" fill="#5ccf6a" ${ln} stroke-width="3"/>`, 58),
+  melon: () => food(`<ellipse cx="50" cy="56" rx="38" ry="34" fill="#d6ea8a" ${ln}/><path d="M18 46 Q50 36 82 46 M14 62 Q50 50 86 62 M26 80 Q50 66 74 80 M36 26 Q30 56 36 86 M64 26 Q70 56 64 86" stroke="#9fbf4a" stroke-width="2.4" fill="none"/>`, 58),
+  carrot: () => food(`<path d="M34 34 L66 34 L52 94 Q50 98 48 94 Z" fill="#ff8a2e" ${ln}/><path d="M40 50 L46 50 M54 64 L60 64 M44 76 L50 76" stroke="#d96a14" stroke-width="2.4"/>`
+    + `<path d="M50 34 Q40 14 30 10 Q44 14 50 26 Q50 8 54 4 Q56 18 52 28 Q62 14 72 12 Q62 22 50 34 Z" fill="#5ccf6a" ${ln} stroke-width="3"/>`, 46, 50, true),
+  broccoli: () => food(`<path d="M42 56 L40 92 L60 92 L58 56 Z" fill="#b7e07a" ${ln}/>`
+    + [[30, 44, 15], [50, 34, 17], [70, 44, 15], [40, 58, 13], [60, 58, 13]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#3fb85a" ${ln} stroke-width="3"/>`).join(''), 72, 50, true),
+  corn: () => food(`<path d="M50 6 Q72 10 74 50 Q74 84 50 92 Q26 84 26 50 Q28 10 50 6 Z" fill="#ffd84d" ${ln}/>`
+    + `<path d="M34 24 H66 M30 38 H70 M28 52 H72 M30 66 H70 M34 80 H66 M42 10 V90 M58 10 V90" stroke="#e8b21a" stroke-width="2.2" fill="none"/>`
+    + `<path d="M50 92 Q20 84 14 50 Q30 70 46 76 Z M50 92 Q80 84 86 50 Q70 70 54 76 Z" fill="#5ccf6a" ${ln} stroke-width="3"/>`, 50, 50, true),
+  eggplant: () => food(`<path d="M58 26 C80 30 90 54 80 74 C70 92 40 96 26 82 C14 70 22 54 34 46 C42 40 44 26 58 26 Z" fill="#8a4fd6" ${ln}/><path d="M48 30 Q56 16 70 22 Q72 34 58 34 Q50 34 48 30 Z" fill="#5ccf6a" ${ln} stroke-width="3"/><path d="M62 22 Q64 12 70 8" ${thin} stroke-width="3.4"/>`, 64, 52, true),
+  cucumber: () => food(`<rect x="14" y="34" width="72" height="34" rx="17" transform="rotate(-20 50 51)" fill="#4fbf5a" ${ln}/>`
+    + `<circle cx="30" cy="62" r="1.8" fill="#2f8a3d"/><circle cx="56" cy="50" r="1.8" fill="#2f8a3d"/><circle cx="72" cy="40" r="1.8" fill="#2f8a3d"/>`, 52),
+  onion: () => food(`<path d="M50 26 C22 34 14 60 26 78 C36 92 64 92 74 78 C86 60 78 34 50 26 Z" fill="#c89ae0" ${ln}/><path d="M50 26 Q44 14 48 6 M50 26 Q56 14 54 6" ${thin} stroke-width="3" stroke="#3fb85a"/><path d="M50 30 Q36 56 44 88 M50 30 Q64 56 56 88" stroke="#a774c4" stroke-width="2.2" fill="none"/>`, 60),
+  potato: () => food(`<path d="M16 54 C14 34 34 24 54 26 C78 28 90 42 86 60 C82 80 60 88 40 84 C24 80 18 70 16 54 Z" fill="#d9a66b" ${ln}/><circle cx="30" cy="44" r="2" fill="#a8763f"/><circle cx="70" cy="40" r="2" fill="#a8763f"/><circle cx="74" cy="70" r="2" fill="#a8763f"/>`, 58),
+  garlic: () => food(`<path d="M50 20 C28 30 14 56 24 76 C32 90 68 90 76 76 C86 56 72 30 50 20 Z" fill="#fbf6ee" ${ln}/><path d="M50 22 Q36 50 42 88 M50 22 Q64 50 58 88" stroke="#d8cdbb" stroke-width="2.4" fill="none"/><path d="M46 22 Q48 10 50 6 Q52 10 54 22 Z" fill="#fbf6ee" ${ln} stroke-width="3"/>`, 62),
 };
 
 /** Shop ids that use a drawing; the key is the category, the value maps item id to drawing name. */
@@ -353,6 +407,22 @@ const MAP = {
     swan: 'swan', dino: 'trex', whale: 'whale', dodo: 'dodo', babydragon: 'dragon' },
 };
 
+/** Emoji in questions and memory cards that have a drawing. Each emoji maps to one drawing, so options never look alike. */
+const EMOJI = {
+  '🐶': 'puppy', '🐱': 'kitten', '🦁': 'lion', '🐸': 'frog', '🐷': 'pig', '🐰': 'bunny', '🐵': 'monkey', '🐼': 'panda', '🐯': 'tiger',
+  '🐻': 'bear', '🦊': 'fox', '🐨': 'koala', '🐢': 'turtle', '🐳': 'whale', '🐙': 'octopus', '🦀': 'crab', '🦈': 'shark', '🦋': 'butterfly',
+  '🐝': 'bee', '🐞': 'ladybug', '🐍': 'snake', '🦉': 'owl', '🐧': 'penguin', '🦜': 'parrot', '🦅': 'eagle', '🐭': 'mouse', '🐹': 'hamster',
+  '🦏': 'rhino', '🐊': 'croc', '🦇': 'bat', '🦢': 'swan', '🦩': 'flamingo', '🦚': 'peacock', '🦥': 'sloth', '🦦': 'otter', '🦙': 'llama',
+  '🦘': 'kangaroo', '🦂': 'scorpion', '🦍': 'gorilla', '🐺': 'wolf', '🐉': 'dragon', '🦖': 'trex', '🦄': 'unicorn', '🐥': 'chick',
+  '🦛': 'hippo', '🐆': 'leopard', '🦣': 'mammoth', '👻': 'ghost', '🤖': 'robot', '👽': 'alien', '🦤': 'dodo', '🦔': 'hedgehog',
+  '🍎': 'apple', '🍌': 'banana', '🍇': 'grapes', '🍓': 'strawberry', '🍉': 'watermelon', '🍊': 'orange', '🍒': 'cherries', '🍋': 'lemon',
+  '🍍': 'pineapple', '🍐': 'pear', '🍑': 'peach', '🥝': 'kiwi', '🥥': 'coconut', '🥭': 'mango', '🍈': 'melon',
+  '🥕': 'carrot', '🥦': 'broccoli', '🌽': 'corn', '🍆': 'eggplant', '🥒': 'cucumber', '🧅': 'onion', '🥔': 'potato', '🧄': 'garlic',
+};
+const EMOJI_RE = new RegExp(Object.keys(EMOJI).sort((a, b) => b.length - a.length).join('|'), 'gu');
+/** Swap every emoji that has a drawing for its SVG; everything else in the markup stays as it is. */
+const artify = html => String(html).replace(EMOJI_RE, m => DRAW[EMOJI[m]]());
+
 /** SVG markup for a shop item, or null when it still uses its emoji. */
 function artFor(cat, id) {
   const name = MAP[cat] && MAP[cat][id];
@@ -361,4 +431,4 @@ function artFor(cat, id) {
 /** The item's picture: its drawing if it has one, otherwise its emoji. */
 const pic = (cat, it) => artFor(cat, it[0]) || it[1];
 
-export { DRAW, MAP, artFor, pic };
+export { DRAW, EMOJI, MAP, artFor, artify, pic };

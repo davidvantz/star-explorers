@@ -1,6 +1,7 @@
 // Star Explorers: game
 import {sfx, speak, tone} from './audio.js';
 import {EGG, GEMS, LS, MEM, PRACTICE, STK, WORLDS, needStars, skey, stageVal} from './data.js';
+import {artify} from './art.js';
 import {burst, coinGain} from './fx.js';
 import {t} from './i18n.js';
 import {freshQ} from './questions.js';
@@ -29,7 +30,7 @@ function finish(){const stars=G.miss===0?3:G.miss<=2?2:1,w=WORLDS[G.wi],key=skey
 
 function startMemory(){const last=(S.rec&&S.rec.mem)||[],fresh=MEM.filter(e=>!last.includes(e)),es=sample(fresh.length>=G.a?fresh:MEM,G.a);S.rec=S.rec||{};S.rec.mem=es;G.cards=shuffle([...es,...es]).map(e=>({e,open:false,done:false}));G.first=-1;G.moves=0;R.memory();speak(t('q_memory'))}
 function drawCards(){const el=document.getElementById('cards');if(!el)return;
-  el.innerHTML=G.cards.map((c,i)=>`<button class="btn card${c.done?' done':c.open?' open':''}" data-a="card" data-v="${i}" aria-label="card ${i+1}">${c.open||c.done?c.e:'❔'}</button>`).join('')}
+  el.innerHTML=G.cards.map((c,i)=>`<button class="btn card${c.done?' done':c.open?' open':''}" data-a="card" data-v="${i}" aria-label="card ${i+1}">${c.open||c.done?artify(c.e):'❔'}</button>`).join('')}
 function startSimon(){G.round=0;G.rounds=3;R.simon();newRound()}
 function newRound(){const len=G.a+G.round;G.seq=[];for(let i=0;i<len;i++){let v;do{v=rnd(4)}while(i&&v===G.seq[i-1]);G.seq.push(v)}playSeq()}
 function smsg(k){const m=document.getElementById('smsg');if(m)m.textContent=t(k)}
