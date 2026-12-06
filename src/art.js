@@ -65,6 +65,19 @@ function face({ head = 'round', c, ear, earC, earIn = BLUSH, marks = '', feature
 }
 const classic = (c, muzC, opts = {}) => (opts.muz === false ? '' : muzzle(muzC)) + eyes() + cheeks() + nose() + smile();
 
+
+/** A child's face: optional back layer (hair, wings, cape), ears, head, front hair, features, then a hat or costume on top. */
+function person({ skin, hair = '', back = '', ears: earShape = 'round', front = '', top = '', features = '' }) {
+  const earsEl = earShape === 'elf'
+    ? `<path d="M22 54 L4 40 L22 66 Z" fill="${skin}" ${ln}/><path d="M78 54 L96 40 L78 66 Z" fill="${skin}" ${ln}/>`
+    : earShape === 'none' ? '' : `<circle cx="20" cy="58" r="7" fill="${skin}" ${ln}/><circle cx="80" cy="58" r="7" fill="${skin}" ${ln}/>`;
+  return svg(back + earsEl + `<ellipse cx="50" cy="57" rx="30" ry="31" fill="${skin}" ${ln}/>`
+    + (hair ? `<path d="${hair}" fill="${front}" ${ln}/>` : '')
+    + (features || eyes(58, 11) + cheeks(68, 19) + `<path d="M44 74 Q50 79 56 74" ${thin}/>`) + top);
+}
+const BANGS = 'M20 54 C18 28 34 20 50 20 C66 20 82 28 80 54 Q72 40 60 38 Q54 46 44 40 Q32 42 20 54 Z';
+const BOB = 'M20 58 C16 28 34 18 50 18 C66 18 84 28 80 58 Q74 44 66 40 Q50 44 34 40 Q26 44 20 58 Z';
+
 /* ---------- characters ---------- */
 const lionMane = c => {
   let s = '';
@@ -280,13 +293,59 @@ const DRAW = {
   dodo: () => face({ c: '#8f9cc2', head: 'round',
     top: `<path d="M48 26 Q44 12 50 8 Q52 16 56 14 Q54 22 54 26" fill="#fff6e3" ${ln} stroke-width="3"/>`,
     features: eyes(48, 13) + cheeks(58, 23) + `<path d="M38 58 Q50 50 62 58 Q66 72 54 80 Q56 70 50 68 Q40 66 38 58 Z" fill="#ffd77a" ${ln} stroke-width="3"/>` }),
+
+  /* ---- set 3: people heroes ---- */
+  cowboy: () => person({ skin: '#f2c29a', hair: BANGS, front: '#8a5a33',
+    top: `<path d="M30 30 Q30 8 50 8 Q70 8 70 30 Z" fill="#b5713b" ${ln}/><path d="M30 26 H70" stroke="#7d4a22" stroke-width="5"/><ellipse cx="50" cy="31" rx="42" ry="8" fill="#c8823f" ${ln}/>` }),
+  chef: () => person({ skin: '#e8b48c', hair: BANGS, front: '#4a3326',
+    top: `<circle cx="34" cy="16" r="11" fill="#fff" ${ln}/><circle cx="50" cy="10" r="12" fill="#fff" ${ln}/><circle cx="66" cy="16" r="11" fill="#fff" ${ln}/><rect x="28" y="18" width="44" height="16" rx="3" fill="#fff" ${ln}/>`,
+    features: eyes(57, 11) + cheeks(67, 19) + `<path d="M38 70 Q44 64 50 69 Q56 64 62 70 Q56 74 50 71 Q44 74 38 70 Z" fill="#4a3326"/>` + `<path d="M45 77 Q50 80 55 77" ${thin}/>` }),
+  pilot: () => person({ skin: '#c98b5e', hair: BANGS, front: '#2b2b38',
+    top: `<path d="M20 38 Q22 12 50 12 Q78 12 80 38 Z" fill="#2f4a8a" ${ln}/><path d="M16 38 H84" ${ln} stroke-width="5"/><path d="M38 24 Q44 20 50 26 Q56 20 62 24 Q56 30 50 28 Q44 30 38 24 Z" fill="#ffc83d" stroke="${INK}" stroke-width="2"/>` }),
+  firefighter: () => person({ skin: '#f6d0b0', hair: BANGS, front: '#a8551f',
+    top: `<path d="M18 40 Q18 8 50 8 Q82 8 82 40 Z" fill="#ff4d3d" ${ln}/><path d="M50 8 L50 40" stroke="#c9302a" stroke-width="4"/><ellipse cx="50" cy="40" rx="40" ry="6" fill="#ff4d3d" ${ln}/><path d="M42 18 L50 12 L58 18 L58 28 L50 33 L42 28 Z" fill="#ffc83d" stroke="${INK}" stroke-width="2.4"/>` }),
+  astronaut: () => svg(
+    `<rect x="44" y="0" width="12" height="8" rx="3" fill="#c9d3e6" ${ln} stroke-width="3"/>`
+    + `<circle cx="50" cy="54" r="44" fill="#f4f6fb" ${ln}/><circle cx="50" cy="56" r="33" fill="#9fd2ff" ${ln} stroke-width="3"/>`
+    + `<ellipse cx="50" cy="60" rx="24" ry="25" fill="#c98b5e"/><path d="M26 56 C26 36 36 32 50 32 C64 32 74 36 74 56 Q66 44 50 44 Q34 44 26 56 Z" fill="#2b2b38"/>`
+    + eyes(60, 9) + cheeks(69, 16) + `<path d="M45 74 Q50 78 55 74" ${thin}/>` + `<path d="M28 38 Q36 30 46 30" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>`
+    + `<circle cx="18" cy="78" r="5" fill="#ff6b5e" ${ln} stroke-width="2.4"/>`),
+  ninja: () => svg(
+    `<path d="M80 56 Q96 52 98 62 Q90 62 84 66 Z M80 62 Q94 66 92 76 Q86 72 80 70 Z" fill="#33364a" ${ln} stroke-width="3"/>`
+    + `<ellipse cx="50" cy="56" rx="32" ry="33" fill="#33364a" ${ln}/>`
+    + `<rect x="22" y="44" width="56" height="20" rx="10" fill="#f2c29a" ${ln} stroke-width="3"/>`
+    + `<path d="M18 46 H82" stroke="#ff4d3d" stroke-width="5"/>` + eyes(55, 12) + `<ellipse cx="31" cy="60" rx="4.5" ry="2.6" fill="${BLUSH}" opacity=".6"/><ellipse cx="69" cy="60" rx="4.5" ry="2.6" fill="${BLUSH}" opacity=".6"/>`),
+  elf: () => person({ skin: '#f6d0b0', ears: 'elf', hair: BANGS, front: '#ffd25c',
+    top: `<path d="M22 36 Q36 -4 84 10 Q66 12 78 36 Z" fill="#3cb46e" ${ln}/><path d="M20 38 H80" ${ln} stroke-width="5"/><circle cx="86" cy="11" r="5" fill="#ffd25c" ${ln} stroke-width="2.4"/>` }),
+  mermaid: () => person({ skin: '#f2c29a', front: '#2fc3b0', hair: BOB,
+    back: `<path d="M22 50 Q8 80 20 96 Q30 90 30 70 Z M78 50 Q92 80 80 96 Q70 90 70 70 Z" fill="#2fc3b0" ${ln}/>`,
+    top: `<path d="M66 26 L69 33 L76 33 L70 37 L72 44 L66 40 L60 44 L62 37 L56 33 L63 33 Z" fill="#ffb3c4" stroke="${INK}" stroke-width="2.4" stroke-linejoin="round"/>` }),
+  super: () => person({ skin: '#d9a06b', hair: BANGS, front: '#2b2b38',
+    back: `<path d="M24 76 L6 98 L94 98 L76 76 Z" fill="#ff4d3d" ${ln}/>`,
+    features: `<path d="M24 54 Q34 46 50 54 Q66 46 76 54 Q74 64 64 64 Q56 64 50 58 Q44 64 36 64 Q26 64 24 54 Z" fill="#ff4d3d" ${ln} stroke-width="3"/>`
+      + `<circle cx="39" cy="57" r="3.6" fill="#fff"/><circle cx="61" cy="57" r="3.6" fill="#fff"/>` + cheeks(69, 19) + `<path d="M43 74 Q50 80 57 74" ${thin}/>` }),
+  genie: () => person({ skin: '#5fa8ff', hair: '', front: '',
+    top: `<path d="M44 26 Q40 6 54 4 Q64 4 62 14 Q56 8 52 14 Q58 20 56 26 Z" fill="#2b2b38" ${ln} stroke-width="3"/><rect x="42" y="22" width="16" height="6" rx="3" fill="#ffc83d" ${ln} stroke-width="2.4"/>`
+      + `<circle cx="20" cy="70" r="4.5" fill="none" stroke="#ffc83d" stroke-width="3"/><circle cx="80" cy="70" r="4.5" fill="none" stroke="#ffc83d" stroke-width="3"/>`,
+    features: eyes(56, 11) + cheeks(66, 19) + `<path d="M40 72 Q50 82 60 72" ${thin}/>` + `<path d="M36 44 L44 42 M64 44 L56 42" ${thin} stroke-width="3"/>` }),
+  wizard: () => person({ skin: '#f6d0b0',
+    features: eyes(54, 11) + cheeks(62, 20)
+      + `<path d="M24 60 Q26 98 50 98 Q74 98 76 60 Q68 70 58 66 Q50 72 42 66 Q32 70 24 60 Z" fill="#fff" ${ln}/><path d="M40 66 Q50 60 60 66 Q50 70 40 66 Z" fill="#fff" ${ln} stroke-width="2.4"/>`,
+    top: `<path d="M24 38 L52 -2 L78 38 Z" fill="#7a5cff" ${ln}/><ellipse cx="50" cy="38" rx="38" ry="7" fill="#7a5cff" ${ln}/>`
+      + `<path d="M48 16 L50 11 L52 16 L57 16 L53 19 L55 24 L50 21 L45 24 L47 19 L43 16 Z" fill="#ffd25c"/><circle cx="62" cy="28" r="2.4" fill="#ffd25c"/><circle cx="38" cy="30" r="2" fill="#ffd25c"/>` }),
+  fairy: () => person({ skin: '#f6d0b0', hair: BOB, front: '#ff8fc4',
+    back: `<ellipse cx="18" cy="42" rx="16" ry="22" transform="rotate(-25 18 42)" fill="#dff3ff" ${ln} stroke-width="3" opacity=".95"/><ellipse cx="82" cy="42" rx="16" ry="22" transform="rotate(25 82 42)" fill="#dff3ff" ${ln} stroke-width="3" opacity=".95"/>`
+      + `<ellipse cx="20" cy="74" rx="11" ry="15" transform="rotate(25 20 74)" fill="#ffe0f1" ${ln} stroke-width="3"/><ellipse cx="80" cy="74" rx="11" ry="15" transform="rotate(-25 80 74)" fill="#ffe0f1" ${ln} stroke-width="3"/>`,
+    top: `<circle cx="34" cy="25" r="5" fill="#ffd25c" ${ln} stroke-width="2.4"/><circle cx="50" cy="20" r="5.5" fill="#ff6b9a" ${ln} stroke-width="2.4"/><circle cx="66" cy="25" r="5" fill="#8fd3ff" ${ln} stroke-width="2.4"/>` }),
 };
 
 /** Shop ids that use a drawing; the key is the category, the value maps item id to drawing name. */
 const MAP = {
   hero: { fox: 'fox', frog: 'frog', monkey: 'monkey', panda: 'panda', koala: 'koala', tiger: 'tiger', lion: 'lion', unicorn: 'unicorn',
     wolf: 'wolf', bear: 'bear', rhino: 'rhino', hippo: 'hippo', leopard: 'leopard', gorilla: 'gorilla', ghost: 'ghost',
-    robot: 'robot', alien: 'alien', trex: 'trex', dragon: 'dragon', shark: 'shark', croc: 'croc', eagle: 'eagle', mammoth: 'mammoth' },
+    robot: 'robot', alien: 'alien', trex: 'trex', dragon: 'dragon', shark: 'shark', croc: 'croc', eagle: 'eagle', mammoth: 'mammoth',
+    cowboy: 'cowboy', chef: 'chef', pilot: 'pilot', firefighter: 'firefighter', astronaut: 'astronaut', ninja: 'ninja', elf: 'elf',
+    mermaid: 'mermaid', super: 'super', genie: 'genie', wizard: 'wizard', fairy: 'fairy' },
   pet: { chick: 'chick', puppy: 'puppy', kitten: 'kitten', mouse: 'mouse', hamster: 'hamster', bunny: 'bunny', pig: 'pig',
     penguin: 'penguin', owl: 'owl', turtle: 'turtle', ladybug: 'ladybug', bee: 'bee', butterfly: 'butterfly', crab: 'crab',
     hedgehog: 'hedgehog', snake: 'snake', parrot: 'parrot', octopus: 'octopus', squid: 'squid', flamingo: 'flamingo',
