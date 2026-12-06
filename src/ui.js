@@ -2,6 +2,7 @@
 import {sfx} from './audio.js';
 import {EGG, GEMS, KIND_IC, MULTI, NSTK, PRACTICE, SHOP, STK, WORLDS, needStars, rarity, skey} from './data.js';
 import {G, armHold, drawCards, smsg} from './game.js';
+import {burst, confetti, enter} from './fx.js';
 import {t} from './i18n.js';
 import {S, item, totalStars, worldStars} from './state.js';
 
@@ -20,7 +21,7 @@ function equip(c,id){if(MULTI[c]){const a=S.eq[c];const i=a.indexOf(id);if(i>=0)
 function purchase(c,it,price){S.coins-=price;S.own[c].push(it[0]);if(MULTI[c]){if(S.eq[c].length<MULTI[c])S.eq[c].push(it[0])}else S.eq[c]=it[0];sfx.buy()}
 /* ---------- screens ---------- */
 const app={set innerHTML(h){document.getElementById('app').innerHTML=h}};
-function go(screen,extra){V=Object.assign({screen},extra||{});draw()}
+function go(screen,extra){const prev=V.screen;V=Object.assign({screen},extra||{});draw();if(prev!==screen)enter()}
 function draw(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='he'?'rtl':'ltr';document.title=t('title');R[V.screen]()}
 function setBg(c){document.body.className='bg-'+c}
 const wallet=()=>`<span class="pill" id="coins">🪙 ${S.coins}</span><span class="pill">⭐ ${totalStars()}</span>`;
@@ -43,8 +44,9 @@ const R={
    return `<button class="world bg-${w.id}${open?'':' locked'}" data-a="world" data-v="${i}"><span class="ic">${open?w.icon:'🔒'}</span><span><b>${t('w_'+w.id)}</b><small>${open?`${t('s_'+w.id)} · ⭐ ${worldStars(w)}/${w.stages.length*3}`:t('need',w.need)}</small></span></button>`}).join('')}</div>
    ${V.msg?`<div class="msg">${V.msg}</div>`:''}`},
  world(){const w=WORLDS[V.wi];setBg(w.id);
+  const next=w.stages.findIndex((_,i)=>!(skey(w,i) in S.stars));
   app.innerHTML=backBar('map',w.icon+' '+t('w_'+w.id))+`<div class="path">${w.stages.map((s,i)=>{const st=S.stars[skey(w,i)]||0,open=i===0||skey(w,i) in S.stars||skey(w,i-1) in S.stars;
-   return `<button class="btn stage" data-a="stage" data-v="${i}"${open?'':' disabled'}><span class="n">${open?i+1:'🔒'}</span><span class="ic">${KIND_IC[s.k]}</span><span class="nm">${t('k_'+(s.l||s.k))}${i<PRACTICE?`<small class="prac">🎓 ${t('prac')}</small>`:''}</span><span class="st">${[1,2,3].map(n=>`<span class="${n>st?'off':''}">⭐</span>`).join('')}</span></button>`}).join('')}</div>`},
+   return `<button class="btn stage${i===next?' next':''}" data-a="stage" data-v="${i}"${open?'':' disabled'}><span class="n">${open?i+1:'🔒'}</span><span class="ic">${KIND_IC[s.k]}</span><span class="nm">${t('k_'+(s.l||s.k))}${i<PRACTICE?`<small class="prac">🎓 ${t('prac')}</small>`:''}</span><span class="st">${[1,2,3].map(n=>`<span class="${n>st?'off':''}">⭐</span>`).join('')}</span></button>`}).join('')}</div>`},
  quiz(){const q=G.q,pre=q.pre&&!G.shown;
   app.innerHTML=playBar(`<div class="dots">${Array.from({length:G.total},(_,i)=>`<i class="${i<G.n-1?'on':''}"></i>`).join('')}</div>`)+
   `<div class="prompt"><button class="btn sm" data-a="say" aria-label="listen">🔊</button><span>${pre?q.preQ:q.q}</span></div>
@@ -59,7 +61,8 @@ const R={
   <div class="stars">${[1,2,3].map(n=>`<span class="${n>r.stars?'off':''}">⭐</span>`).join('')}</div>${r.practice?`<div class="msg">🎓 ${t('practice')}</div>`:`<div class="gain">+${r.earn} 🪙</div>${r.replay?`<div class="msg">${t('replay')}</div>`:''}`}
   ${r.sticker?`<div class="newst">${t('newst')} <em>${r.sticker}</em></div>`:''}${r.newWorld?`<div class="newst">🔓 ${t('newworld')}</div>`:''}
   ${r.si<w.stages.length-1?`<button class="btn big sun" data-a="stage" data-v="${r.si+1}">${t('next')} ▶</button>`:''}
-  <div class="menu"><div class="row"><button class="btn" data-a="stage" data-v="${r.si}">🔁 ${t('again')}</button><button class="btn" data-a="go" data-v="map">🗺️ ${t('map')}</button><button class="btn" data-a="go" data-v="shop">🛍️ ${t('shop')}</button></div></div></div>`},
+  <div class="menu"><div class="row"><button class="btn" data-a="stage" data-v="${r.si}">🔁 ${t('again')}</button><button class="btn" data-a="go" data-v="map">🗺️ ${t('map')}</button><button class="btn" data-a="go" data-v="shop">🛍️ ${t('shop')}</button></div></div></div>`;
+  if(r.stars===3)setTimeout(confetti,650)},
  shop(){setBg(S.eq.scene);const cat=V.tab||'hero',ts=totalStars(),deal=dayDeal(),pool=eggPool();
   const isEq=(c,id)=>MULTI[c]?S.eq[c].includes(id):S.eq[c]===id;
   app.innerHTML=backBar('home',t('shop'))+`<div class="preview">${heroHTML()}</div>${roomHTML()}
@@ -73,11 +76,12 @@ const R={
    return `<button class="btn item r${r}${eq?' eq':own?' own':locked||S.coins<it[2]?' poor':''}" data-a="buy" data-v="${it[0]}"><span class="tag">${t('rar'+r)}</span><span class="e">${it[1]}</span><span class="p">${eq?'✓ '+t('using'):own?t('use'):locked?'🔒 ⭐ '+ns:'🪙 '+it[2]}</span></button>`}).join('')}</div>`},
  egg(){setBg(S.eq.scene);const [c,it]=V.got;
   app.innerHTML=backBar('shop',t('egg'))+`<div class="panel"><div class="crack">🥚</div><div class="reveal r${rarity(it[2])}">${it[1]}</div><h2>${t('egg_got')}</h2><span class="tag">${t('t_'+c)} · ${t('rar'+rarity(it[2]))}</span>
-   <div class="preview">${heroHTML()}</div><div class="menu"><div class="row"><button class="btn sun" data-a="egg">🥚 ${t('again')} · 🪙 ${EGG}</button><button class="btn" data-a="go" data-v="shop">🛍️ ${t('shop')}</button></div></div></div>`},
+   <div class="preview">${heroHTML()}</div><div class="menu"><div class="row"><button class="btn sun" data-a="egg">🥚 ${t('again')} · 🪙 ${EGG}</button><button class="btn" data-a="go" data-v="shop">🛍️ ${t('shop')}</button></div></div></div>`;
+  if(typeof document!=='undefined'&&document.querySelector)burst(document.querySelector('.reveal'),950)},
  album(){setBg(S.eq.scene);
   app.innerHTML=backBar('home',t('album'))+`<div class="msg">${t('got',Object.keys(S.stars).length,NSTK)}</div>`+WORLDS.map((w,wi)=>`<div class="wlabel">${w.icon} ${t('w_'+w.id)}</div><div class="album">${w.stages.map((_,si)=>{const got=skey(w,si) in S.stars;return `<div class="slot${got?' got':''}">${got?STK[w.id][w.stages[si].id]:'?'}</div>`}).join('')}</div>`).join('')}
 };
 const playBar=mid=>`<div class="bar"><button class="btn sm" data-a="quit" aria-label="close">✕</button>${mid}<span class="buddy" id="buddy" aria-hidden="true">${heroHTML()}</span><span class="pill" id="coins">🪙 ${S.coins}</span></div>`;
-function updCoins(){const c=document.getElementById('coins');if(c)c.textContent='🪙 '+S.coins;const b=document.getElementById('buddy');if(b){b.classList.remove('yay');void b.offsetWidth;b.classList.add('yay')}}
+function updCoins(){const c=document.getElementById('coins');if(c){c.textContent='🪙 '+S.coins;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}const b=document.getElementById('buddy');if(b){b.classList.remove('yay');void b.offsetWidth;b.classList.add('yay')}}
 
 export {R, V, app, backBar, dayDeal, draw, eggPool, equip, go, heroHTML, playBar, purchase, roomHTML, setBg, setV, updCoins, wallet};

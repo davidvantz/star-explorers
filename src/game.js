@@ -1,6 +1,7 @@
 // Star Explorers: game
 import {sfx, speak, tone} from './audio.js';
 import {EGG, GEMS, LS, MEM, PRACTICE, STK, WORLDS, needStars, skey, stageVal} from './data.js';
+import {burst, coinGain} from './fx.js';
 import {t} from './i18n.js';
 import {freshQ} from './questions.js';
 import {S, WELCOME, item, load, save, totalStars} from './state.js';
@@ -15,7 +16,7 @@ function startStage(wi,si){const st=WORLDS[wi].stages[si];setBg(WORLDS[wi].id);
   if(st.k==='memory')return startMemory();if(st.k==='simon')return startSimon();nextQ()}
 function nextQ(){if(G.n>=G.total)return finish();const q=freshQ();G.q=q;G.n++;G.lock=false;G.qMissed=false;G.shown=false;G.pos=0;R.quiz();
   if(q.pre){G.lock=true;speak(q.preQ);later(()=>{G.shown=true;G.lock=false;R.quiz();speak(q.q)},q.preMs)}else speak(q.say||q.q)}
-function earn(n){if(n<=0)return;S.coins+=n;G.earn+=n;updCoins()}
+function earn(n){if(n<=0)return;S.coins+=n;G.earn+=n;updCoins();coinGain(n)}
 /* coins for one right answer: full on a stage not finished yet, a third on a replay, none after a wrong try */
 function ansCoins(mult=1){if(G.qMissed||G.si<PRACTICE)return 0;return mult*(G.replay?Math.ceil(G.val/3):G.val)}
 function finish(){const stars=G.miss===0?3:G.miss<=2?2:1,w=WORLDS[G.wi],key=skey(w,G.si),before=totalStars(),prev=S.stars[key]||0,first=!(key in S.stars),v=G.val;
@@ -60,13 +61,13 @@ const ACT={
   if(v===G.seq[G.inp]){G.inp++;if(G.inp===G.seq.length){G.phase='wait';G.round++;earn(ansCoins(2));G.qMissed=false;later(()=>{sfx.ok();if(G.round>=G.rounds)finish();else{R.simon();newRound()}},500)}}
   else{G.miss++;G.qMissed=true;G.phase='wait';later(()=>{sfx.bad();playSeq()},450)}},
  tab(v){sfx.tap();V.tab=v;V.msg='';draw()},
- buy(v){const cat=V.tab||'hero',it=item(cat,v);V.msg='';
+ buy(v){const cat=V.tab||'hero',it=item(cat,v),had=S.own[cat].includes(v);V.msg='';
   if(S.own[cat].includes(v)){V.msg=equip(cat,v);sfx.tap()}
   else if(needStars(it)>totalStars()){V.msg=t('needst',needStars(it));sfx.bad()}
   else if(S.coins>=it[2])purchase(cat,it,it[2]);
   else{V.msg=t('poor',it[2]-S.coins);sfx.bad()}
-  save();draw()},
- deal(){const d=dayDeal();V.msg='';if(!d)return;if(S.coins<d.price){V.msg=t('poor',d.price-S.coins);sfx.bad()}else{purchase(d.c,d.it,d.price);V.tab=d.c}save();draw()},
+  save();draw();if(!had&&S.own[cat].includes(v))celebrate(`[data-a="buy"][data-v="${v}"]`)},
+ deal(){const d=dayDeal();V.msg='';if(!d)return;if(S.coins<d.price){V.msg=t('poor',d.price-S.coins);sfx.bad()}else{purchase(d.c,d.it,d.price);V.tab=d.c;save();draw();return celebrate(`[data-a="buy"][data-v="${d.it[0]}"]`)}save();draw()},
  egg(){const pool=eggPool();V.msg='';if(!pool.length){sfx.bad();return go('shop',{tab:V.tab,msg:t('egg_none')})}
   if(S.coins<EGG){V.msg=t('poor',EGG-S.coins);sfx.bad();return go('shop',{tab:V.tab,msg:V.msg})}
   const got=pick(pool);purchase(got[0],got[1],EGG);save();go('egg',{got,tab:got[0]})}
@@ -76,6 +77,8 @@ function armHold(){const b=document.getElementById('hold'),f=document.getElement
   const step=ts=>{if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/3000);f.style.width=(p*100)+'%';if(p>=1){eraseAll();return}raf=requestAnimationFrame(step)};
   b.addEventListener('pointerdown',e=>{e.preventDefault();stop();raf=requestAnimationFrame(step)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
   b.addEventListener('contextmenu',e=>e.preventDefault())}
+/* A purchase: sparkles from the item and from the hero preview. */
+function celebrate(sel){if(typeof document==='undefined'||!document.querySelector)return;burst(document.querySelector(sel));burst(document.querySelector('.preview'),120)}
 function eraseAll(){try{localStorage.removeItem(LS)}catch(e){}const lang=S.lang;load({coins:WELCOME});S.lang=lang;save();go('home')}
 
 export {ACT, G, ansCoins, armHold, drawCards, earn, eraseAll, finish, later, lite, newRound, nextQ, playSeq, smsg, startMemory, startSimon, startStage};
