@@ -66,6 +66,30 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .hero .pet{position:absolute;bottom:0;inset-inline-end:-.6em;font-size:.42em}
 .hero .ride{position:absolute;bottom:-.1em;inset-inline-start:-.6em;font-size:.45em}
 .hero .toy{position:absolute;top:.02em;inset-inline-end:-.55em;font-size:.36em}
+.hero .fx{position:absolute;left:50%;top:42%;font-size:.3em;margin:-.5em 0 0 -.5em;animation:orbit 3.2s linear infinite}
+.hero .fx.f2{animation-delay:-1.07s}.hero .fx.f3{animation-delay:-2.13s}
+@keyframes orbit{from{transform:rotate(0) translateX(2.4em) rotate(0)}to{transform:rotate(360deg) translateX(2.4em) rotate(-360deg)}}
+.room{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:2.3rem;background:rgba(255,250,240,.85);border:3px solid var(--ink);border-radius:20px;padding:4px 16px;align-self:center;box-shadow:0 4px 0 var(--ink)}
+.specials{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.special{display:flex;align-items:center;gap:12px;text-align:start}
+.special .e{font-size:2.8rem;line-height:1}
+.special b{display:block}.special small{display:block;font-weight:500;font-size:.85rem}
+.special .p{display:inline-block;margin-top:2px}
+.special.egg{background:#fff1b8}.special.egg .e{animation:wobble 1.6s ease-in-out infinite}
+.special.deal{background:#ffd9e6}
+@keyframes wobble{20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(0)}}
+.tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+.item.r1{background:#dcefff}.item.r2{background:#ece2ff}.item.r3{background:#fff0a8;box-shadow:inset 0 0 0 3px var(--sun),0 5px 0 var(--ink)}
+.item.r3 .e{filter:drop-shadow(0 0 6px #ffcf3a)}
+.tabs small{font-size:.75rem;opacity:.75}
+.crack{font-size:4rem;animation:crack .7s both}
+@keyframes crack{0%{transform:scale(1)}50%{transform:scale(1.2) rotate(10deg)}100%{transform:scale(0);opacity:0}}
+.reveal{font-size:6rem;line-height:1;margin-top:-4rem;animation:popin .6s .55s both}
+.reveal.r3{filter:drop-shadow(0 0 14px #ffcf3a)}
+@keyframes popin{from{transform:scale(0) rotate(-30deg)}70%{transform:scale(1.25)}}
+.bg-forest{background:linear-gradient(#a8e6a1 0 55%,#2f8f4e 55% 100%)}
+.bg-desert{background:radial-gradient(circle at 80% 18%,#fff3b0 0 30px,transparent 32px),linear-gradient(#ffd68a 0 55%,#e8a85a 55% 100%)}
+.bg-city{background:linear-gradient(#ffb48a 0 50%,#5b6b9e 50% 100%)}
 .home-hero{text-align:center;font-size:clamp(6rem,30vw,10rem);padding-top:.4em;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-10px)}}
 .menu{display:flex;flex-direction:column;align-items:center;gap:14px}
@@ -83,12 +107,13 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .world.locked{filter:grayscale(.85);opacity:.85}
 
 .path{display:flex;flex-direction:column;gap:14px;align-items:center}
-.stage{width:min(100%,420px);display:flex;align-items:center;gap:14px;text-align:start}
-.stage:nth-child(even){margin-inline-start:14%}
-.stage:nth-child(odd){margin-inline-end:14%}
+.stage{width:min(92%,420px);display:flex;align-items:center;gap:14px;text-align:start}
+.stage:nth-child(even){margin-inline-start:8%}
+.stage:nth-child(odd){margin-inline-end:8%}
 .stage .n{width:44px;height:44px;border-radius:50%;background:var(--sun);border:3px solid var(--ink);display:grid;place-items:center;flex:none}
 .stage .ic{font-size:1.6rem}
 .stage .nm{flex:1}
+.stage .prac{display:block;font-size:.75rem;font-weight:600;opacity:.75}
 .stage .st{letter-spacing:2px;white-space:nowrap}
 .stage[disabled]{opacity:.55;cursor:not-allowed}
 .off{opacity:.25}
@@ -111,6 +136,7 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .digital{font-size:3.6rem;font-weight:700;background:var(--ink);color:var(--sun);border-radius:18px;padding:4px 26px;font-variant-numeric:tabular-nums}
 .bigword{font-size:3.2rem;font-weight:700;letter-spacing:.06em}
 .op,.eq{font-size:2.2rem;font-weight:700}
+.hearbtn{font-size:4rem;width:2.2em;height:2.2em;padding:0;border-radius:50%;background:var(--sun)}
 .shell{font-size:5.5rem;font-weight:700;line-height:1;background:var(--sun);border:4px solid var(--ink);border-radius:50%;width:1.7em;height:1.7em;display:grid;place-items:center}
 .word{display:flex;gap:8px;font-size:2.6rem;font-weight:700}
 .word b{min-width:1.1em;text-align:center;border-bottom:4px solid var(--ink)}
@@ -118,7 +144,8 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .seq{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:3rem;font-weight:700}
 .seq .q{width:1.4em;height:1.4em;display:grid;place-items:center;background:var(--sun);border:3px dashed var(--ink);border-radius:14px;color:var(--coral)}
 .sh{width:1.25em;height:1.25em;display:block}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:14px}
+.opts{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:14px}
+@media (max-width:560px){.opts[data-n="4"]{grid-template-columns:1fr 1fr}.opts[data-n="5"],.opts[data-n="6"],.opts[data-n="7"]{grid-template-columns:repeat(3,1fr)}}
 .opt{min-height:104px;font-size:2.8rem;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
 .opt small{font-size:1rem;font-weight:600}
 .opt .grp{font-size:1.7rem}
@@ -126,7 +153,7 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .opt.wrong{background:#ffd3cf;opacity:.55;animation:shake .35s}
 @keyframes pop{40%{transform:scale(1.12)}}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.buddy{position:fixed;bottom:8px;inset-inline-end:28px;font-size:3rem;pointer-events:none;z-index:2}
+.buddy{font-size:2.1rem;line-height:1;pointer-events:none;display:inline-block;padding-top:.25em}
 .buddy.yay{animation:jump .6s}
 @keyframes jump{40%{transform:translateY(-34px) rotate(8deg)}}
 
@@ -163,6 +190,10 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .slot.got{border-style:solid;background:var(--sun);transform:rotate(-3deg)}
 .slot.got:nth-child(even){transform:rotate(4deg)}
 .wlabel{color:#fff;font-weight:700;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill;font-size:1.15rem;margin:6px 0 -6px}
+.hold{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;min-width:260px}
+.hold .fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);opacity:.35}
+.hold .lbl{position:relative}
+.panel p{margin:0}
 .msg{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:6px 14px;font-weight:600;text-align:center;align-self:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -177,26 +208,32 @@ const DEF={lang:(navigator.language||'en').startsWith('he')?'he':'en',coins:0,st
 let S, V={screen:'home'}, G=null;
 
 const SHOP={
-  hero:[['fox','🦊',0],['panda','🐼',60],['tiger','🐯',100],['lion','🦁',140],['unicorn','🦄',160],['wolf','🐺',180],['bear','🐻',200],['shark','🦈',220],['dragon','🐲',240],['croc','🐊',260],['eagle','🦅',280],['leopard','🐆',300],['robot','🤖',320],['gorilla','🦍',340],['alien','👽',360],['ninja','🥷',380],['super','🦸',400],['wizard','🧙',420],['trex','🦖',450],['fairy','🧚',500]],
-  pet:[['chick','🐥',40],['puppy','🐶',50],['kitten','🐱',50],['turtle','🐢',70],['butterfly','🦋',110],['penguin','🐧',120],['snake','🐍',130],['parrot','🦜',140],['octopus','🐙',150],['owl','🦉',160],['scorpion','🦂',170],['bat','🦇',190],['dino','🦖',220],['whale','🐳',300],['babydragon','🐉',400]],
-  hat:[['cap','🧢',30],['sunhat','👒',60],['bow','🎀',70],['tophat','🎩',80],['helmet','⛑️',90],['phones','🎧',110],['grad','🎓',120],['crown','👑',200]],
-  ride:[['skate','🛹',80],['scooter','🛴',100],['bike','🚲',120],['horse','🐎',200],['train','🚂',240],['racecar','🏎️',260],['heli','🚁',320],['rocket','🚀',400],['ufo','🛸',500]],
-  toy:[['balloon','🎈',30],['ball','⚽',40],['lolly','🍭',50],['teddy','🧸',60],['kite','🪁',90],['guitar','🎸',120],['sword','🗡️',150],['shield','🛡️',160],['crystal','🔮',180],['trophy','🏆',300]],
-  scene:[['meadow','🌼',0],['beach','🏖️',120],['night','🌙',180],['candy','🍭',240],['volcano','🌋',280],['deepsea','🐠',300],['snow','⛄',320],['rainbow','🌈',350],['galaxy','🌌',400]]
+  hero:[['fox','🦊',0],['frog','🐸',40],['monkey','🐵',60],['panda','🐼',80],['koala','🐨',100],['tiger','🐯',130],['lion','🦁',160],['unicorn','🦄',180],['wolf','🐺',200],['bear','🐻',220],['rhino','🦏',240],['hippo','🦛',260],['shark','🦈',280],['croc','🐊',300],['eagle','🦅',320],['leopard','🐆',340],['gorilla','🦍',360],['ghost','👻',380],['robot','🤖',400],['alien','👽',420],['cowboy','🤠',440],['chef','🧑‍🍳',460],['pilot','🧑‍✈️',480],['firefighter','🧑‍🚒',500],['astronaut','🧑‍🚀',520],['ninja','🥷',550],['elf','🧝',580],['mermaid','🧜',620],['super','🦸',650],['genie','🧞',700],['wizard','🧙',750],['mammoth','🦣',800],['trex','🦖',900],['dragon','🐲',1000],['fairy','🧚',1100]],
+  pet:[['chick','🐥',30],['puppy','🐶',40],['kitten','🐱',40],['mouse','🐭',50],['hamster','🐹',60],['bunny','🐰',60],['pig','🐷',70],['turtle','🐢',80],['ladybug','🐞',80],['bee','🐝',90],['butterfly','🦋',100],['crab','🦀',110],['penguin','🐧',130],['hedgehog','🦔',150],['snake','🐍',160],['parrot','🦜',170],['octopus','🐙',180],['squid','🦑',190],['owl','🦉',200],['flamingo','🦩',220],['peacock','🦚',240],['sloth','🦥',260],['otter','🦦',280],['llama','🦙',300],['kangaroo','🦘',320],['scorpion','🦂',340],['bat','🦇',360],['swan','🦢',380],['dino','🦖',420],['whale','🐳',480],['dodo','🦤',640],['babydragon','🐉',900]],
+  hat:[['cap','🧢',30],['flower','🌸',40],['bow','🎀',50],['sunhat','👒',60],['mushroom','🍄',70],['tophat','🎩',90],['helmet','⛑️',110],['goggles','🥽',130],['shades','🕶️',150],['phones','🎧',170],['feather','🪶',190],['pumpkin','🎃',210],['grad','🎓',240],['star','🌟',300],['crown','👑',650]],
+  ride:[['skate','🛹',80],['scooter','🛴',100],['bike','🚲',120],['sled','🛷',140],['tractor','🚜',170],['boat','⛵',190],['camel','🐫',210],['horse','🐎',230],['motorbike','🏍️',250],['firetruck','🚒',270],['train','🚂',290],['elephant','🐘',320],['dolphin','🐬',350],['racecar','🏎️',380],['parachute','🪂',420],['heli','🚁',460],['rocket','🚀',700],['ufo','🛸',950]],
+  toy:[['balloon','🎈',30],['ball','⚽',40],['lolly','🍭',50],['teddy','🧸',60],['yoyo','🪀',70],['dice','🎲',80],['puzzle','🧩',90],['kite','🪁',100],['hoop','🏀',110],['paint','🎨',120],['drum','🥁',140],['trumpet','🎺',150],['guitar','🎸',160],['magnet','🧲',170],['target','🎯',180],['telescope','🔭',200],['sword','🗡️',220],['shield','🛡️',240],['wand','🪄',280],['crystal','🔮',320],['trophy','🏆',600]],
+  fx:[['sparkle','✨',60],['hearts','💖',90],['notes','🎵',110],['clover','🍀',130],['drops','💧',150],['snow','❄️',170],['stars','⭐',200],['bolt','⚡',240],['fire','🔥',280],['confetti','🎊',320],['gems','💎',400],['rainbow','🌈',650]],
+  decor:[['plant','🪴',40],['books','📚',50],['lamp','💡',60],['cactus','🌵',60],['clock','🕰️',80],['picture','🖼️',90],['globe','🌍',100],['gift','🎁',110],['bed','🛏️',130],['sofa','🛋️',150],['tv','📺',170],['piano','🎹',200],['fish','🐠',220],['xmas','🎄',230],['menorah','🕎',230],['tent','⛺',260],['snowman','⛄',280],['castle','🏰',300],['wheel','🎡',400],['carousel','🎠',450],['fountain','⛲',500],['palace','🏯',650]],
+  scene:[['meadow','🌼',0],['beach','🏖️',120],['forest','🌲',150],['night','🌙',180],['desert','🏜️',210],['candy','🍭',240],['city','🏙️',270],['volcano','🌋',300],['deepsea','🐠',330],['snow','⛄',360],['rainbow','🌈',400],['galaxy','🌌',700]]
 };
+const MULTI={decor:6};
+const rarity=p=>p>=600?3:p>=350?2:p>=150?1:0;
+const needStars=it=>it[2]>=600?Math.round(it[2]/10):0;
+const EGG=120;
 const WORLDS=[
   {id:'jungle',icon:'🌴',need:0,stages:[{id:0,k:'count',a:5},{id:1,k:'count',a:10},{id:2,k:'more'},{id:5,k:'numline'},{id:3,k:'add'},{id:4,k:'sub'},{id:6,k:'count',a:20,b:8,l:'count20'},{id:7,k:'calc20'},{id:8,k:'skip'},{id:9,k:'calc100'},{id:10,k:'times'}]},
-  {id:'ocean',icon:'🐠',need:4,stages:[{id:0,k:'find'},{id:1,k:'pair'},{id:2,k:'first'},{id:3,k:'which'},{id:5,k:'last'},{id:4,k:'missing'},{id:6,k:'picword'},{id:7,k:'wordpic'},{id:8,k:'abc'},{id:9,k:'spellpick'},{id:10,k:'spell'}]},
+  {id:'ocean',icon:'🐠',need:4,stages:[{id:0,k:'find'},{id:1,k:'pair'},{id:2,k:'first'},{id:11,k:'firstpic'},{id:3,k:'which'},{id:12,k:'whichpic'},{id:5,k:'last'},{id:4,k:'missing'},{id:13,k:'samestart'},{id:6,k:'picword'},{id:7,k:'wordpic'},{id:14,k:'wordlen'},{id:8,k:'abc'},{id:9,k:'spellpick'},{id:10,k:'spell'}]},
   {id:'space',icon:'🚀',need:9,stages:[{id:0,k:'color'},{id:1,k:'shape'},{id:5,k:'colorshape'},{id:2,k:'odd'},{id:6,k:'size'},{id:3,k:'pattern',a:1},{id:4,k:'pattern',a:2},{id:7,k:'sides'},{id:8,k:'shapecount'},{id:9,k:'patternmid'},{id:10,k:'sidesum'}]},
   {id:'castle',icon:'🏰',need:14,stages:[{id:0,k:'memory',a:3},{id:1,k:'memory',a:4},{id:2,k:'simon',a:2},{id:5,k:'gone',a:3},{id:3,k:'memory',a:6},{id:4,k:'simon',a:3},{id:6,k:'gone',a:5},{id:7,k:'memory',a:8},{id:8,k:'gone',a:7},{id:9,k:'simon',a:4},{id:10,k:'memory',a:10}]},
   {id:'dino',icon:'🦖',need:22,stages:[{id:0,k:'catfind'},{id:1,k:'catodd',a:1},{id:2,k:'bigger'},{id:3,k:'goes',a:1},{id:4,k:'smallest'},{id:5,k:'catodd',a:2},{id:6,k:'goes',a:2},{id:7,k:'catcount'},{id:8,k:'middle'},{id:9,k:'catodd',a:3},{id:10,k:'catcount',a:2}]},
   {id:'clock',icon:'⏰',need:32,stages:[{id:0,k:'clockread',a:1},{id:1,k:'clockpick',a:1},{id:2,k:'clockread',a:2},{id:3,k:'clockpick',a:2},{id:4,k:'later'},{id:5,k:'clockread',a:3},{id:6,k:'clockpick',a:3},{id:7,k:'clockread',a:4},{id:8,k:'later',a:30,l:'later30'},{id:9,k:'later',a:-60,l:'earlier'},{id:10,k:'clockpick',a:4}]},
   {id:'nature',icon:'🏝️',need:44,stages:[{id:0,k:'fly'},{id:1,k:'swim'},{id:2,k:'eat'},{id:3,k:'home'},{id:4,k:'legs'},{id:5,k:'weather'},{id:6,k:'night'},{id:7,k:'mix'},{id:8,k:'egg'},{id:9,k:'meat'},{id:10,k:'legsum'}]}
 ];
-const KIND_IC={count:'🔢',more:'⚖️',add:'➕',sub:'➖',numline:'🔟',calc20:'🧮',find:'🔍',pair:'🔡',first:'🅰️',which:'🖼️',missing:'❓',last:'🔚',picword:'🏷️',wordpic:'📖',color:'🎨',shape:'🔺',odd:'👀',pattern:'🧩',colorshape:'🟥',size:'📏',sides:'📐',memory:'🃏',simon:'💎',gone:'🫣',
+const KIND_IC={count:'🔢',more:'⚖️',add:'➕',sub:'➖',numline:'🔟',calc20:'🧮',find:'🔊',pair:'🔡',first:'🅰️',which:'🖼️',missing:'❓',last:'🔚',picword:'🏷️',wordpic:'📖',color:'🎨',shape:'🔺',odd:'👀',pattern:'🧩',colorshape:'🟥',size:'📏',sides:'📐',memory:'🃏',simon:'💎',gone:'🫣',
   catfind:'🧺',catodd:'🚫',bigger:'🐘',smallest:'🐜',goes:'🤝',catcount:'🔢',clockread:'🕒',clockpick:'🕰️',later:'⏩',fly:'🪽',swim:'🌊',eat:'🍽️',home:'🏡',legs:'🦵',weather:'🌦️',night:'🌙',mix:'🎲'};
-KIND_IC.gone='🙈';KIND_IC.fly='🦅';Object.assign(KIND_IC,{skip:'⏭️',calc100:'💯',times:'✖️',abc:'🔤',spellpick:'✅',spell:'✍️',shapecount:'🔷',patternmid:'🧩',sidesum:'📐',middle:'↔️',egg:'🥚',meat:'🦁',legsum:'🐾'});
-const STK={jungle:['🐵','🦜','🐯','🍌','🐘','🐍','🦎','🌺','🦒','🦓','🥥'],ocean:['🐚','🐬','🦀','🐡','🐙','🦈','🐳','⚓','🐠','🦑','⛵'],space:['🪐','👽','☄️','🛸','🌟','🌙','🔭','🛰️','🌠','🌌','☀️'],castle:['🗝️','🛡️','🧙','🐉','💎','👑','🏹','🕯️','🏰','🧝','🦄'],
+KIND_IC.gone='🙈';KIND_IC.fly='🦅';Object.assign(KIND_IC,{firstpic:'👂',whichpic:'🔎',samestart:'👯',wordlen:'🔢',skip:'⏭️',calc100:'💯',times:'✖️',abc:'🔤',spellpick:'✅',spell:'✍️',shapecount:'🔷',patternmid:'🧩',sidesum:'📐',middle:'↔️',egg:'🥚',meat:'🦁',legsum:'🐾'});
+const STK={jungle:['🐵','🦜','🐯','🍌','🐘','🐍','🦎','🌺','🦒','🦓','🥥'],ocean:['🐚','🐬','🦀','🐡','🐙','🦈','🐳','⚓','🐠','🦑','⛵','🐋','🏝️','🦭','🐟'],space:['🪐','👽','☄️','🛸','🌟','🌙','🔭','🛰️','🌠','🌌','☀️'],castle:['🗝️','🛡️','🧙','🐉','💎','👑','🏹','🕯️','🏰','🧝','🦄'],
   dino:['🦖','🦕','🥚','🌋','🦴','🌿','🍖','🐊','🌴','🐾','🔥'],clock:['⏰','⌚','⏳','🔔','🌞','🕰️','📅','🌜','🕛','🗓️','🌇'],nature:['🦁','🐼','🦋','🌻','🐝','🦉','🌈','🐢','🦅','🐆','🌊']};
 const NSTK=WORLDS.reduce((n,w)=>n+w.stages.length,0);
 const skey=(w,i)=>w.id+'-'+w.stages[i].id;
@@ -215,6 +252,9 @@ const MEM=['🦄','🐉','👑','🗝️','🛡️','🧙','🏰','🕯️','�
 const EN='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const HE='אבגדהוזחטיכלמנסעפצקרשת'.split('');
 const HE_FINAL='ךםןףץ';
+const HE_NAMES={'א':'אָלֶף','ב':'בֵּית','ג':'גִּימֶל','ד':'דָּלֶת','ה':'הֵא','ו':'וָו','ז':'זַיִן','ח':'חֵית','ט':'טֵית','י':'יוֹד','כ':'כַּף','ל':'לָמֶד','מ':'מֵם','נ':'נוּן','ס':'סָמֶךְ','ע':'עַיִן','פ':'פֵּא','צ':'צָדִי','ק':'קוֹף','ר':'רֵישׁ','ש':'שִׁין','ת':'תָּו'};
+const letterSay=L=>S.lang==='he'?HE_NAMES[L]||L:L;
+const EN_CASE='ABDEFGHIJLMNQRTY'.split('');
 const WORDS={
  en:[['🐶','dog'],['🐱','cat'],['🍎','apple'],['☀️','sun'],['🐟','fish'],['🏠','house'],['🦁','lion'],['🍌','banana'],['🚗','car'],['🌙','moon'],['🐢','turtle'],['🐴','horse'],['🔑','key'],['🍋','lemon'],['🦆','duck'],['⭐','star'],['🐰','rabbit'],['🌳','tree'],['🐍','snake'],['📖','book'],['🐒','monkey'],['🚂','train'],['🥚','egg'],['🐝','bee'],['☂️','umbrella'],['🚪','door'],['🎁','gift'],['⚽','ball'],['🐭','mouse'],['🐸','frog'],['🦊','fox'],['🦉','owl'],['🍕','pizza'],['🦓','zebra'],['🐙','octopus'],['🪁','kite'],['🚐','van'],['🐳','whale'],['🧃','juice'],['🥜','nut'],['🍇','grapes'],['🐘','elephant'],['🥕','carrot'],['🌈','rainbow'],['🧦','sock'],['🐷','pig'],['🎩','hat'],['🛏️','bed'],['👃','nose'],['🧊','ice'],['🍯','honey'],['🐜','ant'],['🦒','giraffe']],
  he:[['🐶','כלב'],['🐱','חתול'],['🍎','תפוח'],['☀️','שמש'],['🐟','דג'],['🏠','בית'],['🌸','פרח'],['🦁','אריה'],['🍌','בננה'],['🐘','פיל'],['🌙','ירח'],['🥕','גזר'],['🐢','צב'],['🐴','סוס'],['🔑','מפתח'],['👑','כתר'],['🍋','לימון'],['🦆','ברווז'],['⭐','כוכב'],['🎈','בלון'],['🐰','ארנב'],['🐍','נחש'],['📖','ספר'],['🦋','פרפר'],['🐒','קוף'],['🚂','רכבת'],['🥚','ביצה'],['🐝','דבורה'],['☂️','מטריה'],['🚪','דלת'],['🌈','קשת'],['🧢','כובע'],['⚽','כדור'],['🎁','מתנה'],['🐭','עכבר'],['🐮','פרה'],['🐸','צפרדע'],['🐻','דוב'],['🦊','שועל'],['🦉','ינשוף'],['🦓','זברה'],['📱','טלפון'],['🍦','גלידה'],['🥛','חלב'],['⛰️','הר'],['🌹','ורד'],['❤️','לב'],['🕯️','נר'],['🎂','עוגה'],['🦶','רגל'],['💍','טבעת']]
@@ -253,12 +293,14 @@ const T={
   q_catfind:n=>`Find the ${n}`,q_catodd:'Which one does not belong?',q_bigger:'Which is bigger in real life?',q_small:'Which is the smallest in real life?',q_goes:'What goes with it?',q_catcount:p=>`How many ${p}?`,
   q_clockread:'What time is it?',q_clockpick:x=>`Which clock shows ${x}?`,q_later:'What time will it be in one hour?',
   q_fly:'Which one can fly?',q_swim:'Which one lives in the water?',q_eat:'What does it like to eat?',q_home:'Where does it live?',q_legs:'How many legs?',q_weather:'What do we need for this weather?',q_night:'Which one belongs to the night?',
-  t_ride:'Rides',t_toy:'Toys',k_skip:'Skip counting',k_calc100:'Sums to 100',k_times:'Multiply',k_abc:'Letter before',k_spellpick:'Spelled right',k_spell:'Spell it',k_shapecount:'Count the shapes',k_patternmid:'Pattern gap',k_sidesum:'Sides together',
+  t_ride:'Rides',t_toy:'Toys',t_fx:'Magic',t_decor:'Room',rar0:'Common',rar1:'Rare',rar2:'Epic',rar3:'Legendary',
+  egg:'Surprise egg',egg_d:'A random new item!',egg_none:'You have every egg item!',egg_got:'You got a new item!',deal:'Deal of the day',
+  needst:n=>`Collect ${n} ⭐ to unlock this legendary item.`,full:n=>`Your room fits ${n} things. Tap one to take it out first.`,decor_tip:n=>`Put up to ${n} things in your room. Tap again to take one out.`,k_skip:'Skip counting',k_calc100:'Sums to 100',k_times:'Multiply',k_abc:'Letter before',k_spellpick:'Spelled right',k_spell:'Spell it',k_shapecount:'Count the shapes',k_patternmid:'Pattern gap',k_sidesum:'Sides together',
   k_middle:'In the middle',k_later30:'Half an hour later',k_earlier:'One hour ago',k_egg:'From an egg',k_meat:'Predators',k_legsum:'Legs together',times:'times',
   q_abc:L=>`Which letter comes before ${L}?`,q_spellpick:'Which one is spelled right?',q_spell:'Spell the word',q_sidesum:'How many sides altogether?',q_middle:'Which one is the middle size?',q_half:'What time will it be in half an hour?',q_ago:'What time was it one hour ago?',
   q_egg:'Which one hatches from an egg?',q_meat:'Which one hunts other animals?',q_legsum:'How many legs altogether?',
   need:n=>`Collect ${n} ⭐ to open`,
-  k_count:'Count',k_more:'Which is more',k_add:'Add',k_sub:'Take away',k_find:'Find the letter',k_pair:'Big and small',k_first:'First letter',k_which:'Starts with',k_missing:'Missing letter',k_color:'Colors',k_shape:'Shapes',k_odd:'Odd one out',k_pattern:'Patterns',k_memory:'Pairs',k_simon:'Gem tune',
+  k_count:'Count',k_more:'Which is more',k_add:'Add',k_sub:'Take away',k_find:'Hear the letter',k_pair:'Big and small',k_first:'First letter',k_which:'Hear and pick',k_missing:'Missing letter',k_color:'Colors',k_shape:'Shapes',k_odd:'Odd one out',k_pattern:'Patterns',k_memory:'Pairs',k_simon:'Gem tune',
   q_count:'How many?',q_more:'Which group has more?',q_add:'How many altogether?',q_sub:'How many are left?',
   q_find:L=>`Find the letter ${L}`,q_pair:L=>`Find the small ${L}`,q_first:'What is the first letter?',q_which:L=>`Which one starts with ${L}?`,q_missing:'Which letter is missing?',
   q_color:c=>`Tap the ${c} planet`,q_shape:s=>`Find the ${s}`,q_odd:'Which one is different?',q_pattern:'What comes next?',
@@ -267,7 +309,13 @@ const T={
   next:'Next stage',again:'Play again',map:'Worlds',
   t_hero:'Heroes',t_pet:'Pets',t_hat:'Hats',t_scene:'Home',use:'Use',using:'On',poor:n=>`You need ${n} more coins. Play a stage to earn them!`,
   got:(a,b)=>`${a} of ${b} stickers. Finish a stage to win a new one.`,
-  reset:'Erase progress',reset2:'Tap again to erase everything',grown:'For grown-ups'},
+  reset:'Erase progress',grown:'For grown-ups',prac:'Practice, no coins',practice:'The first 3 stages of every world are practice: you get stars and stickers, but no coins. Coins start from stage 4!',
+  q_hear:'Listen and find the letter',say_find:L=>`Find the letter ${L}`,q_hearpic:'Listen. Which picture starts with this letter?',say_which:L=>`Which picture starts with the letter ${L}?`,cancel:'Cancel',
+  gate_q:(a,b)=>`To erase all progress, answer: how much is ${a}\u00a0×\u00a0${b}?`,gate_wrong:'That is not right, so nothing was erased.',
+  gate_hold:'This erases all stars, coins and items. It cannot be undone. Hold the button for 3 seconds.',gate_btn:'Hold to erase',
+  replay:'You already finished this stage, so it gives fewer coins. New and harder stages give the most!',
+  k_firstpic:'Hear the first letter',k_whichpic:'Picture for a letter',k_samestart:'Same first letter',k_wordlen:'Count the letters',
+  q_firstpic:'Listen. Which letter does it start with?',q_samestart:'Which one starts with the same letter?',q_wordlen:'How many letters?'},
  he:{title:'חוקרי הכוכבים',play:'שחקו',shop:'חנות',album:'מדבקות',back:'חזרה',worlds:'בחרו עולם',other:'English',
   w_jungle:'ג׳ונגל המספרים',w_ocean:'ים האותיות',w_space:'חלל הצורות',w_castle:'טירת הזיכרון',
   s_jungle:'ספירה וחשבון',s_ocean:'אותיות ומילים',s_space:'צבעים, צורות ודפוסים',s_castle:'משחקי זיכרון',
@@ -280,12 +328,14 @@ const T={
   q_catfind:n=>`מצאו את ${n}`,q_catodd:'מה לא שייך?',q_bigger:'מי גדול יותר במציאות?',q_small:'מי הכי קטן במציאות?',q_goes:'מה מתאים לזה?',q_catcount:p=>`כמה ${p} יש?`,
   q_clockread:'מה השעה?',q_clockpick:x=>`איזה שעון מראה ${x}?`,q_later:'מה תהיה השעה בעוד שעה?',
   q_fly:'מי יכול לעוף?',q_swim:'מי חי במים?',q_eat:'מה הוא אוהב לאכול?',q_home:'איפה הוא גר?',q_legs:'כמה רגליים יש?',q_weather:'מה צריך במזג האוויר הזה?',q_night:'מה שייך ללילה?',
-  t_ride:'כלי רכב',t_toy:'צעצועים',k_skip:'קפיצות',k_calc100:'חשבון עד 100',k_times:'כפל',k_abc:'האות הקודמת',k_spellpick:'כתוב נכון',k_spell:'כותבים מילה',k_shapecount:'סופרים צורות',k_patternmid:'מה חסר בדפוס',k_sidesum:'צלעות ביחד',
+  t_ride:'כלי רכב',t_toy:'צעצועים',t_fx:'קסמים',t_decor:'חדר',rar0:'רגיל',rar1:'נדיר',rar2:'אפי',rar3:'אגדי',
+  egg:'ביצת הפתעה',egg_d:'פריט חדש באקראי!',egg_none:'יש לכם את כל הפריטים מהביצה!',egg_got:'קיבלתם פריט חדש!',deal:'מבצע היום',
+  needst:n=>`אספו ${n} ⭐ כדי לפתוח את הפריט האגדי.`,full:n=>`בחדר יש מקום ל־${n} דברים. געו באחד כדי להוציא אותו קודם.`,decor_tip:n=>`אפשר לשים בחדר עד ${n} דברים. נגיעה נוספת מוציאה פריט.`,k_skip:'קפיצות',k_calc100:'חשבון עד 100',k_times:'כפל',k_abc:'האות הקודמת',k_spellpick:'כתוב נכון',k_spell:'כותבים מילה',k_shapecount:'סופרים צורות',k_patternmid:'מה חסר בדפוס',k_sidesum:'צלעות ביחד',
   k_middle:'האמצעי',k_later30:'בעוד חצי שעה',k_earlier:'לפני שעה',k_egg:'בוקעים מביצה',k_meat:'חיות טורפות',k_legsum:'רגליים ביחד',times:'כפול',
   q_abc:L=>`איזו אות באה לפני ${L}?`,q_spellpick:'איזו מילה כתובה נכון?',q_spell:'כתבו את המילה',q_sidesum:'כמה צלעות יש ביחד?',q_middle:'מי בגודל האמצעי?',q_half:'מה תהיה השעה בעוד חצי שעה?',q_ago:'מה הייתה השעה לפני שעה?',
   q_egg:'מי בוקע מביצה?',q_meat:'מי מהם חיה טורפת?',q_legsum:'כמה רגליים יש ביחד?',
   need:n=>`אספו ${n} ⭐ כדי לפתוח`,
-  k_count:'סופרים',k_more:'איפה יש יותר',k_add:'חיבור',k_sub:'חיסור',k_find:'מצאו את האות',k_pair:'האות הבאה',k_first:'אות ראשונה',k_which:'מתחיל באות',k_missing:'אות חסרה',k_color:'צבעים',k_shape:'צורות',k_odd:'יוצא דופן',k_pattern:'דפוסים',k_memory:'זוגות',k_simon:'מנגינת היהלומים',
+  k_count:'סופרים',k_more:'איפה יש יותר',k_add:'חיבור',k_sub:'חיסור',k_find:'שומעים אות',k_pair:'האות הבאה',k_first:'אות ראשונה',k_which:'שומעים ובוחרים',k_missing:'אות חסרה',k_color:'צבעים',k_shape:'צורות',k_odd:'יוצא דופן',k_pattern:'דפוסים',k_memory:'זוגות',k_simon:'מנגינת היהלומים',
   q_count:'כמה יש?',q_more:'באיזו קבוצה יש יותר?',q_add:'כמה יש ביחד?',q_sub:'כמה נשארו?',
   q_find:L=>`מצאו את האות ${L}`,q_pair:()=>'איזו אות באה אחר כך?',q_first:'מהי האות הראשונה?',q_which:L=>`מה מתחיל באות ${L}?`,q_missing:'איזו אות חסרה?',
   q_color:c=>`געו בכוכב ה${c}`,q_shape:s=>`מצאו את ה${s}`,q_odd:'מי יוצא דופן?',q_pattern:'מה בא אחר כך?',
@@ -294,7 +344,13 @@ const T={
   next:'השלב הבא',again:'שחקו שוב',map:'עולמות',
   t_hero:'גיבורים',t_pet:'חיות מחמד',t_hat:'כובעים',t_scene:'בית',use:'בחרו',using:'נבחר',poor:n=>`חסרים לכם ${n} מטבעות. שחקו שלב כדי להרוויח!`,
   got:(a,b)=>`${a} מתוך ${b} מדבקות. סיימו שלב כדי לזכות במדבקה חדשה.`,
-  reset:'מחיקת התקדמות',reset2:'לחצו שוב כדי למחוק הכול',grown:'להורים'}
+  reset:'מחיקת התקדמות',grown:'להורים',prac:'אימון, בלי מטבעות',practice:'3 השלבים הראשונים בכל עולם הם אימון: מקבלים כוכבים ומדבקות, אבל לא מטבעות. המטבעות מתחילים משלב 4!',
+  q_hear:'הקשיבו ומצאו את האות',say_find:L=>`מצאו את האות ${L}`,q_hearpic:'הקשיבו. איזו תמונה מתחילה באות הזאת?',say_which:L=>`איזו תמונה מתחילה באות ${L}?`,cancel:'ביטול',
+  gate_q:(a,b)=>`כדי למחוק את כל ההתקדמות, ענו: כמה זה ${a}\u00a0×\u00a0${b}?`,gate_wrong:'התשובה לא נכונה, ולכן שום דבר לא נמחק.',
+  gate_hold:'הפעולה מוחקת את כל הכוכבים, המטבעות והפריטים, ואי אפשר לשחזר אותם. לחצו והחזיקו את הכפתור 3 שניות.',gate_btn:'החזיקו כדי למחוק',
+  replay:'כבר סיימתם את השלב הזה, ולכן הוא נותן פחות מטבעות. שלבים חדשים וקשים נותנים הכי הרבה!',
+  k_firstpic:'שומעים אות ראשונה',k_whichpic:'תמונה לאות',k_samestart:'אותה אות ראשונה',k_wordlen:'סופרים אותיות',
+  q_firstpic:'הקשיבו. באיזו אות זה מתחיל?',q_samestart:'מה מתחיל באותה אות?',q_wordlen:'כמה אותיות יש במילה?'}
 };
 const t=(k,...a)=>{const v=T[S.lang][k];return typeof v==='function'?v(...a):v};
 
@@ -308,7 +364,7 @@ const worldStars=w=>w.stages.reduce((x,_,i)=>x+(S.stars[w.id+'-'+w.stages[i].id]
 const item=(cat,id)=>SHOP[cat].find(x=>x[0]===id);
 function load(seed){let d=null;if(seed&&seed.coins!==undefined)d=seed;else{try{d=JSON.parse(localStorage.getItem(LS))}catch(e){}}
   S=Object.assign(JSON.parse(JSON.stringify(DEF)),d||{});
-  for(const c in SHOP){S.own[c]=S.own[c]||[];if(S.eq[c]===undefined)S.eq[c]=''}}
+  for(const c in SHOP){S.own[c]=S.own[c]||[];if(MULTI[c])S.eq[c]=Array.isArray(S.eq[c])?S.eq[c]:[];else if(S.eq[c]===undefined)S.eq[c]=''}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
 function later(fn,ms){const g=G;setTimeout(()=>{if(G===g&&g)fn()},ms)}
 
@@ -337,7 +393,16 @@ function speak(txt){if(!S.sound||!txt||!window.speechSynthesis)return;try{
   const go=()=>{try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}};
   if(busy)speakT=setTimeout(go,120);else go()}catch(e){}}
 function heroHTML(){const h=item('hero',S.eq.hero)||SHOP.hero[0],g=c=>{const x=S.eq[c]&&item(c,S.eq[c]);return x?`<span class="${c}">${x[1]}</span>`:''};
-  return `<span class="hero">${g('hat')}<span>${h[1]}</span>${g('pet')}${g('ride')}${g('toy')}</span>`}
+  const f=S.eq.fx&&item('fx',S.eq.fx),fx=f?[1,2,3].map(i=>`<span class="fx f${i}">${f[1]}</span>`).join(''):'';
+  return `<span class="hero">${fx}${g('hat')}<span>${h[1]}</span>${g('pet')}${g('ride')}${g('toy')}</span>`}
+function roomHTML(){const d=(S.eq.decor||[]).map(id=>item('decor',id)).filter(Boolean);return d.length?`<div class="room">${d.map(x=>`<span>${x[1]}</span>`).join('')}</div>`:''}
+function dayDeal(){const d=new Date(),seed=d.getFullYear()*400+d.getMonth()*32+d.getDate(),all=[];
+  for(const c in SHOP)if(c!=='scene')for(const it of SHOP[c])if(it[2]>0&&!needStars(it)&&!S.own[c].includes(it[0]))all.push([c,it]);
+  if(!all.length)return null;const [c,it]=all[(seed*7919)%all.length];return {c,it,price:Math.round(it[2]*.6/10)*10}}
+function eggPool(){const all=[];for(const c in SHOP)if(c!=='scene')for(const it of SHOP[c])if(it[2]>0&&it[2]<=350&&!S.own[c].includes(it[0]))all.push([c,it]);return all}
+function equip(c,id){if(MULTI[c]){const a=S.eq[c];const i=a.indexOf(id);if(i>=0)a.splice(i,1);else if(a.length>=MULTI[c])return t('full',MULTI[c]);else a.push(id);return ''}
+  S.eq[c]=(S.eq[c]===id&&c!=='hero'&&c!=='scene')?'':id;return ''}
+function purchase(c,it,price){S.coins-=price;S.own[c].push(it[0]);if(MULTI[c]){if(S.eq[c].length<MULTI[c])S.eq[c].push(it[0])}else S.eq[c]=it[0];sfx.buy()}
 function starPts(){let p=[];for(let i=0;i<10;i++){const r=i%2?19:45,a=Math.PI*i/5-Math.PI/2;p.push((50+r*Math.cos(a)).toFixed(1)+','+(52+r*Math.sin(a)).toFixed(1))}return p.join(' ')}
 function shapeSVG(id,fill,size){const a=`fill="${fill}" stroke="#1b2145" stroke-width="6" stroke-linejoin="round"`;
   const b={circle:`<circle cx="50" cy="50" r="40" ${a}/>`,square:`<rect x="14" y="14" width="72" height="72" rx="6" ${a}/>`,triangle:`<polygon points="50,10 92,88 8,88" ${a}/>`,star:`<polygon points="${starPts()}" ${a}/>`,
@@ -380,12 +445,12 @@ const GEN={
   return {key:'a'+a+b,q:t('q_add'),vis:`<div class="row">${group(e,a)}<span class="op">+</span>${group(e,b)}</div><div class="eq" dir="ltr">${a} + ${b} = ?</div>`,opts:numOpts(a+b,1,12)}},
  sub(){const a=2+rnd(9),b=1+rnd(a-1);
   return {key:'s'+a+b,q:t('q_sub'),vis:`${group(pick(JUNGLE),a,b)}<div class="eq" dir="ltr">${a} − ${b} = ?</div>`,opts:numOpts(a-b,0,10)}},
- find(){const L=pick(letters());return {key:'f'+L,q:t('q_find',L),vis:`<div class="shell">${L}</div>`,opts:letterOpts(L,4)}},
- pair(){if(S.lang==='en'){const L=pick(EN);return {key:'p'+L,q:t('q_pair',L),vis:`<div class="shell">${L}</div>`,opts:letterOpts(L,4,x=>x.toLowerCase())}}
+ find(){const L=pick(letters());return {key:'f'+L,q:t('q_hear'),say:t('say_find',letterSay(L)),vis:`<button class="btn big hearbtn" data-a="say" aria-label="listen">🔊</button>`,opts:letterOpts(L,4)}},
+ pair(){if(S.lang==='en'){const L=pick(EN_CASE);return {key:'p'+L,q:t('q_pair',L),vis:`<div class="shell">${L}</div>`,opts:letterOpts(L,4,x=>x.toLowerCase())}}
   const i=rnd(HE.length-3),L=HE[i+3];return {key:'p'+L,q:t('q_pair'),vis:`<div class="seq"><span>${HE[i]}</span><span>${HE[i+1]}</span><span>${HE[i+2]}</span><span class="q">?</span></div>`,opts:letterOpts(L,3)}},
  first(){const [e,w]=pick(words()),L=up(w)[0];return {key:'i'+w,q:t('q_first'),say:w+'. '+t('q_first'),vis:`<div class="big">${e}</div>${wordHTML(w,0)}`,opts:letterOpts(L,3)}},
  which(){const [e,w]=pick(words()),L=up(w)[0];const o=[];for(const x of shuffle(words())){const f=up(x[1])[0];if(f!==L&&!o.some(y=>up(y[1])[0]===f))o.push(x);if(o.length===2)break}
-  return {key:'w'+w,q:t('q_which',L),vis:`<div class="shell">${L}</div>`,opts:shuffle([[e,w],...o]).map(x=>({h:`${x[0]}<small>${up(x[1])}</small>`,ok:x[1]===w}))}},
+  return {key:'w'+w,q:t('q_hearpic'),say:t('say_which',letterSay(L)),vis:`<button class="btn big hearbtn" data-a="say" aria-label="listen">🔊</button>`,opts:shuffle([[e,w],...o]).map(x=>({h:x[0],ok:x[1]===w}))}},
  missing(){let e,w,pos;do{[e,w]=pick(words());pos=[];[...w].forEach((c,i)=>{if(i>0&&!HE_FINAL.includes(c))pos.push(i)})}while(w.length<3||!pos.length);
   const p=pick(pos),L=up(w)[p];return {key:'x'+w,q:t('q_missing'),say:w+'. '+t('q_missing'),vis:`<div class="big">${e}</div>${wordHTML(w,p)}`,opts:letterOpts(L,3)}},
  color(){const cs=sample(COLORS,4),c=cs[0];return {key:'k'+c[0],q:t('q_color',colorName(c)),vis:'<div class="big">🔭</div>',opts:shuffle(cs).map(x=>({h:shapeSVG('planet',x[1]),ok:x===c}))}},
@@ -449,7 +514,14 @@ const GEN={
  middle(){const xs=pickSizes(3),mid=[...xs].sort((a,b)=>a[1]-b[1])[1];return {key:'mi'+xs.map(x=>x[0]).join(''),q:t('q_middle'),vis:'<div class="big">🔎</div>',opts:xs.map(x=>({h:x[0],ok:x===mid}))}},
  egg(){return {key:'eg',q:t('q_egg'),vis:'<div class="big">🥚</div>',opts:emo(pick(NAT.egg[0]),sample(NAT.egg[1],3))}},
  meat(){return {key:'me',q:t('q_meat'),vis:'<div class="big">🍖</div>',opts:emo(pick(NAT.meat[0]),sample(NAT.meat[1],3))}},
- legsum(){const [x,y]=sample(NAT.legs,2);return {key:'ls'+x[0]+y[0],q:t('q_legsum'),vis:`<div class="row"><span class="big">${x[0]}</span><span class="op">+</span><span class="big">${y[0]}</span></div>`,opts:nearOpts(x[1]+y[1],[2,-2,4,-4])}}
+ legsum(){const [x,y]=sample(NAT.legs,2);return {key:'ls'+x[0]+y[0],q:t('q_legsum'),vis:`<div class="row"><span class="big">${x[0]}</span><span class="op">+</span><span class="big">${y[0]}</span></div>`,opts:nearOpts(x[1]+y[1],[2,-2,4,-4])}},
+ firstpic(){const [e,w]=pick(words()),L=up(w)[0];return {key:'fp'+w,q:t('q_firstpic'),say:w+'. '+t('q_firstpic'),vis:`<div class="big">${e}</div>`,opts:letterOpts(L,4)}},
+ whichpic(){const [e,w]=pick(words()),L=up(w)[0];const o=[];for(const x of shuffle(words())){const f=up(x[1])[0];if(f!==L&&!o.some(y=>up(y[1])[0]===f))o.push(x);if(o.length===3)break}
+  return {key:'wq'+w,q:t('q_which',L),vis:`<div class="shell">${L}</div>`,opts:shuffle([[e,w],...o]).map(x=>({h:x[0],ok:x[1]===w}))}},
+ samestart(){let a,b,g=0;const ws=words();do{a=pick(ws);const L=up(a[1])[0];b=shuffle(ws).find(x=>x!==a&&up(x[1])[0]===L)}while(!b&&g++<80);
+  const L=up(a[1])[0],o=[];for(const x of shuffle(ws)){const f=up(x[1])[0];if(f!==L&&!o.some(y=>up(y[1])[0]===f))o.push(x);if(o.length===2)break}
+  return {key:'ss'+a[1],q:t('q_samestart'),say:a[1]+'. '+t('q_samestart'),vis:`<div class="big">${a[0]}</div><div class="bigword">${up(a[1])}</div>`,opts:shuffle([b,...o]).map(x=>({h:x[0],ok:x===b}))}},
+ wordlen(){let e,w;do{[e,w]=pick(words())}while(w.length<2||w.length>8);return {key:'wl'+w,q:t('q_wordlen'),vis:`<div class="big">${e}</div><div class="bigword">${up(w)}</div>`,opts:numOpts(w.length,1,9)}}
 };
 
 /* ---------- screens ---------- */
@@ -464,55 +536,72 @@ const R={
  home(){setBg(S.eq.scene);
   app.innerHTML=`<div class="bar"><button class="btn sm" data-a="lang">🌐 ${t('other')}</button><button class="btn sm" data-a="sound" aria-label="sound">${S.sound?'🔊':'🔇'}</button><span class="sp"></span>${wallet()}</div>
   <h1 class="logo">${t('title')}</h1>
-  <div class="home-hero">${heroHTML()}</div>
+  <div class="home-hero">${heroHTML()}</div>${roomHTML()}
   <div class="menu"><button class="btn big sun" data-a="go" data-v="map">▶ ${t('play')}</button>
    <div class="row"><button class="btn" data-a="go" data-v="shop">🛍️ ${t('shop')}</button><button class="btn" data-a="go" data-v="album">📒 ${t('album')} ${Object.keys(S.stars).length}/${NSTK}</button></div></div>
-  <div class="foot"><span class="note">${t('grown')}</span><button class="btn sm${V.sure?' coral':''}" data-a="reset">${V.sure?t('reset2'):t('reset')}</button></div>`},
+  ${V.msg?`<div class="msg">${V.msg}</div>`:''}<div class="foot"><span class="note">${t('grown')}</span><button class="btn sm" data-a="reset">${t('reset')}</button></div>`},
+ gate(){setBg(S.eq.scene);const q=V.gq;
+  app.innerHTML=backBar('home','🔐 '+t('grown'))+(V.step==='hold'?`<div class="panel"><h2>⚠️</h2><p class="gain">${t('gate_hold')}</p><button class="btn big coral hold" id="hold"><span class="fill" id="holdfill"></span><span class="lbl">${t('gate_btn')}</span></button><button class="btn" data-a="go" data-v="home">${t('cancel')}</button></div>`:
+  `<div class="panel"><p class="gain">${t('gate_q',q.a,q.b)}</p><div class="opts" data-n="4" style="width:100%;--n:4">${q.opts.map(n=>`<button class="btn opt" style="font-size:2rem;min-height:76px" data-a="gateans" data-v="${n}">${n}</button>`).join('')}</div></div>`);
+  if(V.step==='hold')armHold()},
  map(){setBg('map');const ts=totalStars();
   app.innerHTML=backBar('home',t('worlds'))+`<div class="worlds">${WORLDS.map((w,i)=>{const open=ts>=w.need;
    return `<button class="world bg-${w.id}${open?'':' locked'}" data-a="world" data-v="${i}"><span class="ic">${open?w.icon:'🔒'}</span><span><b>${t('w_'+w.id)}</b><small>${open?`${t('s_'+w.id)} · ⭐ ${worldStars(w)}/${w.stages.length*3}`:t('need',w.need)}</small></span></button>`}).join('')}</div>
    ${V.msg?`<div class="msg">${V.msg}</div>`:''}`},
  world(){const w=WORLDS[V.wi];setBg(w.id);
   app.innerHTML=backBar('map',w.icon+' '+t('w_'+w.id))+`<div class="path">${w.stages.map((s,i)=>{const st=S.stars[skey(w,i)]||0,open=i===0||skey(w,i) in S.stars||skey(w,i-1) in S.stars;
-   return `<button class="btn stage" data-a="stage" data-v="${i}"${open?'':' disabled'}><span class="n">${open?i+1:'🔒'}</span><span class="ic">${KIND_IC[s.k]}</span><span class="nm">${t('k_'+(s.l||s.k))}</span><span class="st">${[1,2,3].map(n=>`<span class="${n>st?'off':''}">⭐</span>`).join('')}</span></button>`}).join('')}</div>`},
+   return `<button class="btn stage" data-a="stage" data-v="${i}"${open?'':' disabled'}><span class="n">${open?i+1:'🔒'}</span><span class="ic">${KIND_IC[s.k]}</span><span class="nm">${t('k_'+(s.l||s.k))}${i<PRACTICE?`<small class="prac">🎓 ${t('prac')}</small>`:''}</span><span class="st">${[1,2,3].map(n=>`<span class="${n>st?'off':''}">⭐</span>`).join('')}</span></button>`}).join('')}</div>`},
  quiz(){const q=G.q,pre=q.pre&&!G.shown;
   app.innerHTML=playBar(`<div class="dots">${Array.from({length:G.total},(_,i)=>`<i class="${i<G.n-1?'on':''}"></i>`).join('')}</div>`)+
   `<div class="prompt"><button class="btn sm" data-a="say" aria-label="listen">🔊</button><span>${pre?q.preQ:q.q}</span></div>
   <div class="vis">${pre?q.pre:q.vis}</div>
-  <div class="opts"${pre?' style="visibility:hidden"':''}>${q.opts.map((o,i)=>`<button class="btn opt" data-a="ans" data-v="${i}">${o.h}</button>`).join('')}</div><div class="buddy" id="buddy">${heroHTML()}</div>`},
+  <div class="opts" data-n="${q.opts.length}" style="--n:${q.opts.length}${pre?';visibility:hidden':''}">${q.opts.map((o,i)=>`<button class="btn opt" data-a="ans" data-v="${i}">${o.h}</button>`).join('')}</div>`},
  memory(){const cols=G.a<=3?3:G.a>=10?5:4;
   app.innerHTML=playBar('<span class="sp"></span>')+`<div class="prompt"><button class="btn sm" data-a="say" aria-label="listen">🔊</button><span>${t('q_memory')}</span></div><div class="cards" id="cards" style="grid-template-columns:repeat(${cols},1fr)"></div>`;drawCards()},
  simon(){app.innerHTML=playBar(`<div class="dots">${Array.from({length:G.rounds},(_,i)=>`<i class="${i<G.round?'on':''}"></i>`).join('')}</div>`)+
-  `<div class="prompt"><span id="smsg">${t('q_watch')}</span></div><div class="gems">${GEMS.map((g,i)=>`<button class="btn gem" data-a="gem" data-gem="${i}" data-v="${i}" style="background:${g[0]}">💎</button>`).join('')}</div><div class="buddy" id="buddy">${heroHTML()}</div>`},
+  `<div class="prompt"><span id="smsg">${t('q_watch')}</span></div><div class="gems">${GEMS.map((g,i)=>`<button class="btn gem" data-a="gem" data-gem="${i}" data-v="${i}" style="background:${g[0]}">💎</button>`).join('')}</div>`},
  result(){const r=V.res,w=WORLDS[r.wi];setBg(w.id);
   app.innerHTML=`<div class="bar"><span class="sp"></span>${wallet()}</div><div class="panel"><div style="font-size:4.5rem">${heroHTML()}</div><h2>${t('r'+r.stars)}</h2>
-  <div class="stars">${[1,2,3].map(n=>`<span class="${n>r.stars?'off':''}">⭐</span>`).join('')}</div><div class="gain">+${r.earn} 🪙</div>
+  <div class="stars">${[1,2,3].map(n=>`<span class="${n>r.stars?'off':''}">⭐</span>`).join('')}</div>${r.practice?`<div class="msg">🎓 ${t('practice')}</div>`:`<div class="gain">+${r.earn} 🪙</div>${r.replay?`<div class="msg">${t('replay')}</div>`:''}`}
   ${r.sticker?`<div class="newst">${t('newst')} <em>${r.sticker}</em></div>`:''}${r.newWorld?`<div class="newst">🔓 ${t('newworld')}</div>`:''}
   ${r.si<w.stages.length-1?`<button class="btn big sun" data-a="stage" data-v="${r.si+1}">${t('next')} ▶</button>`:''}
   <div class="menu"><div class="row"><button class="btn" data-a="stage" data-v="${r.si}">🔁 ${t('again')}</button><button class="btn" data-a="go" data-v="map">🗺️ ${t('map')}</button><button class="btn" data-a="go" data-v="shop">🛍️ ${t('shop')}</button></div></div></div>`},
- shop(){setBg(S.eq.scene);const cat=V.tab||'hero';
-  app.innerHTML=backBar('home',t('shop'))+`<div class="preview">${heroHTML()}</div>
-  <div class="tabs">${Object.keys(SHOP).map(c=>`<button class="btn sm" data-a="tab" data-v="${c}" aria-pressed="${c===cat}">${SHOP[c][c==='scene'?0:1][1]} ${t('t_'+c)}</button>`).join('')}</div>
-  ${V.msg?`<div class="msg">${V.msg}</div>`:''}
-  <div class="items">${SHOP[cat].map(it=>{const own=S.own[cat].includes(it[0]),eq=S.eq[cat]===it[0];
-   return `<button class="btn item${eq?' eq':own?' own':S.coins<it[2]?' poor':''}" data-a="buy" data-v="${it[0]}"><span class="e">${it[1]}</span><span class="p">${eq?'✓ '+t('using'):own?t('use'):'🪙 '+it[2]}</span></button>`}).join('')}</div>`},
+ shop(){setBg(S.eq.scene);const cat=V.tab||'hero',ts=totalStars(),deal=dayDeal(),pool=eggPool();
+  const isEq=(c,id)=>MULTI[c]?S.eq[c].includes(id):S.eq[c]===id;
+  app.innerHTML=backBar('home',t('shop'))+`<div class="preview">${heroHTML()}</div>${roomHTML()}
+  <div class="specials">
+   <button class="btn special egg${pool.length?'':' poor'}" data-a="egg"><span class="e">🥚</span><span><b>${t('egg')}</b><small>${pool.length?t('egg_d'):t('egg_none')}</small><span class="p">🪙 ${EGG}</span></span></button>
+   ${deal?`<button class="btn special deal" data-a="deal"><span class="e">${deal.it[1]}</span><span><b>${t('deal')}</b><small><s>🪙 ${deal.it[2]}</s></small><span class="p">🪙 ${deal.price}</span></span></button>`:''}
+  </div>
+  <div class="tabs">${Object.keys(SHOP).map(c=>`<button class="btn sm" data-a="tab" data-v="${c}" aria-pressed="${c===cat}">${SHOP[c][c==='scene'?0:1][1]} ${t('t_'+c)} <small>${S.own[c].length}/${SHOP[c].length}</small></button>`).join('')}</div>
+  ${V.msg?`<div class="msg">${V.msg}</div>`:''}${cat==='decor'?`<div class="msg">${t('decor_tip',MULTI.decor)}</div>`:''}
+  <div class="items">${SHOP[cat].map(it=>{const own=S.own[cat].includes(it[0]),eq=isEq(cat,it[0]),r=rarity(it[2]),ns=needStars(it),locked=!own&&ns>ts;
+   return `<button class="btn item r${r}${eq?' eq':own?' own':locked||S.coins<it[2]?' poor':''}" data-a="buy" data-v="${it[0]}"><span class="tag">${t('rar'+r)}</span><span class="e">${it[1]}</span><span class="p">${eq?'✓ '+t('using'):own?t('use'):locked?'🔒 ⭐ '+ns:'🪙 '+it[2]}</span></button>`}).join('')}</div>`},
+ egg(){setBg(S.eq.scene);const [c,it]=V.got;
+  app.innerHTML=backBar('shop',t('egg'))+`<div class="panel"><div class="crack">🥚</div><div class="reveal r${rarity(it[2])}">${it[1]}</div><h2>${t('egg_got')}</h2><span class="tag">${t('t_'+c)} · ${t('rar'+rarity(it[2]))}</span>
+   <div class="preview">${heroHTML()}</div><div class="menu"><div class="row"><button class="btn sun" data-a="egg">🥚 ${t('again')} · 🪙 ${EGG}</button><button class="btn" data-a="go" data-v="shop">🛍️ ${t('shop')}</button></div></div></div>`},
  album(){setBg(S.eq.scene);
-  app.innerHTML=backBar('home',t('album'))+`<div class="msg">${t('got',Object.keys(S.stars).length,NSTK)}</div>`+WORLDS.map((w,wi)=>`<div class="wlabel">${w.icon} ${t('w_'+w.id)}</div><div class="album">${w.stages.map((_,si)=>{const got=skey(w,si) in S.stars;return `<div class="slot${got?' got':''}">${got?STK[w.id][si]:'?'}</div>`}).join('')}</div>`).join('')}
+  app.innerHTML=backBar('home',t('album'))+`<div class="msg">${t('got',Object.keys(S.stars).length,NSTK)}</div>`+WORLDS.map((w,wi)=>`<div class="wlabel">${w.icon} ${t('w_'+w.id)}</div><div class="album">${w.stages.map((_,si)=>{const got=skey(w,si) in S.stars;return `<div class="slot${got?' got':''}">${got?STK[w.id][w.stages[si].id]:'?'}</div>`}).join('')}</div>`).join('')}
 };
-const playBar=mid=>`<div class="bar"><button class="btn sm" data-a="quit" aria-label="close">✕</button>${mid}<span class="pill" id="coins">🪙 ${S.coins}</span></div>`;
+const playBar=mid=>`<div class="bar"><button class="btn sm" data-a="quit" aria-label="close">✕</button>${mid}<span class="buddy" id="buddy" aria-hidden="true">${heroHTML()}</span><span class="pill" id="coins">🪙 ${S.coins}</span></div>`;
 function updCoins(){const c=document.getElementById('coins');if(c)c.textContent='🪙 '+S.coins;const b=document.getElementById('buddy');if(b){b.classList.remove('yay');void b.offsetWidth;b.classList.add('yay')}}
 
 /* ---------- play ---------- */
 function startStage(wi,si){const st=WORLDS[wi].stages[si];setBg(WORLDS[wi].id);
-  G={wi,si,k:st.k,a:st.a,b:st.b,usedK:new Set(),usedA:new Set(),usedV:new Set(),prevO:new Set(),n:0,total:6,miss:0,earn:0,lock:false};V={screen:'play'};
+  G={wi,si,k:st.k,a:st.a,b:st.b,val:stageVal(wi,si),replay:skey(WORLDS[wi],si) in S.stars,qMissed:false,usedK:new Set(),usedA:new Set(),usedV:new Set(),prevO:new Set(),n:0,total:6,miss:0,earn:0,lock:false};V={screen:'play'};
   if(st.k==='memory')return startMemory();if(st.k==='simon')return startSimon();nextQ()}
-function nextQ(){if(G.n>=G.total)return finish();const q=freshQ();G.q=q;G.n++;G.lock=false;G.shown=false;G.pos=0;R.quiz();
+function nextQ(){if(G.n>=G.total)return finish();const q=freshQ();G.q=q;G.n++;G.lock=false;G.qMissed=false;G.shown=false;G.pos=0;R.quiz();
   if(q.pre){G.lock=true;speak(q.preQ);later(()=>{G.shown=true;G.lock=false;R.quiz();speak(q.q)},q.preMs)}else speak(q.say||q.q)}
-function earn(n){S.coins+=n;G.earn+=n;updCoins()}
-function finish(){const stars=G.miss===0?3:G.miss<=2?2:1,w=WORLDS[G.wi],key=skey(w,G.si),before=totalStars(),first=!(key in S.stars);
-  S.coins+=stars*10;G.earn+=stars*10;S.stars[key]=Math.max(S.stars[key]||0,stars);
-  const res={wi:G.wi,si:G.si,stars,earn:G.earn};
-  if(first)res.sticker=STK[w.id][G.si];
+const stageVal=(wi,si)=>4+2*wi+Math.floor(si/2);
+function earn(n){if(n<=0)return;S.coins+=n;G.earn+=n;updCoins()}
+/* coins for one right answer: full on a stage not finished yet, a third on a replay, none after a wrong try */
+const PRACTICE=3;
+function ansCoins(mult=1){if(G.qMissed||G.si<PRACTICE)return 0;return mult*(G.replay?Math.ceil(G.val/3):G.val)}
+function finish(){const stars=G.miss===0?3:G.miss<=2?2:1,w=WORLDS[G.wi],key=skey(w,G.si),before=totalStars(),prev=S.stars[key]||0,first=!(key in S.stars),v=G.val;
+  const bonus=G.si<PRACTICE?0:Math.max(0,stars-prev)*v*3+(first?v*5:stars===3?v:0);
+  S.coins+=bonus;G.earn+=bonus;S.stars[key]=Math.max(prev,stars);
+  const res={wi:G.wi,si:G.si,stars,earn:G.earn,replay:!first,practice:G.si<PRACTICE};
+  if(first)res.sticker=STK[w.id][w.stages[G.si].id];
   const after=totalStars();res.newWorld=WORLDS.some(x=>x.need>before&&x.need<=after);
   save();G=null;sfx.win();go('result',{res,wi:res.wi})}
 
@@ -530,33 +619,45 @@ const ACT={
  go(v){sfx.tap();go(v)},
  lang(){S.lang=S.lang==='en'?'he':'en';save();draw()},
  sound(){S.sound=!S.sound;save();draw();sfx.tap()},
- reset(){if(!V.sure){V.sure=true;return draw()}try{localStorage.removeItem(LS)}catch(e){}const lang=S.lang;load({coins:0});S.lang=lang;save();go('home')},
+ reset(){sfx.tap();const a=6+rnd(4),b=6+rnd(4),ans=a*b,set=new Set([ans]);while(set.size<4)set.add(ans+pick([-10,-a,-b,-1,1,b,a,10,12]));go('gate',{gq:{a,b,ans,opts:shuffle([...set])}})},
+ gateans(v){if(+v===V.gq.ans){sfx.ok();V.step='hold';draw()}else{sfx.bad();go('home',{msg:t('gate_wrong')})}},
  world(v){const w=WORLDS[+v];if(totalStars()<w.need){sfx.bad();V.msg='🔒 '+t('need',w.need);return draw()}sfx.tap();go('world',{wi:+v})},
  stage(v){sfx.tap();startStage(V.wi,+v)},
  quit(){const wi=G?G.wi:V.wi;G=null;save();try{speechSynthesis.cancel()}catch(e){}go('world',{wi})},
  say(){speak(G&&G.q?(G.q.say||G.q.q):t('q_memory'))},
  ans(v,el){if(!G||G.lock||el.classList.contains('wrong')||el.classList.contains('right'))return;const o=G.q.opts[+v];
   if(G.q.spell){const sp=G.q.spell;if(o.ch===sp[G.pos]){el.classList.add('right');const b=document.querySelectorAll('#spell b')[G.pos];if(b){b.textContent=o.ch;b.classList.remove('q')}G.pos++;tone(500+G.pos*70,.1);
-    if(G.pos===sp.length){G.lock=true;sfx.ok();earn(5);later(nextQ,1100)}}else{el.classList.add('wrong');G.miss++;sfx.bad();setTimeout(()=>el.classList.remove('wrong'),450)}return}
-  if(o.ok){G.lock=true;el.classList.add('right');sfx.ok();earn(5);later(nextQ,950)}else{el.classList.add('wrong');G.miss++;sfx.bad()}},
+    if(G.pos===sp.length){G.lock=true;sfx.ok();earn(ansCoins());later(nextQ,1100)}}else{el.classList.add('wrong');G.miss++;G.qMissed=true;sfx.bad();setTimeout(()=>el.classList.remove('wrong'),450)}return}
+  if(o.ok){G.lock=true;el.classList.add('right');sfx.ok();earn(ansCoins());later(nextQ,950)}else{el.classList.add('wrong');G.miss++;G.qMissed=true;sfx.bad()}},
  card(v){const i=+v,c=G.cards[i];if(G.lock||c.open||c.done)return;c.open=true;sfx.tap();
   if(G.first<0){G.first=i;return drawCards()}
   const f=G.cards[G.first];G.first=-1;G.moves++;
-  if(f.e===c.e){f.done=c.done=true;drawCards();sfx.ok();earn(5);
+  if(f.e===c.e){f.done=c.done=true;drawCards();sfx.ok();earn(ansCoins());
    if(G.cards.every(x=>x.done)){const p=G.a;G.miss=G.moves<=Math.ceil(p*1.7)+1?0:G.moves<=Math.ceil(p*2.5)+1?1:3;later(finish,800)}}
   else{G.lock=true;drawCards();later(()=>{f.open=c.open=false;G.lock=false;drawCards()},950)}},
  gem(v){if(!G||G.phase!=='go')return;v=+v;lite(v);
-  if(v===G.seq[G.inp]){G.inp++;if(G.inp===G.seq.length){G.phase='wait';G.round++;earn(10);later(()=>{sfx.ok();if(G.round>=G.rounds)finish();else{R.simon();newRound()}},500)}}
-  else{G.miss++;G.phase='wait';later(()=>{sfx.bad();playSeq()},450)}},
+  if(v===G.seq[G.inp]){G.inp++;if(G.inp===G.seq.length){G.phase='wait';G.round++;earn(ansCoins(2));G.qMissed=false;later(()=>{sfx.ok();if(G.round>=G.rounds)finish();else{R.simon();newRound()}},500)}}
+  else{G.miss++;G.qMissed=true;G.phase='wait';later(()=>{sfx.bad();playSeq()},450)}},
  tab(v){sfx.tap();V.tab=v;V.msg='';draw()},
  buy(v){const cat=V.tab||'hero',it=item(cat,v);V.msg='';
-  if(S.own[cat].includes(v)){S.eq[cat]=(S.eq[cat]===v&&cat!=='hero'&&cat!=='scene')?'':v;sfx.tap()}
-  else if(S.coins>=it[2]){S.coins-=it[2];S.own[cat].push(v);S.eq[cat]=v;sfx.buy()}
+  if(S.own[cat].includes(v)){V.msg=equip(cat,v);sfx.tap()}
+  else if(needStars(it)>totalStars()){V.msg=t('needst',needStars(it));sfx.bad()}
+  else if(S.coins>=it[2])purchase(cat,it,it[2]);
   else{V.msg=t('poor',it[2]-S.coins);sfx.bad()}
-  save();draw()}
+  save();draw()},
+ deal(){const d=dayDeal();V.msg='';if(!d)return;if(S.coins<d.price){V.msg=t('poor',d.price-S.coins);sfx.bad()}else{purchase(d.c,d.it,d.price);V.tab=d.c}save();draw()},
+ egg(){const pool=eggPool();V.msg='';if(!pool.length){sfx.bad();return go('shop',{tab:V.tab,msg:t('egg_none')})}
+  if(S.coins<EGG){V.msg=t('poor',EGG-S.coins);sfx.bad();return go('shop',{tab:V.tab,msg:V.msg})}
+  const got=pick(pool);purchase(got[0],got[1],EGG);save();go('egg',{got,tab:got[0]})}
 };
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;ACT[b.dataset.a](b.dataset.v,b)});
 
+function armHold(){const b=document.getElementById('hold'),f=document.getElementById('holdfill');if(!b)return;let t0=0,raf=0;
+  const stop=()=>{cancelAnimationFrame(raf);t0=0;f.style.width='0%'};
+  const step=ts=>{if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/3000);f.style.width=(p*100)+'%';if(p>=1){eraseAll();return}raf=requestAnimationFrame(step)};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();stop();raf=requestAnimationFrame(step)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
+  b.addEventListener('contextmenu',e=>e.preventDefault())}
+function eraseAll(){try{localStorage.removeItem(LS)}catch(e){}const lang=S.lang;load({coins:0});S.lang=lang;save();go('home')}
 function start(seed){load(seed);go('home')}
 if(typeof window!=='undefined'){
   window.claude?.hot?.snapshot?.(()=>S);
