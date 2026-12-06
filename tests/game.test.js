@@ -54,7 +54,9 @@ test('no question shows its answer in the picture or the prompt', () => {
         if (q.spell) continue;
         const a = String(q.opts.find(o => o.ok).h), at = strip(a);
         const wrongShown = q.opts.filter(o => !o.ok).some(o => q.vis.includes(String(o.h)));
-        const inVis = q.vis.includes(a) || (at && strip(q.vis).split(/\s+/).includes(at));
+        // Answers with markup (shapes, clocks) are compared as markup; plain answers only against visible text,
+        // so a number like 3 is not "found" inside an attribute such as max-width:340px.
+        const inVis = a.includes('<') ? q.vis.includes(a) : Boolean(at) && strip(q.vis).split(/\s+/).includes(at);
         const inPrompt = at && q.q.split(/[\s?.!,:]+/).includes(at);
         if ((inVis && !wrongShown) || inPrompt) shown++;
       }
