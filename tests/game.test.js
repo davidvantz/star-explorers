@@ -1,0 +1,145 @@
+import './setup.js';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { WORLDS, SHOP, STK, NSTK, KIND_IC, MULTI, needStars, stageVal, PRACTICE } from '../src/data.js';
+import { S, load, WELCOME, isNew, totalStars } from '../src/state.js';
+import { t } from '../src/i18n.js';
+import { GEN, freshQ, ansOf } from '../src/questions.js';
+import { G, ACT, startStage, finish, ansCoins } from '../src/game.js';
+import { R, V } from '../src/ui.js';
+
+const LANGS = ['en', 'he'];
+const quizStages = () => WORLDS.flatMap((w, wi) => w.stages.map((st, si) => ({ w, wi, st, si })))
+  .filter(({ st }) => st.k !== 'memory' && st.k !== 'simon');
+const strip = h => String(h).replace(/<[^>]+>/g, '').trim();
+
+test('every stage has a label, an icon and a sticker', () => {
+  load({ coins: 0 });
+  for (const lang of LANGS) {
+    S.lang = lang;
+    for (const w of WORLDS) for (const st of w.stages) {
+      assert.equal(typeof t('k_' + (st.l || st.k)), 'string', `${lang} label ${st.k}`);
+      assert.ok(KIND_IC[st.k], `icon ${st.k}`);
+      assert.ok(STK[w.id][st.id], `sticker ${w.id} ${st.id}`);
+    }
+  }
+  assert.equal(NSTK, 81);
+});
+
+test('every question has exactly one right answer and no broken text', () => {
+  load({ coins: 0 });
+  for (const lang of LANGS) {
+    S.lang = lang;
+    for (const { st } of quizStages()) for (let i = 0; i < 150; i++) {
+      const q = GEN[st.k](st.a, st.b);
+      const text = q.q + q.vis + q.opts.map(o => o.h).join('');
+      assert.ok(!/undefined|NaN/.test(text), `${lang} ${st.k}: ${q.q}`);
+      if (q.spell) { assert.equal(q.opts.length, q.spell.length + 1); continue; }
+      assert.equal(q.opts.filter(o => o.ok).length, 1, `${lang} ${st.k}`);
+      if (st.k !== 'odd') assert.equal(new Set(q.opts.map(o => o.h)).size, q.opts.length, `${lang} ${st.k} duplicate options`);
+    }
+  }
+});
+
+test('no question shows its answer in the picture or the prompt', () => {
+  load({ coins: 0 });
+  for (const lang of LANGS) {
+    S.lang = lang;
+    for (const { w, st } of quizStages()) {
+      if (st.k === 'gone') continue; // shows the items first on purpose
+      let shown = 0;
+      const n = 150;
+      for (let i = 0; i < n; i++) {
+        const q = GEN[st.k](st.a, st.b);
+        if (q.spell) continue;
+        const a = String(q.opts.find(o => o.ok).h), at = strip(a);
+        const wrongShown = q.opts.filter(o => !o.ok).some(o => q.vis.includes(String(o.h)));
+        const inVis = q.vis.includes(a) || (at && strip(q.vis).split(/\s+/).includes(at));
+        const inPrompt = at && q.q.split(/[\s?.!,:]+/).includes(at);
+        if ((inVis && !wrongShown) || inPrompt) shown++;
+      }
+      assert.ok(shown <= n * 0.2, `${lang} ${w.id} ${st.k}: answer visible in ${shown}/${n}`);
+    }
+  }
+});
+
+test('questions inside a stage do not repeat', () => {
+  load({ coins: 0 });
+  for (const lang of LANGS) {
+    S.lang = lang;
+    for (const { wi, si, st } of quizStages()) {
+      startStage(wi, si);
+      const seen = [ansOf(G.q) + '|' + G.q.vis];
+      for (let i = 1; i < 6; i++) { const q = freshQ(); seen.push(ansOf(q) + '|' + q.vis); }
+      assert.equal(new Set(seen).size, 6, `${lang} ${st.k}`);
+    }
+  }
+});
+
+test('coins: practice stages pay nothing, wrong tries pay nothing, replays pay less', () => {
+  load({ coins: 0 });
+  S.stars = {};
+  startStage(0, PRACTICE - 1); G.qMissed = false;
+  assert.equal(ansCoins(), 0, 'practice stage');
+  startStage(0, PRACTICE); G.qMissed = false;
+  const full = ansCoins();
+  assert.equal(full, stageVal(0, PRACTICE));
+  G.qMissed = true;
+  assert.equal(ansCoins(), 0, 'after a wrong try');
+  G.qMissed = false; G.replay = true;
+  assert.ok(ansCoins() < full, 'replay pays less');
+  startStage(1, 0); G.miss = 0; finish();
+  assert.equal(V.res.earn, 0);
+  assert.equal(V.res.practice, true);
+  assert.ok(V.res.sticker, 'practice stage still gives a sticker');
+});
+
+test('new players get welcome coins, saved players keep theirs', () => {
+  localStorage.removeItem('star-explorers-v1');
+  load({});
+  assert.equal(isNew, true);
+  assert.equal(S.coins, WELCOME);
+  S.coins = 7; localStorage.setItem('star-explorers-v1', JSON.stringify(S));
+  load({});
+  assert.equal(isNew, false);
+  assert.equal(S.coins, 7);
+  localStorage.removeItem('star-explorers-v1');
+});
+
+test('old saves gain the new shop categories', () => {
+  load({ coins: 10, own: { hero: ['fox', 'tiger'], pet: ['chick'], hat: [], scene: ['meadow'] }, eq: { hero: 'tiger', pet: 'chick', hat: '', scene: 'meadow' } });
+  assert.ok(Array.isArray(S.eq.decor));
+  for (const c in SHOP) assert.ok(Array.isArray(S.own[c]), c);
+  R.home();
+});
+
+test('shop: ids are unique, room is capped, legendary items need stars, egg and deal work', () => {
+  for (const c in SHOP) assert.equal(new Set(SHOP[c].map(x => x[0])).size, SHOP[c].length, c);
+  load({ coins: 50000 });
+  S.lang = 'en';
+  ACT.tab('decor');
+  for (const it of SHOP.decor.slice(0, 8)) ACT.buy(it[0]);
+  assert.equal(S.eq.decor.length, MULTI.decor);
+  ACT.tab('hero');
+  const legend = SHOP.hero.find(it => needStars(it) > totalStars());
+  ACT.buy(legend[0]);
+  assert.ok(!S.own.hero.includes(legend[0]), 'legendary bought without stars');
+  const before = S.coins;
+  ACT.egg();
+  assert.equal(V.screen, 'egg');
+  assert.ok(S.coins < before);
+  ACT.deal();
+  R.shop();
+});
+
+test('erasing progress needs the right answer', () => {
+  load({ coins: 500 });
+  ACT.reset();
+  assert.equal(V.screen, 'gate');
+  ACT.gateans(V.gq.ans + 1);
+  assert.equal(V.screen, 'home');
+  assert.equal(S.coins, 500, 'wrong answer erased nothing');
+  ACT.reset();
+  ACT.gateans(V.gq.ans);
+  assert.equal(V.step, 'hold');
+});
