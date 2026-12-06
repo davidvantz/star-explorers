@@ -145,3 +145,14 @@ test('erasing progress needs the right answer', () => {
   ACT.gateans(V.gq.ans);
   assert.equal(V.step, 'hold');
 });
+
+test('every drawing belongs to a real shop item and renders as an SVG', async () => {
+  const { DRAW, MAP, artFor } = await import('../src/art.js');
+  for (const cat in MAP) for (const id in MAP[cat]) {
+    assert.ok(SHOP[cat].some(it => it[0] === id), `${cat}/${id} is not in the shop`);
+    assert.ok(DRAW[MAP[cat][id]], `${cat}/${id} has no drawing`);
+    const s = artFor(cat, id);
+    assert.match(s, /^<svg class="art" viewBox="0 0 100 100"[^>]*>[\s\S]*<\/svg>$/);
+    assert.ok(!/undefined|NaN/.test(s), `${cat}/${id}`);
+  }
+});
