@@ -134,16 +134,20 @@ test('shop: ids are unique, room is capped, legendary items need stars, egg and 
   R.shop();
 });
 
-test('erasing progress needs the right answer', () => {
+test('grown-ups area needs the right answer, and erasing needs a hold', () => {
   load({ coins: 500 });
-  ACT.reset();
+  ACT.grown();
   assert.equal(V.screen, 'gate');
   ACT.gateans(V.gq.ans + 1);
   assert.equal(V.screen, 'home');
   assert.equal(S.coins, 500, 'wrong answer erased nothing');
-  ACT.reset();
+  ACT.grown();
   ACT.gateans(V.gq.ans);
+  assert.equal(V.screen, 'parent');
+  ACT.erase();
+  assert.equal(V.screen, 'gate');
   assert.equal(V.step, 'hold');
+  assert.equal(V.next, 'erase');
 });
 
 test('every drawing belongs to a real shop item and renders as an SVG', async () => {

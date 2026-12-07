@@ -1,0 +1,24 @@
+rules_version = '2';
+
+// Star Explorers: each signed-in parent can read and write only their own family's data.
+// Paste this into Firebase console > Firestore Database > Rules, then Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /families/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['profiles', 'updatedAt'])
+        && request.resource.data.profiles is list
+        && request.resource.data.profiles.size() <= 4;
+
+      match /profiles/{pid} {
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['save', 'updatedAt'])
+          && request.resource.data.save is string
+          && request.resource.data.save.size() < 200000;
+      }
+    }
+    // Everything else stays closed.
+  }
+}

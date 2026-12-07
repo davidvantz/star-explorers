@@ -6,6 +6,13 @@ import {DRAW, artify, pic} from './art.js';
 import {burst, confetti, enter} from './fx.js';
 import {t} from './i18n.js';
 import {S, item, totalStars, worldStars} from './state.js';
+import {cloud} from './cloud.js';
+import {MAX_NAME, MAX_PROFILES} from './sync.js';
+
+/** Names come from parents: escape them before they go into the page. */
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kidPic=p=>pic('hero',item('hero',p.hero)||SHOP.hero[0]);
+const activeKid=()=>cloud.status==='in'&&cloud.profiles.find(p=>p.id===cloud.active);
 
 let V={screen:'home'};
 const setV=v=>{V=v};
@@ -31,14 +38,31 @@ const backBar=(to,title)=>`<div class="bar"><button class="btn sm" data-a="go" d
 
 const R={
  home(){setBg(S.eq.scene);
-  app.innerHTML=`<div class="bar"><button class="btn sm" data-a="lang">🌐 ${t('other')}</button><button class="btn sm" data-a="sound" aria-label="sound">${S.sound?'🔊':'🔇'}</button><span class="sp"></span>${wallet()}</div>
+  app.innerHTML=`<div class="bar"><button class="btn sm" data-a="lang">🌐 ${t('other')}</button><button class="btn sm" data-a="sound" aria-label="sound">${S.sound?'🔊':'🔇'}</button>${activeKid()?`<button class="btn sm kidchip" data-a="go" data-v="profiles" aria-label="${esc(t('who_plays'))}">${kidPic(activeKid())} ${esc(activeKid().name)}</button>`:''}<span class="sp"></span>${wallet()}</div>
   <h1 class="logo">${t('title')}</h1>
   <div class="home-hero">${heroHTML()}</div>${roomHTML()}
   <div class="menu"><button class="btn big sun" data-a="go" data-v="map">▶ ${t('play')}</button>
    <div class="row"><button class="btn" data-a="go" data-v="shop">🛍️ ${t('shop')}</button><button class="btn" data-a="go" data-v="album">📒 ${t('album')} ${Object.keys(S.stars).length}/${NSTK}</button></div></div>
-  ${V.msg?`<div class="msg">${V.msg}</div>`:''}<div class="foot"><span class="note">${t('grown')}</span><button class="btn sm" data-a="reset">${t('reset')}</button></div>`},
+  ${V.msg?`<div class="msg">${V.msg}</div>`:''}<div class="foot"><button class="btn sm" data-a="grown">🔐 ${t('grown')}</button></div>`},
+ parent(){setBg(S.eq.scene);const c=cloud,kids=c.profiles;
+  let body='';
+  if(c.status==='off'||c.status==='loading')body=`<p>${t('cloud_loading')}</p>`;
+  else if(c.status==='out')body=`<h2>${t('save_title')}</h2><p>${t('save_why')}</p><button class="btn big sun" data-a="signin">${t('signin')}</button>`;
+  else body=`<p class="who">${t('signed_as',esc(c.user.email||c.user.name||''))}</p><h3>${t('kids')}</h3>
+   ${kids.length?'':`<p>${t('first_kid')}</p>`}
+   ${kids.map(p=>`<div class="kid"><span class="kp">${kidPic(p)}</span><input id="n_${p.id}" maxlength="${MAX_NAME}" value="${esc(p.name)}" aria-label="${esc(t('kid_name'))}"><button class="btn sm" data-a="rename" data-v="${p.id}">${t('save_name')}</button><button class="btn sm${V.confirm===p.id?' coral':''}" data-a="delkid" data-v="${p.id}">${V.confirm===p.id?t('sure'):t('remove')}</button></div>`).join('')}
+   ${kids.length<MAX_PROFILES?`<div class="kid add"><input id="newkid" maxlength="${MAX_NAME}" placeholder="${esc(t('kid_name'))}" aria-label="${esc(t('kid_name'))}"><button class="btn sm sun" data-a="addkid">${t('add')}</button></div>${kids.length?'':`<label class="check"><input type="checkbox" id="usehere" checked> ${t('use_here')}</label>`}`:''}
+   <div class="row">${kids.length?`<button class="btn sun" data-a="go" data-v="profiles">${t('who_plays')}</button>`:''}<button class="btn" data-a="signout">${t('signout')}</button></div>`;
+  app.innerHTML=backBar('home','🔐 '+t('grown'))+`<div class="panel parent">${body}
+   ${c.error?`<div class="msg err">${esc(c.error)}</div>`:''}${V.msg?`<div class="msg">${V.msg}</div>`:''}
+   <hr><p class="small">${t('privacy')}</p>
+   <div class="row"><button class="btn sm" data-a="erase">${t('reset')}</button>${c.status==='in'?`<button class="btn sm coral" data-a="delacct">${t('delacct')}</button>`:''}</div></div>`},
+ profiles(){setBg(S.eq.scene);const kids=cloud.profiles;
+  app.innerHTML=`<div class="bar"><span class="sp"></span><button class="btn sm" data-a="grown">🔐 ${t('grown')}</button></div><h1 class="logo small">${t('who_plays')}</h1>
+  <div class="kids">${kids.map(p=>`<button class="btn kidbtn${p.id===cloud.active?' on':''}" data-a="pick" data-v="${p.id}"><span class="kp">${kidPic(p)}</span><b>${esc(p.name)}</b></button>`).join('')}</div>
+  ${kids.length?'':`<div class="msg">${t('no_kids')}</div>`}${V.msg?`<div class="msg">${V.msg}</div>`:''}`},
  gate(){setBg(S.eq.scene);const q=V.gq;
-  app.innerHTML=backBar('home','🔐 '+t('grown'))+(V.step==='hold'?`<div class="panel"><h2>⚠️</h2><p class="gain">${t('gate_hold')}</p><button class="btn big coral hold" id="hold"><span class="fill" id="holdfill"></span><span class="lbl">${t('gate_btn')}</span></button><button class="btn" data-a="go" data-v="home">${t('cancel')}</button></div>`:
+  app.innerHTML=backBar('home','🔐 '+t('grown'))+(V.step==='hold'?`<div class="panel"><h2>⚠️</h2><p class="gain">${t(V.next==='delacct'?'del_hold':'gate_hold')}</p><button class="btn big coral hold" id="hold"><span class="fill" id="holdfill"></span><span class="lbl">${t('gate_btn')}</span></button><button class="btn" data-a="go" data-v="home">${t('cancel')}</button></div>`:
   `<div class="panel"><p class="gain">${t('gate_q',q.a,q.b)}</p><div class="opts" data-n="4" style="width:100%;--n:4">${q.opts.map(n=>`<button class="btn opt" style="font-size:2rem;min-height:76px" data-a="gateans" data-v="${n}">${n}</button>`).join('')}</div></div>`);
   if(V.step==='hold')armHold()},
  map(){setBg('map');const ts=totalStars();

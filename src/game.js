@@ -5,7 +5,9 @@ import {artify} from './art.js';
 import {burst, coinGain} from './fx.js';
 import {t} from './i18n.js';
 import {freshQ} from './questions.js';
-import {S, WELCOME, item, load, save, totalStars} from './state.js';
+import {DEF, S, WELCOME, item, load, readKey, save, storeKey, totalStars, useKey} from './state.js';
+import {addProfile, cloud, deleteAccount, flushSave, openProfile, removeProfile, renameProfile, signIn, signOut, startCloud} from './cloud.js';
+import {profileKey} from './sync.js';
 import {R, V, dayDeal, draw, eggPool, equip, go, purchase, setBg, setV, updCoins} from './ui.js';
 import {pick, rnd, sample, shuffle} from './util.js';
 
@@ -42,8 +44,24 @@ const ACT={
  go(v){sfx.tap();go(v)},
  lang(){S.lang=S.lang==='en'?'he':'en';save();draw()},
  sound(){S.sound=!S.sound;save();draw();sfx.tap()},
- reset(){sfx.tap();const a=6+rnd(4),b=6+rnd(4),ans=a*b,set=new Set([ans]);while(set.size<4)set.add(ans+pick([-10,-a,-b,-1,1,b,a,10,12]));go('gate',{gq:{a,b,ans,opts:shuffle([...set])}})},
- gateans(v){if(+v===V.gq.ans){sfx.ok();V.step='hold';draw()}else{sfx.bad();go('home',{msg:t('gate_wrong')})}},
+ grown(){sfx.tap();const a=6+rnd(4),b=6+rnd(4),ans=a*b,set=new Set([ans]);while(set.size<4)set.add(ans+pick([-10,-a,-b,-1,1,b,a,10,12]));go('gate',{gq:{a,b,ans,opts:shuffle([...set])},next:'parent'})},
+ gateans(v){if(+v===V.gq.ans){sfx.ok();if(V.next==='parent'){startCloud();go('parent')}else{V.step='hold';draw()}}else{sfx.bad();go('home',{msg:t('gate_wrong')})}},
+ /* The parent screen is already behind the math question, so these go straight to the 3-second hold. */
+ erase(){go('gate',{step:'hold',next:'erase'})},
+ delacct(){go('gate',{step:'hold',next:'delacct'})},
+ signin(){signIn()},
+ async signout(){await flushSave();await signOut()},
+ async addkid(){const el=document.getElementById('newkid'),name=el&&el.value,here=document.getElementById('usehere');
+  const start=here&&here.checked?JSON.parse(JSON.stringify(S)):JSON.parse(JSON.stringify(DEF));
+  const p=await addProfile(name,start);if(!p){V.msg=t('kid_name_needed');return draw()}
+  try{localStorage.setItem(profileKey(cloud.user.uid,p.id),JSON.stringify(start))}catch(e){}
+  V.msg=t('kid_added',p.name);draw()},
+ async rename(pid){const el=document.getElementById('n_'+pid);await renameProfile(pid,el&&el.value);V.msg=t('saved');draw()},
+ async delkid(pid){if(V.confirm!==pid){V.confirm=pid;return draw()}
+  V.confirm=null;const wasActive=cloud.active===pid,uid=cloud.user.uid;
+  await removeProfile(pid,id=>{try{localStorage.removeItem(profileKey(uid,id))}catch(e){}});
+  if(wasActive)toDevice();draw()},
+ async pick(pid){sfx.tap();await openKid(pid);go('home')},
  world(v){const w=WORLDS[+v];if(totalStars()<w.need){sfx.bad();V.msg='🔒 '+t('need',w.need);return draw()}sfx.tap();go('world',{wi:+v})},
  stage(v){sfx.tap();startStage(V.wi,+v)},
  quit(){const wi=G?G.wi:V.wi;G=null;save();try{speechSynthesis.cancel()}catch(e){}go('world',{wi})},
@@ -75,11 +93,23 @@ const ACT={
 };
 function armHold(){const b=document.getElementById('hold'),f=document.getElementById('holdfill');if(!b)return;let t0=0,raf=0;
   const stop=()=>{cancelAnimationFrame(raf);t0=0;f.style.width='0%'};
-  const step=ts=>{if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/3000);f.style.width=(p*100)+'%';if(p>=1){eraseAll();return}raf=requestAnimationFrame(step)};
+  const step=ts=>{if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/3000);f.style.width=(p*100)+'%';if(p>=1){holdDone();return}raf=requestAnimationFrame(step)};
   b.addEventListener('pointerdown',e=>{e.preventDefault();stop();raf=requestAnimationFrame(step)});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
   b.addEventListener('contextmenu',e=>e.preventDefault())}
 /* A purchase: sparkles from the item and from the hero preview. */
 function celebrate(sel){if(typeof document==='undefined'||!document.querySelector)return;burst(document.querySelector(sel));burst(document.querySelector('.preview'),120)}
-function eraseAll(){try{localStorage.removeItem(LS)}catch(e){}const lang=S.lang;load({coins:WELCOME});S.lang=lang;save();go('home')}
+function holdDone(){if(V.next==='delacct')return deleteAll();eraseAll()}
+/* Erase the progress that is playing now: the device's own, or the current child's (which also resets their cloud copy). */
+function eraseAll(){try{localStorage.removeItem(storeKey())}catch(e){}const lang=S.lang;load({coins:WELCOME});S.lang=lang;save();go('home')}
+async function deleteAll(){const uid=cloud.user&&cloud.user.uid;if(!uid)return go('home');
+  const ok=await deleteAccount(id=>{try{localStorage.removeItem(profileKey(uid,id))}catch(e){}});
+  if(ok){toDevice();go('home',{msg:t('deleted')})}else go('parent')}
 
-export {ACT, G, ansCoins, armHold, drawCards, earn, eraseAll, finish, later, lite, newRound, nextQ, playSeq, smsg, startMemory, startSimon, startStage};
+/* Switching between children and the device's own progress. */
+let opened='';
+async function openKid(pid){const uid=cloud.user.uid,key=profileKey(uid,pid);opened=uid+':'+pid;
+  useKey(key);const merged=await openProfile(pid,readKey(key));load(merged&&merged.coins!==undefined?merged:{coins:WELCOME});save()}
+function toDevice(){opened='';useKey(null);load()}
+const openedKid=()=>opened;
+
+export {ACT, G, ansCoins, armHold, drawCards, earn, eraseAll, openKid, openedKid, toDevice, finish, later, lite, newRound, nextQ, playSeq, smsg, startMemory, startSimon, startStage};

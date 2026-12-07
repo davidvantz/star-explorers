@@ -1,5 +1,4 @@
 // Star Explorers: data
-import {later} from './game.js';
 import {sample} from './util.js';
 
 const LS='star-explorers-v1';

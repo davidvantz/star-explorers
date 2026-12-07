@@ -50,7 +50,21 @@ Plain ES modules, no build step and no dependencies. Browsers load `src/main.js`
 | `src/ui.js` | Screens and shop logic |
 | `src/game.js` | Playing a stage, coins, actions behind every button |
 | `src/audio.js` | Sound effects and spoken questions |
+| `src/fx.js`, `src/art.js` | Animations and the drawn (SVG) art |
+| `src/sync.js` | Pure helpers for cloud saves (merge, names, keys) |
+| `src/cloud.js` | Google sign-in and Firestore saves (Firebase, loaded only when a parent opens "For grown-ups") |
 | `src/main.js` | Start-up |
+| `firestore.rules` | Firestore security rules |
+
+## Cloud saves (optional)
+
+A parent opens **For grown-ups**, answers the math question and signs in with Google. Each child gets a profile (nickname + hero) and their progress is saved to Firestore, so it follows them to any device. Without sign-in the game works exactly as before and saves only on the device.
+
+- Firebase project: `star-explorers`. The web config in `src/cloud.js` is public by design; the rules protect the data.
+- Data: `families/{uid}` holds the profile list, `families/{uid}/profiles/{id}` holds one child's save. Up to 4 children.
+- Two devices: stars and owned items are merged (best of both), never lost.
+- Setup: Google sign-in on, authorized domain `davidvantz.github.io`, and the contents of `firestore.rules` published under Firestore → Rules.
+- Parents can delete the account and all data from the same screen.
 
 ## Run locally
 
