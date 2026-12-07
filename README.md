@@ -65,6 +65,7 @@ A parent opens **For grown-ups**, answers the math question and signs in with Go
 - Two devices: stars and owned items are merged (best of both), never lost.
 - Setup: Google sign-in on, authorized domain `davidvantz.github.io`, and the contents of `firestore.rules` published under Firestore → Rules.
 - Parents can delete the account and all data from the same screen.
+- `privacy.html` is the privacy policy (Hebrew and English), linked from "For grown-ups". Update its date when what is stored changes.
 
 ## Run locally
 

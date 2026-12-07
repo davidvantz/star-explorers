@@ -56,7 +56,7 @@ const R={
    <div class="row">${kids.length?`<button class="btn sun" data-a="go" data-v="profiles">${t('who_plays')}</button>`:''}<button class="btn" data-a="signout">${t('signout')}</button></div>`;
   app.innerHTML=backBar('home','🔐 '+t('grown'))+`<div class="panel parent">${body}
    ${c.error?`<div class="msg err">${esc(c.error)}</div>`:''}${V.msg?`<div class="msg">${V.msg}</div>`:''}
-   <hr><p class="small">${t('privacy')}</p>
+   <hr><p class="small">${t('privacy')} <a href="privacy.html#${S.lang}" target="_blank" rel="noopener">${t('privacy_link')}</a></p>
    <div class="row"><button class="btn sm" data-a="erase">${t('reset')}</button>${c.status==='in'?`<button class="btn sm coral" data-a="delacct">${t('delacct')}</button>`:''}</div></div>`},
  profiles(){setBg(S.eq.scene);const kids=cloud.profiles;
   app.innerHTML=`<div class="bar"><span class="sp"></span><button class="btn sm" data-a="grown">🔐 ${t('grown')}</button></div><h1 class="logo small">${t('who_plays')}</h1>
