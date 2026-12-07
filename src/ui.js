@@ -2,7 +2,7 @@
 import {sfx} from './audio.js';
 import {EGG, GEMS, KIND_IC, MULTI, NSTK, PRACTICE, SHOP, STK, WORLDS, needStars, rarity, skey} from './data.js';
 import {G, armHold, drawCards, smsg} from './game.js';
-import {artify, pic} from './art.js';
+import {DRAW, artify, pic} from './art.js';
 import {burst, confetti, enter} from './fx.js';
 import {t} from './i18n.js';
 import {S, item, totalStars, worldStars} from './state.js';
@@ -68,16 +68,16 @@ const R={
   const isEq=(c,id)=>MULTI[c]?S.eq[c].includes(id):S.eq[c]===id;
   app.innerHTML=backBar('home',t('shop'))+`<div class="preview">${heroHTML()}</div>${roomHTML()}
   <div class="specials">
-   <button class="btn special egg${pool.length?'':' poor'}" data-a="egg"><span class="e">🥚</span><span><b>${t('egg')}</b><small>${pool.length?t('egg_d'):t('egg_none')}</small><span class="p">🪙 ${EGG}</span></span></button>
+   <button class="btn special egg${pool.length?'':' poor'}" data-a="egg"><span class="e">${DRAW.egg()}</span><span><b>${t('egg')}</b><small>${pool.length?t('egg_d'):t('egg_none')}</small><span class="p">🪙 ${EGG}</span></span></button>
    ${deal?`<button class="btn special deal" data-a="deal"><span class="e">${pic(deal.c,deal.it)}</span><span><b>${t('deal')}</b><small><s>🪙 ${deal.it[2]}</s></small><span class="p">🪙 ${deal.price}</span></span></button>`:''}
   </div>
-  <div class="tabs">${Object.keys(SHOP).map(c=>`<button class="btn sm" data-a="tab" data-v="${c}" aria-pressed="${c===cat}">${c==='scene'?SHOP[c][0][1]:pic(c,SHOP[c][c==='hero'?0:1])} ${t('t_'+c)} <small>${S.own[c].length}/${SHOP[c].length}</small></button>`).join('')}</div>
+  <div class="tabs">${Object.keys(SHOP).map(c=>`<button class="btn sm" data-a="tab" data-v="${c}" aria-pressed="${c===cat}">${pic(c,SHOP[c][c==='hero'||c==='scene'?0:1])} ${t('t_'+c)} <small>${S.own[c].length}/${SHOP[c].length}</small></button>`).join('')}</div>
   ${V.msg?`<div class="msg">${V.msg}</div>`:''}${cat==='decor'?`<div class="msg">${t('decor_tip',MULTI.decor)}</div>`:''}
   <div class="items">${SHOP[cat].map(it=>{const own=S.own[cat].includes(it[0]),eq=isEq(cat,it[0]),r=rarity(it[2]),ns=needStars(it),locked=!own&&ns>ts;
    return `<button class="btn item r${r}${eq?' eq':own?' own':locked||S.coins<it[2]?' poor':''}" data-a="buy" data-v="${it[0]}"><span class="tag">${t('rar'+r)}</span><span class="e">${pic(cat,it)}</span><span class="p">${eq?'✓ '+t('using'):own?t('use'):locked?'🔒 ⭐ '+ns:'🪙 '+it[2]}</span></button>`}).join('')}</div>`},
  egg(){setBg(S.eq.scene);const [c,it]=V.got;
-  app.innerHTML=backBar('shop',t('egg'))+`<div class="panel"><div class="crack">🥚</div><div class="reveal r${rarity(it[2])}">${pic(c,it)}</div><h2>${t('egg_got')}</h2><span class="tag">${t('t_'+c)} · ${t('rar'+rarity(it[2]))}</span>
-   <div class="preview">${heroHTML()}</div><div class="menu"><div class="row"><button class="btn sun" data-a="egg">🥚 ${t('again')} · 🪙 ${EGG}</button><button class="btn" data-a="go" data-v="shop">🛍️ ${t('shop')}</button></div></div></div>`;
+  app.innerHTML=backBar('shop',t('egg'))+`<div class="panel"><div class="crack">${DRAW.egg()}</div><div class="reveal r${rarity(it[2])}">${pic(c,it)}</div><h2>${t('egg_got')}</h2><span class="tag">${t('t_'+c)} · ${t('rar'+rarity(it[2]))}</span>
+   <div class="preview">${heroHTML()}</div><div class="menu"><div class="row"><button class="btn sun" data-a="egg">${DRAW.egg()} ${t('again')} · 🪙 ${EGG}</button><button class="btn" data-a="go" data-v="shop">🛍️ ${t('shop')}</button></div></div></div>`;
   if(typeof document!=='undefined'&&document.querySelector)burst(document.querySelector('.reveal'),950)},
  album(){setBg(S.eq.scene);
   app.innerHTML=backBar('home',t('album'))+`<div class="msg">${t('got',Object.keys(S.stars).length,NSTK)}</div>`+WORLDS.map((w,wi)=>`<div class="wlabel">${w.icon} ${t('w_'+w.id)}</div><div class="album">${w.stages.map((_,si)=>{const got=skey(w,si) in S.stars;return `<div class="slot${got?' got':''}">${got?STK[w.id][w.stages[si].id]:'?'}</div>`}).join('')}</div>`).join('')}
