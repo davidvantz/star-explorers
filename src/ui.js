@@ -10,9 +10,9 @@ import {S, item, totalStars, worldStars} from './state.js';
 let V={screen:'home'};
 const setV=v=>{V=v};
 function heroHTML(){const h=item('hero',S.eq.hero)||SHOP.hero[0],g=c=>{const x=S.eq[c]&&item(c,S.eq[c]);return x?`<span class="${c}">${pic(c,x)}</span>`:''};
-  const f=S.eq.fx&&item('fx',S.eq.fx),fx=f?[1,2,3].map(i=>`<span class="fx f${i}">${f[1]}</span>`).join(''):'';
+  const f=S.eq.fx&&item('fx',S.eq.fx),fx=f?[1,2,3].map(i=>`<span class="fx f${i}">${pic('fx',f)}</span>`).join(''):'';
   return `<span class="hero">${fx}${g('hat')}<span>${pic('hero',h)}</span>${g('pet')}${g('ride')}${g('toy')}</span>`}
-function roomHTML(){const d=(S.eq.decor||[]).map(id=>item('decor',id)).filter(Boolean);return d.length?`<div class="room">${d.map(x=>`<span>${x[1]}</span>`).join('')}</div>`:''}
+function roomHTML(){const d=(S.eq.decor||[]).map(id=>item('decor',id)).filter(Boolean);return d.length?`<div class="room">${d.map(x=>`<span>${pic('decor',x)}</span>`).join('')}</div>`:''}
 function dayDeal(){const d=new Date(),seed=d.getFullYear()*400+d.getMonth()*32+d.getDate(),all=[];
   for(const c in SHOP)if(c!=='scene')for(const it of SHOP[c])if(it[2]>0&&!needStars(it)&&!S.own[c].includes(it[0]))all.push([c,it]);
   if(!all.length)return null;const [c,it]=all[(seed*7919)%all.length];return {c,it,price:Math.round(it[2]*.6/10)*10}}
