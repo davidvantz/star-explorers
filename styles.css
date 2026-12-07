@@ -99,6 +99,7 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .art{width:1.18em;height:1.18em;display:inline-block;vertical-align:-.2em;overflow:visible}
 .hero .art{filter:drop-shadow(0 .03em 0 rgba(27,33,69,.18))}
 .vis .art,.opt .art,.card .art{width:1.4em;height:1.4em;vertical-align:-.3em}
+.slot .art{width:1.55em;height:1.55em}
 .tabs .art{width:1.25em;height:1.25em;vertical-align:-.3em}
 .home-hero{text-align:center;font-size:clamp(6rem,30vw,10rem);padding-top:.4em;animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-10px)}}

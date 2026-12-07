@@ -21,7 +21,8 @@ function equip(c,id){if(MULTI[c]){const a=S.eq[c];const i=a.indexOf(id);if(i>=0)
   S.eq[c]=(S.eq[c]===id&&c!=='hero'&&c!=='scene')?'':id;return ''}
 function purchase(c,it,price){S.coins-=price;S.own[c].push(it[0]);if(MULTI[c]){if(S.eq[c].length<MULTI[c])S.eq[c].push(it[0])}else S.eq[c]=it[0];sfx.buy()}
 /* ---------- screens ---------- */
-const app={set innerHTML(h){document.getElementById('app').innerHTML=h}};
+/* Every screen goes through artify, so any emoji that has a drawing shows the drawing. */
+const app={set innerHTML(h){document.getElementById('app').innerHTML=artify(h)}};
 function go(screen,extra){const prev=V.screen;V=Object.assign({screen},extra||{});draw();if(prev!==screen)enter()}
 function draw(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='he'?'rtl':'ltr';document.title=t('title');R[V.screen]()}
 function setBg(c){document.body.className='bg-'+c}
