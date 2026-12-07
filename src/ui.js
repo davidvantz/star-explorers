@@ -6,7 +6,7 @@ import {DRAW, artify, pic} from './art.js';
 import {burst, confetti, enter} from './fx.js';
 import {t} from './i18n.js';
 import {S, item, totalStars, worldStars} from './state.js';
-import {cloud} from './cloud.js';
+import {cloud,mountSignIn,useOwnButton} from './cloud.js';
 import {MAX_NAME, MAX_PROFILES} from './sync.js';
 
 /** Names come from parents: escape them before they go into the page. */
@@ -31,7 +31,8 @@ function purchase(c,it,price){S.coins-=price;S.own[c].push(it[0]);if(MULTI[c]){i
 /* Every screen goes through artify, so any emoji that has a drawing shows the drawing. */
 const app={set innerHTML(h){document.getElementById('app').innerHTML=artify(h)}};
 function go(screen,extra){const prev=V.screen;V=Object.assign({screen},extra||{});draw();if(prev!==screen)enter()}
-function draw(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='he'?'rtl':'ltr';document.title=t('title');R[V.screen]()}
+function draw(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='he'?'rtl':'ltr';document.title=t('title');R[V.screen]();
+ const g=document.getElementById('gbtn');if(g)mountSignIn(g,S.lang)}
 function setBg(c){document.body.className='bg-'+c}
 const wallet=()=>`<span class="pill" id="coins">🪙 ${S.coins}</span><span class="pill">⭐ ${totalStars()}</span>`;
 const backBar=(to,title)=>`<div class="bar"><button class="btn sm" data-a="go" data-v="${to}">◀ ${t('back')}</button><h2 class="title">${title}</h2><span class="sp"></span>${wallet()}</div>`;
@@ -47,7 +48,7 @@ const R={
  parent(){setBg(S.eq.scene);const c=cloud,kids=c.profiles;
   let body='';
   if(c.status==='off'||c.status==='loading')body=`<p>${t('cloud_loading')}</p>`;
-  else if(c.status==='out')body=`<h2>${t('save_title')}</h2><p>${t('save_why')}</p><button class="btn big sun" data-a="signin">${t('signin')}</button>`;
+  else if(c.status==='out')body=`<h2>${t('save_title')}</h2><p>${t('save_why')}</p>${useOwnButton()?`<button class="btn big sun" data-a="signin">${t('signin')}</button>`:'<div id="gbtn" class="gbtn"></div>'}`;
   else body=`<p class="who">${t('signed_as',esc(c.user.email||c.user.name||''))}</p><h3>${t('kids')}</h3>
    ${kids.length?'':`<p>${t('first_kid')}</p>`}
    ${kids.map(p=>`<div class="kid"><span class="kp">${kidPic(p)}</span><input id="n_${p.id}" maxlength="${MAX_NAME}" value="${esc(p.name)}" aria-label="${esc(t('kid_name'))}"><button class="btn sm" data-a="rename" data-v="${p.id}">${t('save_name')}</button><button class="btn sm${V.confirm===p.id?' coral':''}" data-a="delkid" data-v="${p.id}">${V.confirm===p.id?t('sure'):t('remove')}</button></div>`).join('')}

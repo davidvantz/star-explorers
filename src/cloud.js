@@ -17,6 +17,24 @@ const FIREBASE_CONFIG = {
   appId: '1:300249699716:web:b7c19e0af9e3a4c3d4f9d1',
 };
 const SDK = 'https://www.gstatic.com/firebasejs/11.0.2/';
+// OAuth web client of the Firebase project (Authentication > Sign-in method > Google > Web SDK configuration).
+// With it, sign-in uses Google's own button and hands Firebase a token. That works in phone browsers that
+// block cross-site storage, where Firebase's popup/redirect fails with "missing initial state".
+const GOOGLE_CLIENT_ID = '300249699716-vd6uhri6ig6d8nvvqeiag1f6kko7rbuk.apps.googleusercontent.com';
+const GIS = 'https://accounts.google.com/gsi/client';
+
+let gisLoad = null, gisReady = false, gisDone = null;
+/** Load Google Identity Services once. */
+function loadGis() {
+  if (window.google && window.google.accounts && window.google.accounts.id) return Promise.resolve();
+  return gisLoad = gisLoad || new Promise((ok, no) => {
+    const sc = document.createElement('script');
+    sc.src = GIS; sc.async = true;
+    sc.onload = () => ok();
+    sc.onerror = () => { gisLoad = null; no(new Error('gis')); };
+    document.head.appendChild(sc);
+  });
+}
 
 /** The real backend: Firebase Auth + Firestore, loaded from Google's CDN on first use. */
 function firebaseBackend() {
@@ -35,13 +53,30 @@ function firebaseBackend() {
     load,
     loaded: () => !!fb,
     onAuth: cb => fb.auth.onAuthStateChanged(fb.au, u => cb(u ? { uid: u.uid, email: u.email, name: u.displayName } : null)),
-    // Popup, not redirect: redirect sign-in breaks when the game and Firebase live on different domains.
+    // Fallback when Google's button can't load: Firebase popup (fine on most computers).
     signIn: () => fb.auth.signInWithPopup(fb.au, new fb.auth.GoogleAuthProvider()),
+    hasButton: () => !!GOOGLE_CLIENT_ID,
+    /** Draw Google's sign-in button into `el`; `done(err)` runs after Firebase accepts (or rejects) the token. */
+    mountButton: async (el, lang, done) => {
+      await loadGis();
+      const id = window.google.accounts.id;
+      if (!gisReady) {
+        id.initialize({
+          client_id: GOOGLE_CLIENT_ID, ux_mode: 'popup', use_fedcm_for_button: true,
+          callback: r => fb.auth.signInWithCredential(fb.au, fb.auth.GoogleAuthProvider.credential(r.credential))
+            .then(() => gisDone && gisDone(), e => gisDone && gisDone(e)),
+        });
+        gisReady = true;
+      }
+      gisDone = done;
+      id.renderButton(el, { theme: 'outline', size: 'large', shape: 'pill', text: 'signin_with', locale: lang });
+    },
     signOut: () => fb.auth.signOut(fb.au),
     deleteUser: async () => {
       try { await fb.auth.deleteUser(fb.au.currentUser); }
       catch (e) {
-        if (e && e.code === 'auth/requires-recent-login') {
+        // Google asks for a fresh sign-in before deleting an account that signed in long ago.
+        if (e && e.code === 'auth/requires-recent-login' && !GOOGLE_CLIENT_ID) {
           await fb.auth.reauthenticateWithPopup(fb.au.currentUser, new fb.auth.GoogleAuthProvider());
           await fb.auth.deleteUser(fb.au.currentUser);
         } else throw e;
@@ -104,6 +139,20 @@ async function signIn() {
     fail(e, e && e.code === 'auth/popup-blocked' ? 'The sign-in window was blocked. Allow pop-ups for this site and try again.' : 'Sign-in did not work.');
   }
 }
+/** True when the sign-in screen should show Google's own button instead of ours. */
+const googleButton = () => !!(backend && backend.hasButton && backend.hasButton());
+let buttonFailed = false;
+/** Put Google's button into `el`. If it can't load, fall back to our button (Firebase popup). */
+async function mountSignIn(el, lang) {
+  if (!el || !googleButton() || buttonFailed) return;
+  try {
+    await backend.mountButton(el, lang, e => {
+      if (e) fail(e, 'Sign-in did not work.');
+    });
+  } catch (e) { buttonFailed = true; notify(); }
+}
+const useOwnButton = () => !googleButton() || buttonFailed;
+
 async function signOut() {
   try { await backend.signOut(); } catch (e) { fail(e, 'Sign-out did not work.'); }
 }
@@ -180,13 +229,19 @@ async function deleteAccount(removeLocal) {
     for (const pid of pids) await backend.deleteSave(uid, pid);
     await backend.deleteFamily(uid);
     await backend.deleteUser();
-  } catch (e) { return fail(e, 'Could not delete everything. Try again.'); }
+  } catch (e) {
+    if (e && e.code === 'auth/requires-recent-login') {
+      await signOut();
+      return fail(null, 'For safety, Google needs a fresh sign-in. Sign in again, then tap delete.');
+    }
+    return fail(e, 'Could not delete everything. Try again.');
+  }
   pids.forEach(pid => removeLocal && removeLocal(pid));
   ls.del(activeKey(uid)); ls.del(CLOUD_FLAG);
   return true;
 }
 
 export {
-  addProfile, closeProfile, cloud, deleteAccount, flushSave, onCloud, openProfile, pushSave, removeProfile,
-  renameProfile, signIn, signOut, startCloud, useBackend, wasSignedIn,
+  addProfile, closeProfile, cloud, deleteAccount, flushSave, mountSignIn, onCloud, openProfile, pushSave, removeProfile,
+  renameProfile, signIn, signOut, startCloud, useBackend, useOwnButton, wasSignedIn,
 };
