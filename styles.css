@@ -231,3 +231,4 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .msg{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:6px 14px;font-weight:600;text-align:center;align-self:center}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .gbtn{display:flex;justify-content:center;min-height:44px;margin:.6em 0}
+.grp.zero{width:9rem;height:6rem;border:4px dashed rgba(27,33,69,.45);border-radius:22px;background:rgba(255,255,255,.35);margin:auto}

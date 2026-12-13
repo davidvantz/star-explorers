@@ -78,6 +78,24 @@ test('questions inside a stage do not repeat', () => {
   }
 });
 
+test('stages with few answers still give 6 different right answers', () => {
+  load({ coins: 0 });
+  const want = [['jungle', 'count', 5], ['space', 'sides'], ['nature', 'home'], ['nature', 'legs']];
+  for (const lang of LANGS) {
+    S.lang = lang;
+    for (const [wid, k, a] of want) {
+      const wi = WORLDS.findIndex(w => w.id === wid);
+      const si = WORLDS[wi].stages.findIndex(st => st.k === k && (a === undefined || st.a === a));
+      for (let run = 0; run < 20; run++) {
+        startStage(wi, si);
+        const ans = [ansOf(G.q)];
+        for (let i = 1; i < 6; i++) ans.push(ansOf(freshQ()));
+        assert.equal(new Set(ans).size, 6, `${lang} ${wid} ${k}: ${ans}`);
+      }
+    }
+  }
+});
+
 test('coins: practice stages pay nothing, wrong tries pay nothing, replays pay less', () => {
   load({ coins: 0 });
   S.stars = {};

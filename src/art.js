@@ -252,7 +252,7 @@ const DRAW = {
   crab: () => svg(
     `<path d="M22 46 Q8 40 12 24 Q18 16 26 22 L22 30 L30 30 Q32 40 22 46 Z" fill="#ff6b4a" ${ln} stroke-width="3.4"/><path d="M78 46 Q92 40 88 24 Q82 16 74 22 L78 30 L70 30 Q68 40 78 46 Z" fill="#ff6b4a" ${ln} stroke-width="3.4"/>`
     + `<path d="M38 44 L38 28 M62 44 L62 28" ${ln}/><circle cx="38" cy="26" r="7" fill="#fff" ${ln} stroke-width="3"/><circle cx="62" cy="26" r="7" fill="#fff" ${ln} stroke-width="3"/><circle cx="39" cy="27" r="3.4" fill="${INK}"/><circle cx="63" cy="27" r="3.4" fill="${INK}"/>`
-    + `<path d="M18 80 L8 88 M24 84 L18 94 M82 80 L92 88 M76 84 L82 94" ${ln}/>`
+    + `<path d="M19 62 L5 58 M18 70 L4 72 M20 77 L7 85 M25 83 L15 94 M81 62 L95 58 M82 70 L96 72 M80 77 L93 85 M75 83 L85 94" ${ln}/>`
     + `<ellipse cx="50" cy="66" rx="34" ry="24" fill="#ff6b4a" ${ln}/>` + cheeks(68, 20) + `<path d="M42 70 Q50 76 58 70" ${thin}/>`),
   hedgehog: () => face({ c: '#e8c49c', head: 'round', ear: 'small', earC: '#e8c49c',
     behind: `<path d="M10 62 L4 44 L16 46 L12 28 L26 32 L26 14 L38 22 L44 6 L52 18 L60 6 L64 22 L76 14 L76 32 L90 28 L84 46 L96 44 L90 62 Z" fill="#7d5a3c" ${ln}/>`,
@@ -264,10 +264,11 @@ const DRAW = {
     top: `<path d="M42 26 Q40 6 50 4 Q46 16 52 24 Q56 10 66 12 Q58 18 58 28 Z" fill="#ff5a4d" ${ln} stroke-width="3"/>`,
     marks: `<circle cx="36" cy="52" r="11" fill="#fff6c9"/><circle cx="64" cy="52" r="11" fill="#fff6c9"/>`,
     features: eyes(52, 14) + `<path d="M40 60 Q50 52 62 60 Q64 74 52 82 Q54 72 48 70 Q40 68 40 60 Z" fill="#ffc83d" ${ln} stroke-width="3"/>` }),
+  // 8 arms on purpose: the legs stage asks children to count them.
   octopus: () => svg(
-    `<path d="M20 70 Q12 84 20 90 Q26 82 30 74 M36 76 Q32 92 40 94 Q44 86 44 78 M56 78 Q56 86 60 94 Q68 92 64 76 M70 74 Q74 82 80 90 Q88 84 80 70" fill="#b07cf5" ${ln}/>`
-    + `<path d="M50 10 C76 10 86 32 84 52 C82 70 68 80 50 80 C32 80 18 70 16 52 C14 32 24 10 50 10 Z" fill="#b07cf5" ${ln}/>`
-    + `<circle cx="32" cy="30" r="4" fill="#d6b8ff"/><circle cx="66" cy="24" r="3" fill="#d6b8ff"/>` + eyes(52, 12) + cheeks(62, 22) + smile(64)),
+    `<path d="M17.0 60 Q15.0 80 11.0 92 M26.4 60 Q24.4 80 22.4 92 M35.8 60 Q33.8 80 31.8 92 M45.2 60 Q43.2 80 41.2 92 M54.6 60 Q56.6 80 58.6 92 M64.0 60 Q66.0 80 68.0 92 M73.4 60 Q75.4 80 77.4 92 M82.8 60 Q84.8 80 88.8 92" fill="none" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><path d="M17.0 60 Q15.0 80 11.0 92 M26.4 60 Q24.4 80 22.4 92 M35.8 60 Q33.8 80 31.8 92 M45.2 60 Q43.2 80 41.2 92 M54.6 60 Q56.6 80 58.6 92 M64.0 60 Q66.0 80 68.0 92 M73.4 60 Q75.4 80 77.4 92 M82.8 60 Q84.8 80 88.8 92" fill="none" stroke="#b07cf5" stroke-width="6" stroke-linecap="round"/>`
+    + `<path d="M50 8 C74 8 84 28 82 46 C80 62 68 70 50 70 C32 70 20 62 18 46 C16 28 26 8 50 8 Z" fill="#b07cf5" ${ln}/>`
+    + `<circle cx="32" cy="26" r="4" fill="#d6b8ff"/><circle cx="66" cy="20" r="3" fill="#d6b8ff"/>` + eyes(44, 12) + cheeks(54, 22) + smile(56)),
   squid: () => svg(
     `<path d="M30 66 Q24 84 30 94 M40 70 Q38 86 42 96 M50 70 L50 96 M60 70 Q62 86 58 96 M70 66 Q76 84 70 94" ${thin} stroke="#ff7fa8" stroke-width="7"/><path d="M30 66 Q24 84 30 94 M40 70 Q38 86 42 96 M50 70 L50 96 M60 70 Q62 86 58 96 M70 66 Q76 84 70 94" ${thin} stroke-width="2" opacity=".35"/>`
     + `<path d="M50 4 L66 24 Q76 46 72 66 Q62 76 50 76 Q38 76 28 66 Q24 46 34 24 Z" fill="#ff9cbb" ${ln}/>`
@@ -589,7 +590,7 @@ const DRAW = {
     top: `<path d="M38 26 Q30 8 18 10 Q30 16 34 28 Z M62 26 Q70 8 82 10 Q70 16 66 28 Z" fill="#c9b08a" ${ln} stroke-width="3"/>`,
     features: eyes(46, 12) + cheeks(56, 22) + `<ellipse cx="50" cy="68" rx="10" ry="6" fill="#ffc2cf"/><path d="M44 76 Q50 80 56 76" ${thin}/><path d="M46 84 Q50 98 54 84 Z" fill="#e3dccd" ${ln} stroke-width="2.4"/>` }),
   camel: () => svg(`<path d="M10 56 Q12 34 30 34 Q38 14 54 20 Q66 26 70 40 Q80 40 80 52 L80 60 L18 60 Q10 62 10 56 Z" fill="#e3b06b" ${ln}/><path d="M24 60 V90 M36 60 V90 M60 60 V90 M72 60 V90" stroke="#e3b06b" stroke-width="7" stroke-linecap="round"/><path d="M76 46 Q88 32 90 20 Q98 18 96 28 Q94 36 88 36" fill="#e3b06b" ${ln} stroke-width="3"/><circle cx="91" cy="24" r="1.8" fill="${INK}"/>`),
-  spider: () => svg([[-1, 30], [-1, 46], [-1, 62], [1, 30], [1, 46], [1, 62]].map(([d, y]) => `<path d="M50 ${y + 4} Q${50 + d * 30} ${y - 10} ${50 + d * 44} ${y + 14}" fill="none" ${ln}/>`).join('') + `<path d="M50 4 V26" ${thin}/><circle cx="50" cy="52" r="22" fill="#5a4f63" ${ln}/>` + eyes(48, 9) + cheeks(58, 14) + smile(58)),
+  spider: () => svg([[-1, 28], [-1, 40], [-1, 52], [-1, 64], [1, 28], [1, 40], [1, 52], [1, 64]].map(([d, y]) => `<path d="M50 ${y + 4} Q${50 + d * 30} ${y - 10} ${50 + d * 44} ${y + 14}" fill="none" ${ln}/>`).join('') + `<path d="M50 4 V26" ${thin}/><circle cx="50" cy="52" r="22" fill="#5a4f63" ${ln}/>` + eyes(48, 9) + cheeks(58, 14) + smile(58)),
   flipflop: () => svg(`<path d="M50 6 C70 6 78 30 74 56 C70 82 62 94 50 94 C38 94 30 82 26 56 C22 30 30 6 50 6 Z" fill="#5fd0c0" ${ln}/><path d="M50 30 L32 48 M50 30 L68 48" stroke="#ff7ac0" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="30" r="4.5" fill="#ff7ac0" ${ln} stroke-width="2"/>`),
   hikingboot: () => svg(`<path d="M24 12 H58 L60 54 L80 60 Q94 64 92 80 H20 Z" fill="#8a5a33" ${ln}/><path d="M18 80 H94 V88 Q94 92 88 92 H18 Z" fill="#3a3f55" ${ln}/><path d="M40 20 L54 24 M40 30 L54 34 M40 40 L54 44" stroke="#ffd25c" stroke-width="3" stroke-linecap="round"/><path d="M24 12 H58 V20 H24 Z" fill="#ff5a4d" ${ln} stroke-width="3"/>`),
   rainumbrella: () => svg(`<path d="M18 16 L14 26 M86 14 L82 24 M30 6 L26 16 M74 4 L70 14" stroke="#4f8fe0" stroke-width="4" stroke-linecap="round"/><path d="M50 50 V82 Q50 92 40 90 Q34 88 34 82" fill="none" ${ln}/><path d="M6 56 Q8 22 50 20 Q92 22 94 56 Q84 48 72 56 Q62 48 50 56 Q38 48 28 56 Q16 48 6 56 Z" fill="#ff5a6e" ${ln}/><path d="M50 20 Q38 38 28 56 M50 20 Q62 38 72 56" stroke="#d93a52" stroke-width="3" fill="none"/>`),

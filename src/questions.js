@@ -10,7 +10,7 @@ function starPts(){let p=[];for(let i=0;i<10;i++){const r=i%2?19:45,a=Math.PI*i/
 function shapeSVG(id,fill,size){const a=`fill="${fill}" stroke="#1b2145" stroke-width="6" stroke-linejoin="round"`;
   const b={circle:`<circle cx="50" cy="50" r="40" ${a}/>`,square:`<rect x="14" y="14" width="72" height="72" rx="6" ${a}/>`,triangle:`<polygon points="50,10 92,88 8,88" ${a}/>`,star:`<polygon points="${starPts()}" ${a}/>`,
    heart:`<path d="M50 90 C8 60 6 30 27 19 C40 13 50 23 50 33 C50 23 60 13 73 19 C94 30 92 60 50 90Z" ${a}/>`,rect:`<rect x="6" y="28" width="88" height="44" rx="6" ${a}/>`,diamond:`<polygon points="50,6 86,50 50,94 14,50" ${a}/>`,
-   pentagon:`<polygon points="50,8 91.8,38.4 75.9,87.6 24.1,87.6 8.2,38.4" ${a}/>`,oval:`<ellipse cx="50" cy="50" rx="44" ry="27" ${a}/>`,hexagon:`<polygon points="27,10 73,10 96,50 73,90 27,90 4,50" ${a}/>`,
+   pentagon:`<polygon points="50,8 91.8,38.4 75.9,87.6 24.1,87.6 8.2,38.4" ${a}/>`,oval:`<ellipse cx="50" cy="50" rx="44" ry="27" ${a}/>`,hexagon:`<polygon points="27,10 73,10 96,50 73,90 27,90 4,50" ${a}/>`,heptagon:`<polygon points="50.0,8.0 84.4,24.6 92.9,61.8 69.1,91.6 30.9,91.6 7.1,61.8 15.6,24.6" ${a}/>`,octagon:`<polygon points="90.7,66.8 66.8,90.7 33.2,90.7 9.3,66.8 9.3,33.2 33.2,9.3 66.8,9.3 90.7,33.2" ${a}/>`,
    planet:`<ellipse cx="50" cy="52" rx="47" ry="12" fill="none" stroke="#1b2145" stroke-width="5"/><circle cx="50" cy="50" r="34" ${a}/><circle cx="40" cy="40" r="7" fill="#1b2145" opacity=".18"/><circle cx="60" cy="60" r="5" fill="#1b2145" opacity=".18"/>`}[id];
   return `<svg class="sh" viewBox="0 0 100 100"${size?` style="width:${size};height:${size}"`:''} aria-hidden="true">${b}</svg>`}
 function clockSVG(h,m,size){const ha=(h%12+m/60)*30,ma=m*6;let n='';for(let i=1;i<=12;i++){const a=i*Math.PI/6;n+=`<text x="${(50+37*Math.sin(a)).toFixed(1)}" y="${(53.4-37*Math.cos(a)).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b2145">${i}</text>`}
@@ -31,6 +31,9 @@ function group(e,n,cross=0){let h=`<div class="grp${n>10?' many':''}">`;for(let 
 function letterOpts(ans,n,f=x=>x){const o=sample(letters().filter(l=>l!==ans),n-1);return shuffle([ans,...o]).map(l=>({h:f(l),ok:l===ans}))}
 function wordHTML(w,blank){return `<div class="word">${[...up(w)].map((c,i)=>i===blank?'<b class="q">?</b>':`<b>${c}</b>`).join('')}</div>`}
 
+/* Pick the answer first, then an item with that answer, so rare answers (desert, 10 legs) come up as often as common ones. */
+function byAns(list){const a=pick([...new Set(list.map(x=>x[1]))]);return pick(list.filter(x=>x[1]===a))}
+
 /* ---------- question makers ---------- */
 let lastKey='';
 const ansOf=q=>q.spell?q.spell.join(''):String((q.opts.find(o=>o.ok)||{}).h);
@@ -41,7 +44,9 @@ function freshQ(){let best=null;for(let i=0;i<60;i++){const q=GEN[G.k](G.a,G.b),
   const {q,r}=best;G.usedK.add(r.k);G.usedA.add(r.a);G.usedV.add(q.vis);G.prevO=new Set(q.opts.map(o=>String(o.h)));
   S.rec=S.rec||{};const rec=S.rec[G.k]=(S.rec[G.k]||[]).filter(x=>x!==r.a);rec.push(r.a);if(rec.length>14)rec.shift();lastKey=q.key;return q}
 const GEN={
- count(a,lo){const n=lo?lo+rnd(a-lo+1):1+rnd(a);return {key:'c'+n,q:t('q_count'),vis:group(pick(JUNGLE),n),opts:numOpts(n,1,a+1)}},
+ // Counting to 5 also asks about zero (an empty tray), so a stage of 6 questions has 6 different answers.
+ count(a,lo){const z=!lo&&a<=5,n=lo?lo+rnd(a-lo+1):z?rnd(a+1):1+rnd(a);
+  return {key:'c'+n,q:t('q_count'),vis:n?group(pick(JUNGLE),n):'<div class="grp zero"></div>',opts:numOpts(n,z?0:1,a+1)}},
  more(){let a=1+rnd(9),b=1+rnd(9);if(a===b)b=a>5?a-2:a+2;const [e1,e2]=sample(JUNGLE,2);
   return {key:'m'+a+b,q:t('q_more'),vis:'<div class="big">⚖️</div>',opts:[{h:group(e1,a),ok:a>b},{h:group(e2,b),ok:b>a}]}},
  add(){const a=1+rnd(5),b=1+rnd(5),e=pick(JUNGLE);
@@ -74,7 +79,7 @@ const GEN={
   return {key:'cs'+s1[0]+c1[0],q:t('q_colorshape',colorName(c1),shapeName(s1)),vis:'<div class="big">🚀</div>',opts:emo(shapeSVG(s1[0],c1[1]),[shapeSVG(s1[0],c2[1]),shapeSVG(s2[0],c1[1]),shapeSVG(s2[0],c2[1])])}},
  size(){const s=pick(SHAPES)[0],c=pick(COLORS)[1],big=rnd(2),sz=['.7em','1.25em','1.9em'];
   return {key:'z'+s+big,q:t(big?'q_biggest':'q_smallest'),vis:'<div class="big">🪐</div>',opts:shuffle([0,1,2]).map(i=>({h:shapeSVG(s,c,sz[i]),ok:i===(big?2:0)}))}},
- sides(){const [s,n]=pick([['triangle',3],['square',4],['rect',4],['diamond',4],['pentagon',5],['hexagon',6]]);
+ sides(){const [s,n]=pick([['triangle',3],['square',4],['rect',4],['diamond',4],['pentagon',5],['hexagon',6],['heptagon',7],['octagon',8]]);
   return {key:'d'+s,q:t('q_sides'),vis:shapeSVG(s,pick(COLORS)[1],'8rem'),opts:numOpts(n,3,8)}},
  gone(a){const all=shuffle(MEM),items=all.slice(0,a),miss=pick(items),row=x=>`<div class="seq">${x.map(e=>`<span>${e}</span>`).join('')}</div>`;
   return {key:'g'+miss,q:t('q_gone'),preQ:t('q_look'),pre:row(items),preMs:2200+a*450,vis:row(items.filter(e=>e!==miss)),opts:emo(miss,all.slice(a,a+2))}},
@@ -94,8 +99,8 @@ const GEN={
  swim(){return {key:'sw',q:t('q_swim'),vis:'<div class="big">🌊</div>',opts:emo(pick(NAT.swim[0]),sample(NAT.swim[1],3))}},
  night(){return {key:'ni',q:t('q_night'),vis:'<div class="big">🌃</div>',opts:emo(pick(NAT.night[0]),sample(NAT.night[1],3))}},
  eat(){const ps=sample(NAT.eat,3),p=ps[0];return {key:'ea'+p[0],q:t('q_eat'),vis:`<div class="big">${p[0]}</div>`,opts:emo(p[1],ps.slice(1).map(x=>x[1]))}},
- home(){const p=pick(NAT.home),hs=['🌊','🚜','🌴','❄️','🏜️'].filter(x=>x!==p[1]);return {key:'ho'+p[0],q:t('q_home'),vis:`<div class="big">${p[0]}</div>`,opts:emo(p[1],sample(hs,3))}},
- legs(){const p=pick(NAT.legs),ns=[p[1],...sample([0,2,4,6,8].filter(x=>x!==p[1]),2)].sort((a,b)=>a-b);return {key:'le'+p[0],q:t('q_legs'),vis:`<div class="big">${p[0]}</div>`,opts:ns.map(n=>({h:String(n),ok:n===p[1]}))}},
+ home(){const p=byAns(NAT.home),hs=['🌊','🚜','🌴','❄️','🏜️','🌳'].filter(x=>x!==p[1]);return {key:'ho'+p[0],q:t('q_home'),vis:`<div class="big">${p[0]}</div>`,opts:emo(p[1],sample(hs,3))}},
+ legs(){const p=byAns(NAT.legs),ns=[p[1],...sample([0,2,4,6,8,10].filter(x=>x!==p[1]),2)].sort((a,b)=>a-b);return {key:'le'+p[0],q:t('q_legs'),vis:`<div class="big">${p[0]}</div>`,opts:ns.map(n=>({h:String(n),ok:n===p[1]}))}},
  weather(){const w=pick(NAT.weather),wrong=NAT.weather.filter(x=>x!==w).flatMap(x=>x[1]),r=pick(w[1]);return {key:'we'+w[0]+r,q:t('q_weather'),vis:`<div class="big">${w[0]}</div>`,opts:emo(r,sample(wrong,2))}},
  mix(){return GEN[pick(['fly','swim','eat','home','legs','weather','night'])]()},
  skip(){const st=pick([2,5,10]),s0=st*(1+rnd(5)),p=rnd(4),ans=s0+p*st,shown=[0,1,2,3].filter(i=>i!==p).map(i=>s0+i*st);
