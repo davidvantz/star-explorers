@@ -12,7 +12,7 @@ const storeKey=()=>KEY||LS;
 const onDevice=()=>!KEY;
 const setSaveHook=fn=>{onSave=fn};
 const readKey=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-const DEF={lang:((typeof navigator!=='undefined'&&navigator.language)||'en').startsWith('he')?'he':'en',coins:WELCOME,stars:{},own:{hero:['fox'],pet:[],hat:[],ride:[],toy:[],scene:['meadow']},eq:{hero:'fox',pet:'',hat:'',ride:'',toy:'',scene:'meadow'},stickers:[],sound:true,easy:false};
+const DEF={lang:((typeof navigator!=='undefined'&&navigator.language)||'en').startsWith('he')?'he':'en',coins:WELCOME,stars:{},own:{hero:['fox'],pet:[],hat:[],ride:[],toy:[],scene:['meadow']},eq:{hero:'fox',pet:'',hat:'',ride:'',toy:'',scene:'meadow'},stickers:[],sound:true,easy:false,offer:''};
 const totalStars=()=>Object.values(S.stars).reduce((x,y)=>x+y,0);
 const worldStars=w=>w.stages.reduce((x,_,i)=>x+(S.stars[w.id+'-'+w.stages[i].id]||0),0);
 const item=(cat,id)=>SHOP[cat].find(x=>x[0]===id);

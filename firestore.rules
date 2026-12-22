@@ -19,6 +19,12 @@ service cloud.firestore {
           && request.resource.data.save.size() < 200000;
       }
     }
+    // Anonymous demand-test counters: anyone may add 1, nobody may read or change them otherwise.
+    match /stats/{name} {
+      allow create: if name.matches('^(players|reached|seen_(29|49)|want_(29|49))$')
+        && request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == 1;
+      allow update: if request.resource.data.keys().hasOnly(['n']) && request.resource.data.n == resource.data.n + 1;
+    }
     // Everything else stays closed.
   }
 }

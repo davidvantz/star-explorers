@@ -234,3 +234,7 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .grp.zero{width:9rem;height:6rem;border:4px dashed rgba(27,33,69,.45);border-radius:22px;background:rgba(255,255,255,.35);margin:auto}
 .lvs{gap:.5em}.btn.lv{display:flex;flex-direction:column;align-items:center;flex:1 1 0;min-width:0;padding:.5em .4em;line-height:1.2}.btn.lv small{font-weight:500;font-size:.72em;opacity:.85;margin-top:.2em}
 .groups{display:flex;flex-wrap:wrap;gap:.7em;justify-content:center;max-width:22rem;margin:auto}.groups .grp{background:rgba(255,255,255,.8);border:3px solid rgba(27,33,69,.25);border-radius:18px;padding:.25em .45em;margin:0}
+.offerbar{display:flex;align-items:center;gap:.5em;justify-content:center;width:min(92%,30rem);margin:.2em auto .8em;padding:.55em 1em;background:#fff3c4;color:var(--ink,#1b2145);border:3px solid var(--ink,#1b2145);border-radius:18px;box-shadow:0 4px 0 var(--ink,#1b2145);font:inherit;cursor:pointer}
+.offerbar small{opacity:.75}
+.offer .perks{text-align:start;margin:.4em 0 .8em;padding-inline-start:1.2em;line-height:1.5}
+.offer .price{font-size:1.6rem;margin:.3em 0 .6em}.offer .price small{font-size:.9rem;opacity:.8}
