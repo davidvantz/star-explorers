@@ -67,6 +67,10 @@ A parent opens **For grown-ups**, answers the math question and signs in with Go
 - Parents can delete the account and all data from the same screen.
 - `privacy.html` is the privacy policy (Hebrew and English), linked from "For grown-ups". Update its date when what is stored changes.
 
+## iPhone app
+
+The game also builds as an iPhone app with Capacitor. On a Mac, run `npm run ios:setup` once and then `npm run ios`. See [docs/ios.md](docs/ios.md). The app version keeps progress on the device only, with no sign-in and no counters.
+
 ## Run locally
 
 ES modules don't load from a plain file, so serve the folder:

@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.davidvantz.starexplorers",
+  "appName": "Star Explorers",
+  "webDir": "www",
+  "backgroundColor": "#3b8fe8",
+  "ios": {
+    "contentInset": "never"
+  }
+}

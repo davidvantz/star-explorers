@@ -4,10 +4,11 @@ import {S, isNew, load, onDevice, setSaveHook} from './state.js';
 import {t} from './i18n.js';
 import {V, draw, go} from './ui.js';
 import {count} from './stats.js';
+import {APP} from './platform.js';
 import {cloud, onCloud, pushSave, startCloud, wasSignedIn} from './cloud.js';
 
 document.getElementById('app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;ACT[b.dataset.a](b.dataset.v,b)});
-function start(seed){load(seed);count('players');go('home',isNew?{msg:t('welcome')}:{});if(wasSignedIn())startCloud()}
+function start(seed){load(seed);count('players');go('home',isNew?{msg:t('welcome')}:{});if(!APP&&wasSignedIn())startCloud()}
 
 /* Every save also goes to the cloud while a child's profile is open. */
 setSaveHook(s=>pushSave(s));

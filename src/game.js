@@ -1,6 +1,7 @@
 // Star Explorers: game
 import {sfx, speak, tone} from './audio.js';
 import {count, price} from './stats.js';
+import {APP} from './platform.js';
 import {EGG, GEMS, LS, MEM, PRACTICE, STK, WORLDS, needStars, skey, stageVal} from './data.js';
 import {artify} from './art.js';
 import {burst, coinGain} from './fx.js';
@@ -50,7 +51,7 @@ const ACT={
  offer(){ACT.grown('offer')},
  want(){S.offer='want';save();count('want_'+price());sfx.ok();go('offer',{thanks:true})},
  notnow(){S.offer='no';save();sfx.tap();go('map')},
- gateans(v){if(+v===V.gq.ans){sfx.ok();if(V.next==='parent'){startCloud();go('parent')}else if(V.next==='offer')go('offer');else{V.step='hold';draw()}}else{sfx.bad();go('home',{msg:t('gate_wrong')})}},
+ gateans(v){if(+v===V.gq.ans){sfx.ok();if(V.next==='parent'){if(!APP)startCloud();go('parent')}else if(V.next==='offer')go('offer');else{V.step='hold';draw()}}else{sfx.bad();go('home',{msg:t('gate_wrong')})}},
  /* The parent screen is already behind the math question, so these go straight to the 3-second hold. */
  erase(){go('gate',{step:'hold',next:'erase'})},
  delacct(){go('gate',{step:'hold',next:'delacct'})},

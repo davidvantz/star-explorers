@@ -8,6 +8,7 @@ import {t} from './i18n.js';
 import {S, item, totalStars, worldStars} from './state.js';
 import {cloud,mountSignIn,useOwnButton} from './cloud.js';
 import {count,price} from './stats.js';
+import {APP} from './platform.js';
 import {MAX_NAME, MAX_PROFILES} from './sync.js';
 
 /** Names come from parents: escape them before they go into the page. */
@@ -48,7 +49,8 @@ const R={
   ${V.msg?`<div class="msg">${V.msg}</div>`:''}<div class="foot"><button class="btn sm" data-a="grown">🔐 ${t('grown')}</button></div>`},
  parent(){setBg(S.eq.scene);const c=cloud,kids=c.profiles;
   let body='';
-  if(c.status==='off'||c.status==='loading')body=`<p>${t('cloud_loading')}</p>`;
+  if(APP)body=`<p>${t('app_saves')}</p>`;
+  else if(c.status==='off'||c.status==='loading')body=`<p>${t('cloud_loading')}</p>`;
   else if(c.status==='out')body=`<h2>${t('save_title')}</h2><p>${t('save_why')}</p>${useOwnButton()?`<button class="btn big sun" data-a="signin">${t('signin')}</button>`:'<div id="gbtn" class="gbtn"></div>'}`;
   else body=`<p class="who">${t('signed_as',esc(c.user.email||c.user.name||''))}</p><h3>${t('kids')}</h3>
    ${kids.length?'':`<p>${t('first_kid')}</p>`}
@@ -59,8 +61,8 @@ const R={
   const level=`<h3>${t('level_for',k?esc(k.name):t('this_device'))}</h3><div class="row lvs">${lv('easy')}${lv('hard')}</div><hr>`;
   app.innerHTML=backBar('home','🔐 '+t('grown'))+`<div class="panel parent">${level}${body}
    ${c.error?`<div class="msg err">${esc(c.error)}</div>`:''}${V.msg?`<div class="msg">${V.msg}</div>`:''}
-   ${totalStars()>=WORLDS[3].need?`<hr><button class="btn" data-a="go" data-v="offer">⭐ ${t('full_title')}</button>`:''}
-   <hr><p class="small">${t('privacy')} <a href="privacy.html#${S.lang}" target="_blank" rel="noopener">${t('privacy_link')}</a></p>
+   ${totalStars()>=WORLDS[3].need&&!APP?`<hr><button class="btn" data-a="go" data-v="offer">⭐ ${t('full_title')}</button>`:''}
+   <hr><p class="small">${APP?'':t('privacy')+' '}<a href="privacy.html#${S.lang}"${APP?'':' target="_blank" rel="noopener"'}>${t('privacy_link')}</a></p>
    <div class="row"><button class="btn sm" data-a="erase">${t('reset')}</button>${c.status==='in'?`<button class="btn sm coral" data-a="delacct">${t('delacct')}</button>`:''}</div></div>`},
  profiles(){setBg(S.eq.scene);const kids=cloud.profiles;
   app.innerHTML=`<div class="bar"><span class="sp"></span><button class="btn sm" data-a="grown">🔐 ${t('grown')}</button></div><h1 class="logo small">${t('who_plays')}</h1>
@@ -71,7 +73,7 @@ const R={
   `<div class="panel"><p class="gain">${t('gate_q',q.a,q.b)}</p><div class="opts" data-n="4" style="width:100%;--n:4">${q.opts.map(n=>`<button class="btn opt" style="font-size:2rem;min-height:76px" data-a="gateans" data-v="${n}">${n}</button>`).join('')}</div></div>`);
   if(V.step==='hold')armHold()},
  map(){setBg('map');const ts=totalStars(),reached=ts>=WORLDS[3].need;if(reached)count('reached');
-  app.innerHTML=backBar('home',t('worlds'))+(reached&&!S.offer?`<button class="offerbar" data-a="offer">⭐ <b>${t('full_title')}</b> <small>🔐 ${t('grown')}</small></button>`:'')+`<div class="worlds">${WORLDS.map((w,i)=>{const open=ts>=w.need;
+  app.innerHTML=backBar('home',t('worlds'))+(reached&&!S.offer&&!APP?`<button class="offerbar" data-a="offer">⭐ <b>${t('full_title')}</b> <small>🔐 ${t('grown')}</small></button>`:'')+`<div class="worlds">${WORLDS.map((w,i)=>{const open=ts>=w.need;
    return `<button class="world bg-${w.id}${open?'':' locked'}" data-a="world" data-v="${i}"><span class="ic">${open?w.icon:'🔒'}</span><span><b>${t('w_'+w.id)}</b><small>${open?`${t('s_'+w.id)} · ⭐ ${worldStars(w)}/${w.stages.length*3}`:t('need',w.need)}</small></span></button>`}).join('')}</div>
    ${V.msg?`<div class="msg">${V.msg}</div>`:''}`},
  // The "Full version" screen: a demand test. The button only counts taps; nothing is sold yet (DAV-584).

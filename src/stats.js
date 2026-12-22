@@ -2,6 +2,7 @@
 // Each counter goes up by one, at most once per device. Nothing that identifies a child, a parent or a device
 // is sent: no IDs, no cookies, no names. Counts are kept in Firestore under stats/{name}, see firestore.rules.
 import {LS} from './data.js';
+import {APP} from './platform.js';
 
 const PROJECT = 'star-explorers';
 const KEY = 'AIzaSyCW_oTDPJ9COJb84T9vJ8B_X-d9snRlEnc';
@@ -34,7 +35,7 @@ function commitBody(name) {
 
 /** Add 1 to a counter, once per device. */
 function count(name) {
-  if (!NAMES.includes(name)) return false;
+  if (APP || !NAMES.includes(name)) return false;
   let done = [];
   try { done = JSON.parse(read(DONE) || '[]'); } catch (e) { done = []; }
   if (done.includes(name)) return false;
