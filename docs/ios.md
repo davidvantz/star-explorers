@@ -1,6 +1,6 @@
 # iPhone app (Capacitor)
 
-The app is the same game wrapped with [Capacitor 8](https://capacitorjs.com). The first version keeps progress on the device only: no Google sign-in, no "Full version" screen and no counters (see `src/platform.js`). The app makes no outside requests. The Google Fonts link is removed from the app copy, so the app uses the phone's rounded system font.
+The app is the same game wrapped with [Capacitor 8](https://capacitorjs.com). The first version keeps progress on the device only: no Google sign-in, no "Full version" screen and no counters (see `src/platform.js`). The app makes no outside requests. The app copy uses the font files in `fonts/` instead of Google Fonts.
 
 ## Once, on your Mac
 
@@ -40,7 +40,7 @@ Bump the version (General → Version / Build) before each upload.
 4. **App Privacy**: "Data not collected". The app saves only on the device and sends nothing.
 5. **Privacy Policy URL**: `https://davidvantz.github.io/star-explorers/privacy.html`
 6. **Age rating**: answer "None" to everything. There are no ads, purchases, chat or web links outside the grown-ups area.
-7. Screenshots: 6.9" iPhone (required) and 13" iPad (if iPad is kept). Simulator → File → Save Screen works.
+7. Screenshots: Apple requires at least one for the medium iPhone (1206×2622) and, if iPad is kept, one for the 13" iPad (2064×2752). Listing texts are in [app-store.md](app-store.md).
 8. Review notes: "Grown-ups area is behind a math question (answer: the product shown). No accounts, ads, purchases or data collection."
 
 ## Later (v1.1): cloud saves in the app

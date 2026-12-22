@@ -1,0 +1,9 @@
+/* Fredoka (SIL Open Font License), used by the app build only. The website loads it from Google Fonts. */
+@font-face{font-family:Fredoka;font-weight:400;font-display:block;src:url(fredoka-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:400;font-display:block;src:url(fredoka-hebrew-400-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Fredoka;font-weight:500;font-display:block;src:url(fredoka-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:500;font-display:block;src:url(fredoka-hebrew-500-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Fredoka;font-weight:600;font-display:block;src:url(fredoka-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:600;font-display:block;src:url(fredoka-hebrew-600-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Fredoka;font-weight:700;font-display:block;src:url(fredoka-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Fredoka;font-weight:700;font-display:block;src:url(fredoka-hebrew-700-normal.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
