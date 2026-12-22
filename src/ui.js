@@ -54,7 +54,9 @@ const R={
    ${kids.map(p=>`<div class="kid"><span class="kp">${kidPic(p)}</span><input id="n_${p.id}" maxlength="${MAX_NAME}" value="${esc(p.name)}" aria-label="${esc(t('kid_name'))}"><button class="btn sm" data-a="rename" data-v="${p.id}">${t('save_name')}</button><button class="btn sm${V.confirm===p.id?' coral':''}" data-a="delkid" data-v="${p.id}">${V.confirm===p.id?t('sure'):t('remove')}</button></div>`).join('')}
    ${kids.length<MAX_PROFILES?`<div class="kid add"><input id="newkid" maxlength="${MAX_NAME}" placeholder="${esc(t('kid_name'))}" aria-label="${esc(t('kid_name'))}"><button class="btn sm sun" data-a="addkid">${t('add')}</button></div>${kids.length?'':`<label class="check"><input type="checkbox" id="usehere" checked> ${t('use_here')}</label>`}`:''}
    <div class="row">${kids.length?`<button class="btn sun" data-a="go" data-v="profiles">${t('who_plays')}</button>`:''}<button class="btn" data-a="signout">${t('signout')}</button></div>`;
-  app.innerHTML=backBar('home','🔐 '+t('grown'))+`<div class="panel parent">${body}
+  const k=activeKid(),lv=x=>`<button class="btn lv${(x==='easy')===!!S.easy?' sun on':''}" data-a="level" data-v="${x}"><b>${t('lv_'+x)}</b><small>${t('lv_'+x+'_d')}</small></button>`;
+  const level=`<h3>${t('level_for',k?esc(k.name):t('this_device'))}</h3><div class="row lvs">${lv('easy')}${lv('hard')}</div><hr>`;
+  app.innerHTML=backBar('home','🔐 '+t('grown'))+`<div class="panel parent">${level}${body}
    ${c.error?`<div class="msg err">${esc(c.error)}</div>`:''}${V.msg?`<div class="msg">${V.msg}</div>`:''}
    <hr><p class="small">${t('privacy')} <a href="privacy.html#${S.lang}" target="_blank" rel="noopener">${t('privacy_link')}</a></p>
    <div class="row"><button class="btn sm" data-a="erase">${t('reset')}</button>${c.status==='in'?`<button class="btn sm coral" data-a="delacct">${t('delacct')}</button>`:''}</div></div>`},

@@ -16,7 +16,7 @@ function shapeSVG(id,fill,size){const a=`fill="${fill}" stroke="#1b2145" stroke-
 function clockSVG(h,m,size){const ha=(h%12+m/60)*30,ma=m*6;let n='';for(let i=1;i<=12;i++){const a=i*Math.PI/6;n+=`<text x="${(50+37*Math.sin(a)).toFixed(1)}" y="${(53.4-37*Math.cos(a)).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b2145">${i}</text>`}
   return `<svg class="sh" viewBox="0 0 100 100" style="width:${size};height:${size}" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fffaf0" stroke="#1b2145" stroke-width="5"/>${n}<line x1="50" y1="50" x2="50" y2="23" stroke="#1b2145" stroke-width="3" stroke-linecap="round" transform="rotate(${ma} 50 50)"/><line x1="50" y1="50" x2="50" y2="33" stroke="#ff6b5e" stroke-width="5.5" stroke-linecap="round" transform="rotate(${ha} 50 50)"/><circle cx="50" cy="50" r="3.5" fill="#1b2145"/></svg>`}
 const fmt=x=>`${x[0]}:${String(x[1]).padStart(2,'0')}`;
-function rTime(lv){return [1+rnd(12),lv===1?0:lv===2?30:lv===3?pick([15,45]):pick([5,10,20,25,35,40,50,55])]}
+function rTime(lv){return [1+rnd(12),lv==='e'?pick([0,30]):lv===1?0:lv===2?30:lv===3?pick([15,45]):pick([5,10,20,25,35,40,50,55])]}
 function timeSet(lv){const a=rTime(lv),set=[a];let g=0;while(set.length<3&&g++<200){const x=g%2?[1+rnd(12),a[1]]:rTime(lv);if(!set.some(y=>fmt(y)===fmt(x)))set.push(x)}return set}
 const emo=(right,wrongs)=>shuffle([{h:right,ok:true},...wrongs.map(h=>({h,ok:false}))]);
 const others=(c)=>CATS.filter(x=>x!==c);
@@ -40,7 +40,7 @@ const ansOf=q=>q.spell?q.spell.join(''):String((q.opts.find(o=>o.ok)||{}).h);
 function scoreQ(q){const a=ansOf(q),k=G.k+'|'+q.key+'|'+a,rec=(S.rec&&S.rec[G.k])||[];let sc=0;
   if(G.usedK.has(k))sc+=1000; if(G.usedA.has(a))sc+=100; if(G.usedV.has(q.vis))sc+=40; if(rec.includes(a))sc+=8;
   for(const o of q.opts)if(G.prevO.has(String(o.h)))sc+=5; if(q.key===lastKey)sc+=500; return {sc,a,k}}
-function freshQ(){let best=null;for(let i=0;i<60;i++){const q=GEN[G.k](G.a,G.b),r=scoreQ(q);if(!best||r.sc<best.r.sc)best={q,r};if(r.sc===0)break}
+function freshQ(){let best=null;for(let i=0;i<250;i++){const q=GEN[G.k](G.a,G.b),r=scoreQ(q);if(!best||r.sc<best.r.sc)best={q,r};if(r.sc===0)break}
   const {q,r}=best;G.usedK.add(r.k);G.usedA.add(r.a);G.usedV.add(q.vis);G.prevO=new Set(q.opts.map(o=>String(o.h)));
   S.rec=S.rec||{};const rec=S.rec[G.k]=(S.rec[G.k]||[]).filter(x=>x!==r.a);rec.push(r.a);if(rec.length>14)rec.shift();lastKey=q.key;return q}
 const GEN={
@@ -103,11 +103,13 @@ const GEN={
  legs(){const p=byAns(NAT.legs),ns=[p[1],...sample([0,2,4,6,8,10].filter(x=>x!==p[1]),2)].sort((a,b)=>a-b);return {key:'le'+p[0],q:t('q_legs'),vis:`<div class="big">${p[0]}</div>`,opts:ns.map(n=>({h:String(n),ok:n===p[1]}))}},
  weather(){const w=pick(NAT.weather),wrong=NAT.weather.filter(x=>x!==w).flatMap(x=>x[1]),r=pick(w[1]);return {key:'we'+w[0]+r,q:t('q_weather'),vis:`<div class="big">${w[0]}</div>`,opts:emo(r,sample(wrong,2))}},
  mix(){return GEN[pick(['fly','swim','eat','home','legs','weather','night'])]()},
- skip(){const st=pick([2,5,10]),s0=st*(1+rnd(5)),p=rnd(4),ans=s0+p*st,shown=[0,1,2,3].filter(i=>i!==p).map(i=>s0+i*st);
+ skip(e){const st=e?pick([2,5]):pick([2,5,10]),s0=st*(1+rnd(e?2:5)),p=rnd(4),ans=s0+p*st,shown=[0,1,2,3].filter(i=>i!==p).map(i=>s0+i*st);
   return {key:'sk'+st+ans,q:t('q_numline'),vis:`<div class="seq" dir="ltr">${[0,1,2,3].map(i=>i===p?'<span class="q">?</span>':`<span>${s0+i*st}</span>`).join('')}</div>`,opts:nearOpts(ans,[st,-st,1,-1,2*st].filter(d=>!shown.includes(ans+d)))}},
  calc100(){const ty=rnd(4);let a,b,op='+';if(ty===0){a=10*(1+rnd(5));b=10*(1+rnd(4))}else if(ty===1){a=11+rnd(80);b=1+rnd(8)}else if(ty===2){a=12+rnd(58);b=10*(1+rnd(3))}else{op='−';a=20+rnd(80);b=1+rnd(9)}
   const ans=op==='+'?a+b:a-b;return {key:'h'+a+op+b,q:t('q_calc'),say:`${a} ${t(op==='+'?'plus':'minus')} ${b}`,vis:`<div class="digital" dir="ltr">${a} ${op} ${b}</div>`,opts:nearOpts(ans,[10,-10,1,-1,2,-2])}},
- times(){const a=pick([2,3,4,5,10]),b=1+rnd(10),ans=a*b;return {key:'x'+a+'x'+b,q:t('q_calc'),say:`${a} ${t('times')} ${b}`,vis:`<div class="digital" dir="ltr">${a} × ${b}</div>`,opts:nearOpts(ans,[a,-a,1,-1,2,b,-b])}},
+ // Easy: groups of 2 or 3 to count (multiplication as counting groups), answers up to 12.
+ times(e){if(e){const a=pick([2,3]),b=1+rnd(a===2?5:4),f=pick(JUNGLE);return {key:'xg'+a+'x'+b,q:t('q_add'),vis:`<div class="groups">${Array.from({length:b},()=>group(f,a)).join('')}</div>`,opts:numOpts(a*b,1,13)}}
+  const a=pick([2,3,4,5,10]),b=1+rnd(10),ans=a*b;return {key:'x'+a+'x'+b,q:t('q_calc'),say:`${a} ${t('times')} ${b}`,vis:`<div class="digital" dir="ltr">${a} × ${b}</div>`,opts:nearOpts(ans,[a,-a,1,-1,2,b,-b])}},
  abc(){const ls=letters(),i=1+rnd(ls.length-1);return {key:'ab'+i,q:t('q_abc',ls[i]),vis:`<div class="seq"><span class="q">?</span><span>${ls[i]}</span></div>`,opts:letterOpts(ls[i-1],4)}},
  spellpick(){let e,w,alts,g=0;do{[e,w]=pick(words());const u=up(w);alts=new Set();let k=0;while(alts.size<2&&k++<30){const x=shuffle([...u]).join('');if(x!==u)alts.add(x)}}while((w.length<3||w.length>6||alts.size<2)&&g++<80);
   const f=x=>`<span class="wd">${x}</span>`;return {key:'sp'+w,q:t('q_spellpick'),say:w+'. '+t('q_spellpick'),vis:`<div class="big">${e}</div>`,opts:emo(f(up(w)),[...alts].map(f))}},

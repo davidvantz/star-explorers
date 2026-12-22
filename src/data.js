@@ -17,12 +17,13 @@ const rarity=p=>p>=600?3:p>=350?2:p>=150?1:0;
 const needStars=it=>it[2]>=600?Math.round(it[2]/10):0;
 const EGG=120;
 const WORLDS=[
-  {id:'jungle',icon:'🌴',need:0,stages:[{id:0,k:'count',a:5},{id:1,k:'count',a:10},{id:2,k:'more'},{id:5,k:'numline'},{id:3,k:'add'},{id:4,k:'sub'},{id:6,k:'count',a:20,b:8,l:'count20'},{id:7,k:'calc20'},{id:8,k:'skip'},{id:9,k:'calc100'},{id:10,k:'times'}]},
+// e: the easier version a stage asks when a grown-up sets the level to "Little explorer".
+  {id:'jungle',icon:'🌴',need:0,stages:[{id:0,k:'count',a:5},{id:1,k:'count',a:10},{id:2,k:'more'},{id:5,k:'numline'},{id:3,k:'add'},{id:4,k:'sub'},{id:6,k:'count',a:20,b:8,l:'count20'},{id:7,k:'calc20'},{id:8,k:'skip',e:{a:'e'}},{id:9,k:'calc100',e:{k:'calc20'}},{id:10,k:'times',e:{a:'e'}}]},
   {id:'ocean',icon:'🐠',need:4,stages:[{id:0,k:'find'},{id:1,k:'pair'},{id:2,k:'first'},{id:11,k:'firstpic'},{id:3,k:'which'},{id:12,k:'whichpic'},{id:5,k:'last'},{id:4,k:'missing'},{id:13,k:'samestart'},{id:6,k:'picword'},{id:7,k:'wordpic'},{id:14,k:'wordlen'},{id:8,k:'abc'},{id:9,k:'spellpick'},{id:10,k:'spell'}]},
   {id:'space',icon:'🚀',need:9,stages:[{id:0,k:'color'},{id:1,k:'shape'},{id:5,k:'colorshape'},{id:2,k:'odd'},{id:6,k:'size'},{id:3,k:'pattern',a:1},{id:4,k:'pattern',a:2},{id:7,k:'sides'},{id:8,k:'shapecount'},{id:9,k:'patternmid'},{id:10,k:'sidesum'}]},
   {id:'castle',icon:'🏰',need:14,stages:[{id:0,k:'memory',a:3},{id:1,k:'memory',a:4},{id:2,k:'simon',a:2},{id:5,k:'gone',a:3},{id:3,k:'memory',a:6},{id:4,k:'simon',a:3},{id:6,k:'gone',a:5},{id:7,k:'memory',a:8},{id:8,k:'gone',a:7},{id:9,k:'simon',a:4},{id:10,k:'memory',a:10}]},
   {id:'dino',icon:'🦖',need:22,stages:[{id:0,k:'catfind'},{id:1,k:'catodd',a:1},{id:2,k:'bigger'},{id:3,k:'goes',a:1},{id:4,k:'smallest'},{id:5,k:'catodd',a:2},{id:6,k:'goes',a:2},{id:7,k:'catcount'},{id:8,k:'middle'},{id:9,k:'catodd',a:3},{id:10,k:'catcount',a:2}]},
-  {id:'clock',icon:'⏰',need:32,stages:[{id:0,k:'clockread',a:1},{id:1,k:'clockpick',a:1},{id:2,k:'clockread',a:2},{id:3,k:'clockpick',a:2},{id:4,k:'later'},{id:5,k:'clockread',a:3},{id:6,k:'clockpick',a:3},{id:7,k:'clockread',a:4},{id:8,k:'later',a:30,l:'later30'},{id:9,k:'later',a:-60,l:'earlier'},{id:10,k:'clockpick',a:4}]},
+  {id:'clock',icon:'⏰',need:32,stages:[{id:0,k:'clockread',a:1},{id:1,k:'clockpick',a:1},{id:2,k:'clockread',a:2},{id:3,k:'clockpick',a:2},{id:4,k:'later'},{id:5,k:'clockread',a:3,e:{a:'e'}},{id:6,k:'clockpick',a:3,e:{a:'e'}},{id:7,k:'clockread',a:4,e:{a:'e'}},{id:8,k:'later',a:30,l:'later30'},{id:9,k:'later',a:-60,l:'earlier'},{id:10,k:'clockpick',a:4,e:{a:'e'}}]},
   {id:'nature',icon:'🏝️',need:44,stages:[{id:0,k:'fly'},{id:1,k:'swim'},{id:2,k:'eat'},{id:3,k:'home'},{id:4,k:'legs'},{id:5,k:'weather'},{id:6,k:'night'},{id:7,k:'mix'},{id:8,k:'egg'},{id:9,k:'meat'},{id:10,k:'legsum'}]}
 ];
 const KIND_IC={count:'🔢',more:'⚖️',add:'➕',sub:'➖',numline:'🔟',calc20:'🧮',find:'🔊',pair:'🔡',first:'🅰️',which:'🖼️',missing:'❓',last:'🔚',picword:'🏷️',wordpic:'📖',color:'🎨',shape:'🔺',odd:'👀',pattern:'🧩',colorshape:'🟥',size:'📏',sides:'📐',memory:'🃏',simon:'💎',gone:'🫣',

@@ -96,6 +96,25 @@ test('stages with few answers still give 6 different right answers', () => {
   }
 });
 
+test('Little explorer level asks easier versions of the hardest stages', () => {
+  load({ coins: 0 });
+  const wi = WORLDS.findIndex(w => w.id === 'jungle'), ci = WORLDS.findIndex(w => w.id === 'clock');
+  const idx = (w, k, a) => WORLDS[w].stages.findIndex(st => st.k === k && (a === undefined || st.a === a));
+  for (const lang of LANGS) {
+    S.lang = lang;
+    S.easy = true;
+    for (let r = 0; r < 30; r++) {
+      startStage(wi, idx(wi, 'calc100')); assert.equal(G.k, 'calc20');
+      assert.ok(+ansOf(G.q) <= 20);
+      startStage(wi, idx(wi, 'times')); assert.ok(+ansOf(G.q) <= 12, 'times easy');
+      startStage(wi, idx(wi, 'skip')); assert.ok(+ansOf(G.q) <= 25, 'skip easy');
+      startStage(ci, idx(ci, 'clockread', 4)); assert.match(ansOf(G.q), /:(00|30)</);
+    }
+    S.easy = false;
+    startStage(wi, idx(wi, 'calc100')); assert.equal(G.k, 'calc100');
+  }
+});
+
 test('coins: practice stages pay nothing, wrong tries pay nothing, replays pay less', () => {
   load({ coins: 0 });
   S.stars = {};
