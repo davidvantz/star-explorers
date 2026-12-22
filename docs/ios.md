@@ -28,6 +28,8 @@ This copies the latest game into the app and opens Xcode. In Xcode:
 3. Pick a simulator or your iPhone, then press ▶︎ to try it.
 4. To upload: **Product → Archive**, then **Distribute App → App Store Connect**.
 
+**Before the first upload**, add a privacy manifest, because saves use Apple's UserDefaults through `@capacitor/preferences`: right-click the App folder → **New File from Template → App Privacy**, keep the name `PrivacyInfo`, tick the App target, then add **Privacy Accessed API Types** → *User Defaults* → reason **CA92.1**.
+
 Bump the version (General → Version / Build) before each upload.
 
 ## App Store Connect
