@@ -1,5 +1,5 @@
 // Star Explorers: game
-import {sfx, speak, tone} from './audio.js';
+import {hush, sfx, speak, tone} from './audio.js';
 import {count, price} from './stats.js';
 import {APP} from './platform.js';
 import {EGG, GEMS, LS, MEM, PRACTICE, STK, WORLDS, needStars, skey, stageVal} from './data.js';
@@ -70,7 +70,7 @@ const ACT={
  async pick(pid){sfx.tap();await openKid(pid);go('home')},
  world(v){const w=WORLDS[+v];if(totalStars()<w.need){sfx.bad();V.msg='🔒 '+t('need',w.need);return draw()}sfx.tap();go('world',{wi:+v})},
  stage(v){sfx.tap();startStage(V.wi,+v)},
- quit(){const wi=G?G.wi:V.wi;G=null;save();try{speechSynthesis.cancel()}catch(e){}go('world',{wi})},
+ quit(){const wi=G?G.wi:V.wi;G=null;save();hush();go('world',{wi})},
  say(){speak(G&&G.q?(G.q.say||G.q.q):t('q_memory'))},
  ans(v,el){if(!G||G.lock||el.classList.contains('wrong')||el.classList.contains('right'))return;const o=G.q.opts[+v];
   if(G.q.spell){const sp=G.q.spell;if(o.ch===sp[G.pos]){el.classList.add('right');const b=document.querySelectorAll('#spell b')[G.pos];if(b){b.textContent=o.ch;b.classList.remove('q')}G.pos++;tone(500+G.pos*70,.1);

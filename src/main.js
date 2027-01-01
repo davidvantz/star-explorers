@@ -5,6 +5,7 @@ import {t} from './i18n.js';
 import {V, draw, go} from './ui.js';
 import {count} from './stats.js';
 import {APP} from './platform.js';
+import {listenBack} from './android.js';
 import {backupNative, restoreNative} from './native.js';
 import {cloud, onCloud, pushSave, startCloud, wasSignedIn} from './cloud.js';
 
@@ -21,6 +22,7 @@ onCloud(async c=>{
   }else if(c.status==='out'&&!onDevice()){toDevice();return go('home')}
   if(['parent','profiles','home'].includes(V.screen))draw();
 });
+listenBack(()=>V,(a,v)=>ACT[a](v));
 if(APP)restoreNative().then(()=>{start({});backupNative(S)});
 else if(typeof window!=='undefined'){
   window.claude?.hot?.snapshot?.(()=>S);

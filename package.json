@@ -8,9 +8,11 @@
     "start": "python3 -m http.server 8080",
     "build:www": "node scripts/build-www.mjs",
     "ios:setup": "npm install && npm run build:www && npx cap add ios --packagemanager SPM && npx @capacitor/assets generate --ios",
-    "ios": "npm install && npm run build:www && npx cap sync ios && npx cap open ios"
+    "ios": "npm install && npm run build:www && npx cap sync ios && npx cap open ios",
+    "android": "npm install && npm run build:www && npx cap sync android && npx cap open android"
   },
   "dependencies": {
+    "@capacitor/android": "^8.0.0",
     "@capacitor/core": "^8.0.0",
     "@capacitor/ios": "^8.0.0",
     "@capacitor/preferences": "^8.0.0"
