@@ -238,6 +238,27 @@ button:focus-visible{outline:4px solid var(--grape);outline-offset:3px}
 .offerbar small{opacity:.75}
 .offer .perks{text-align:start;margin:.4em 0 .8em;padding-inline-start:1.2em;line-height:1.5}
 .offer .price{font-size:1.6rem;margin:.3em 0 .6em}.offer .price small{font-size:.9rem;opacity:.8}
+/* pet care: the pet grows in size, and its art gains a scarf, a medal and sparkles */
+.hero .pet.g1{font-size:.47em}.hero .pet.g2{font-size:.52em}.hero .pet.g3{font-size:.57em;inset-inline-end:-.75em}
+.item .e.grown{font-size:2.2rem;margin:.1em 0 .35em}
+.special.care{background:#d9f7e8}
+.carebox{padding:8px 16px 10px;gap:6px}
+.carepet{position:relative;height:8.6rem;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1rem;line-height:1;font-size:4.2rem}
+.carepet.g1{font-size:5rem}.carepet.g2{font-size:5.8rem}.carepet.g3{font-size:6.6rem}
+.carepet .cp{display:inline-block;transform-origin:50% 90%}
+.carepet.yum .cp{animation:yum .5s .45s}
+@keyframes yum{30%{transform:scale(1.06,.95)}65%{transform:scale(.98,1.04)}}
+.carepet .treat{position:absolute;bottom:.4rem;left:50%;margin-left:-.6em;font-size:2.6rem;opacity:0;animation:treat .75s ease-in}
+@keyframes treat{0%{opacity:0;transform:translateY(34px)}30%,60%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-18px) scale(.5)}}
+.grow{display:flex;width:100%;align-items:center;justify-content:center;gap:4px 10px;flex-wrap:wrap;font-weight:600}
+.grow>:last-child{flex-basis:100%}
+.meter{width:110px;height:18px;border:3px solid var(--ink);border-radius:999px;background:#fff;overflow:hidden;display:block}
+.meter i{display:block;height:100%;background:var(--coral);transition:width .4s}
+.caremsg{min-height:2.7em;display:grid;place-items:center;line-height:1.3}
+.petrow{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
+.petrow .btn{flex:none;font-size:1.7rem;padding:4px 10px 8px;line-height:1}.petrow .btn[aria-pressed="true"]{background:var(--sun)}
+.items.three{grid-template-columns:repeat(3,1fr)}
+.items.three .item{position:relative;min-height:112px}.items.three .hearts{position:absolute;top:5px;right:7px;font-size:.85rem;font-weight:700}.items.three small{font-weight:600}
 /* Tablets held upright: scale the game up so it fills the screen and small hands can hit the buttons. */
 @media (min-width:760px) and (min-height:1000px){#app{zoom:1.15}}
 @media (min-width:960px) and (min-height:1200px){#app{zoom:1.42}}

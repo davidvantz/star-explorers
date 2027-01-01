@@ -713,6 +713,13 @@ const DRAW = {
   clock12: () => svg(`<circle cx="50" cy="50" r="40" fill="#fff" ${ln}/><path d="M50 50 V20 M50 50 V30" ${ln} stroke-width="5"/>` + Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<circle cx="${(50 + Math.sin(a) * 32).toFixed(1)}" cy="${(50 - Math.cos(a) * 32).toFixed(1)}" r="${i % 3 ? 1.6 : 3}" fill="${INK}"/>`; }).join('') + `<circle cx="50" cy="50" r="4" fill="#ff5a4d"/>`),
   sunset: () => svg(`<rect x="6" y="6" width="88" height="88" rx="18" fill="#ffb48a" ${ln}/><circle cx="50" cy="62" r="20" fill="#ffd84d"/><path d="M6 62 H94 V76 Q94 94 76 94 H24 Q6 94 6 76 Z" fill="#7a5cff"/><path d="M14 62 V40 H26 V62 M32 62 V30 H46 V62 M56 62 V44 H66 V62 M72 62 V34 H86 V62" fill="#5a4f8c"/><rect x="6" y="6" width="88" height="88" rx="18" fill="none" ${ln}/>`),
   bcard: () => badge('?', '#9b85ff', 56),
+  /* pet care */
+  petbowl: () => svg(`<circle cx="30" cy="42" r="9" fill="#c98a4b" ${ln}/><circle cx="48" cy="34" r="10" fill="#dba05f" ${ln}/><circle cx="68" cy="41" r="9" fill="#c98a4b" ${ln}/><path d="M12 48 H88 L80 82 Q79 86 75 86 H25 Q21 86 20 82 Z" fill="#6ec6ff" ${ln}/><path d="M50 76 C38 68 39 59 45 59 Q49 59 50 63 Q51 59 55 59 C61 59 62 68 50 76 Z" fill="#fff"/>`),
+  fruitbowl: () => svg(`<circle cx="32" cy="40" r="13" fill="#ff6b5e" ${ln}/><path d="M32 27 Q33 20 39 18" ${thin}/><circle cx="66" cy="42" r="12" fill="#ff9b2f" ${ln}/><path d="M42 48 Q40 18 60 12 Q58 34 62 48 Z" fill="#ffd84d" ${ln}/><path d="M12 48 H88 Q84 84 50 86 Q16 84 12 48 Z" fill="#3ccf91" ${ln}/><path d="M25 60 Q30 73 42 77" stroke="#b6f2d6" stroke-width="4" stroke-linecap="round" fill="none"/>`),
+  petcake: () => svg(`<path d="M18 52 H82 V80 Q82 88 74 88 H26 Q18 88 18 80 Z" fill="#dba05f" ${ln}/><path d="M18 52 Q18 36 34 36 H66 Q82 36 82 52 Q82 62 74 62 Q68 62 66 56 Q62 66 54 66 Q46 66 44 57 Q40 62 33 62 Q18 62 18 52 Z" fill="#ff9ccf" ${ln}/><path d="M39 27 H61" stroke="${INK}" stroke-width="17"/><circle cx="38" cy="22" r="7" fill="#fff6e3" ${ln}/><circle cx="38" cy="32" r="7" fill="#fff6e3" ${ln}/><circle cx="62" cy="22" r="7" fill="#fff6e3" ${ln}/><circle cx="62" cy="32" r="7" fill="#fff6e3" ${ln}/><path d="M39 27 H61" stroke="#fff6e3" stroke-width="10"/><circle cx="32" cy="76" r="3" fill="#fff6e3"/><circle cx="50" cy="78" r="3" fill="#fff6e3"/><circle cx="68" cy="75" r="3" fill="#fff6e3"/>`),
+  yarn: () => svg(`<path d="M70 76 Q84 92 94 78" fill="none" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M70 76 Q84 92 94 78" fill="none" stroke="#9b85ff" stroke-width="3.5" stroke-linecap="round"/><circle cx="46" cy="50" r="36" fill="#9b85ff" ${ln}/><path d="M16 38 Q46 30 76 62 M12 54 Q40 46 62 80 M26 22 Q62 24 82 48 M38 15 Q20 44 32 82 M58 17 Q44 32 42 46" fill="none" stroke="#6a4fe0" stroke-width="3.5" stroke-linecap="round"/>`),
+  bathduck: () => svg(`<path d="M12 52 Q20 58 32 56 Q48 50 62 56 Q80 58 90 46 Q94 86 54 88 Q12 88 12 52 Z" fill="#ffd84d" ${ln}/><circle cx="36" cy="36" r="22" fill="#ffd84d" ${ln}/><path d="M18 36 Q4 34 4 42 Q8 50 22 46 Z" fill="#ff9a3c" ${ln}/><ellipse cx="33" cy="31" rx="3.6" ry="4.6" fill="${INK}"/><circle cx="34.2" cy="29.4" r="1.4" fill="#fff"/><path d="M50 68 Q64 82 78 64" ${thin}/>`),
+  petbed: () => svg(`<ellipse cx="50" cy="62" rx="44" ry="26" fill="#ff8fa3" ${ln}/><ellipse cx="50" cy="55" rx="30" ry="14" fill="#fff3e3" ${ln}/><path d="M22 66 Q50 84 78 66" fill="none" ${ln}/><path d="M50 62 C40 56 41 48 46 48 Q49 48 50 51 Q51 48 54 48 C59 48 60 56 50 62 Z" fill="#ff6b5e"/>`),
   warning: () => svg(`<path d="M50 8 L94 86 H6 Z" fill="#ffd25c" ${ln} stroke-linejoin="round"/><path d="M50 34 V60" ${ln} stroke-width="8"/><circle cx="50" cy="73" r="5" fill="${INK}"/>`),
   lockkey: () => svg(`<path d="M24 46 V34 Q24 16 42 16 Q60 16 60 34 V46" fill="none" ${ln} stroke-width="7"/><path d="M24 46 V34 Q24 16 42 16 Q60 16 60 34 V46" fill="none" stroke="#c9d3e6" stroke-width="3"/><rect x="12" y="44" width="60" height="44" rx="10" fill="#ffc83d" ${ln}/><circle cx="42" cy="62" r="5" fill="${INK}"/><path d="M42 64 V74" ${ln} stroke-width="4"/><circle cx="80" cy="30" r="10" fill="#c9a14a" ${ln} stroke-width="3"/><path d="M80 40 V74 M80 60 H88 M80 68 H86" ${ln} stroke-width="4"/>`),
 };
@@ -795,4 +802,17 @@ function artFor(cat, id, emoji) {
 /** The item's picture: its own drawing, or the drawing for its emoji, otherwise the emoji itself. */
 const pic = (cat, it) => artFor(cat, it[0], it[1]) || it[1];
 
-export { DRAW, EMOJI, MAP, artFor, artify, pic };
+/** What a pet wears as it grows: a scarf, then a star medal, then golden sparkles. Stage 0 is the plain pet. */
+function petPic(it, stage = 0) {
+  const art = pic('pet', it);
+  if (!stage || !art.endsWith('</svg>')) return art;
+  const spark = (x, y, r) => { const k = r * 0.32;
+    return `<path d="M${x} ${y - r} L${x + k} ${y - k} L${x + r} ${y} L${x + k} ${y + k} L${x} ${y + r} L${x - k} ${y + k} L${x - r} ${y} L${x - k} ${y - k} Z" fill="#ffd84d" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`; };
+  const scarf = `<path d="M20 80 Q50 98 80 80 L83 90 Q50 110 17 90 Z" fill="#ff6b5e" ${ln}/>`
+    + (stage < 2 ? `<path d="M66 96 L62 112 L74 108 L80 113 L78 91 Z" fill="#ff6b5e" ${ln}/>` : '');
+  const medal = `<circle cx="50" cy="101" r="12" fill="#ffc83d" ${ln}/><path d="M50 93 L52.4 98.3 L58 99 L53.9 102.9 L55 108.5 L50 105.7 L45 108.5 L46.1 102.9 L42 99 L47.6 98.3 Z" fill="#fff"/>`;
+  const extra = scarf + (stage > 1 ? medal : '') + (stage > 2 ? spark(6, 24, 13) + spark(95, 30, 11) + spark(84, 6, 8) : '');
+  return art.slice(0, -6) + extra + '</svg>';
+}
+
+export { petPic, DRAW, EMOJI, MAP, artFor, artify, pic };

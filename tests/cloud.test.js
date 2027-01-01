@@ -59,7 +59,7 @@ test('sign in, add children, sync a save, then delete everything', async () => {
   assert.equal(cloud.status, 'in');
   assert.equal(cloud.user.uid, 'u1');
 
-  const a = await addProfile('  Noam ', { coins: 10, stars: {}, own: { hero: ['fox'] }, eq: { hero: 'fox' } });
+  const a = await addProfile('  Noam ', { coins: 10, stars: {}, own: { hero: ['fox'], pet: ['chick'] }, eq: { hero: 'fox' }, care: { chick: { f: 7, t: ['yarn'] } } });
   const b = await addProfile('Naya', { coins: 0, stars: {}, own: { hero: ['fox'] }, eq: { hero: 'fox' } });
   assert.equal(a.name, 'Noam');
   assert.equal(fb.db.families.u1.profiles.length, 2);
@@ -74,6 +74,7 @@ test('sign in, add children, sync a save, then delete everything', async () => {
   const merged = await openProfile(a.id, { coins: 25, stars: { 'jungle-3': 2 }, own: { hero: ['fox', 'lion'] }, eq: { hero: 'lion' } });
   assert.equal(cloud.active, a.id);
   assert.equal(merged.coins, 25);
+  assert.deepEqual(merged.care, { chick: { f: 7, t: ['yarn'] } }, 'pet growth follows the child to this device');
   assert.deepEqual(merged.own.hero.sort(), ['fox', 'lion']);
 
   pushSave({ ...merged, coins: 40 }, 10_000);

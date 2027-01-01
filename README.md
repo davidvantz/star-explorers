@@ -32,6 +32,18 @@ A learning web game for kids aged 4–8, in Hebrew and English. Fun first, with 
 
 Heroes, pets, hats, rides, toys, magic effects, room decor (up to 6 items on the home screen) and home backgrounds. Items are Common, Rare, Epic or Legendary; Legendary items also need stars. There is a surprise egg (a random new item) and a daily 40% deal.
 
+**Pet care**
+
+In the shop, a child can buy food and toys for any pet they own. Each gives the pet hearts, and hearts make it grow: little, bigger, big, star pet. Every 10 coins is one heart. Rules and prices are in `src/pet.js`.
+
+| Food | Coins | Hearts | | Toy (kept, then free to play with) | Coins | Hearts |
+|---|---|---|---|---|---|---|
+| Biscuits | 10 | 1 | | Yarn | 30 | 3 |
+| Fruit | 20 | 2 | | Duck | 40 | 4 |
+| Cake | 40 | 4 | | Cozy bed | 60 | 6 |
+
+Stages open at 5, 15 and 30 hearts (50, 150 and 300 coins in all). Pets never get sad, sick or smaller, time away changes nothing, and a fully grown pet takes no more food, so no coins are wasted.
+
 **For grown-ups**
 
 Progress is saved in the browser on this device only. There are no accounts and no tracking. Erasing progress needs a math question and a 3-second hold.
@@ -49,6 +61,7 @@ Plain ES modules, no build step and no dependencies. Browsers load `src/main.js`
 | `src/questions.js` | Question generators for every stage type |
 | `src/ui.js` | Screens and shop logic |
 | `src/game.js` | Playing a stage, coins, actions behind every button |
+| `src/pet.js` | Pet care: food, toys, growth stages |
 | `src/audio.js` | Sound effects and spoken questions |
 | `src/fx.js`, `src/art.js` | Animations and the drawn (SVG) art |
 | `src/sync.js` | Pure helpers for cloud saves (merge, names, keys) |
@@ -62,7 +75,7 @@ A parent opens **For grown-ups**, answers the math question and signs in with Go
 
 - Firebase project: `star-explorers`. The web config in `src/cloud.js` is public by design; the rules protect the data.
 - Data: `families/{uid}` holds the profile list, `families/{uid}/profiles/{id}` holds one child's save. Up to 4 children.
-- Two devices: stars and owned items are merged (best of both), never lost.
+- Two devices: stars, owned items and pet growth are merged (best of both), never lost.
 - Setup: Google sign-in on, authorized domain `davidvantz.github.io`, and the contents of `firestore.rules` published under Firestore → Rules.
 - Parents can delete the account and all data from the same screen.
 - `privacy.html` is the privacy policy (Hebrew and English), linked from "For grown-ups". Update its date when what is stored changes.

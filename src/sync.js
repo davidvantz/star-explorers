@@ -17,7 +17,7 @@ const newId = () => 'p' + Date.now().toString(36) + Math.random().toString(36).s
 /**
  * Merge two saves of the same child, for example this device and the cloud.
  * Nothing earned on either side is lost: best stars per stage, every owned item and sticker,
- * the higher coin count. Settings and what the hero is wearing come from `local`.
+ * the higher coin count, every pet's growth and toys. Settings and what the hero is wearing come from `local`.
  */
 function mergeSaves(local, remote) {
   if (!remote) return local || null;
@@ -29,6 +29,15 @@ function mergeSaves(local, remote) {
   m.own = { ...(remote.own || {}) };
   for (const [c, ids] of Object.entries(local.own || {})) m.own[c] = [...new Set([...(m.own[c] || []), ...ids])];
   m.stickers = [...new Set([...(remote.stickers || []), ...(local.stickers || [])])];
+  // Only when a side has pet care, so saves from before it stay exactly as they were.
+  if (local.care || remote.care) {
+    const a = local.care || {}, b = remote.care || {};
+    m.care = {};
+    for (const id of new Set([...Object.keys(b), ...Object.keys(a)])) {
+      const x = a[id] || {}, y = b[id] || {};
+      m.care[id] = { f: Math.max(x.f || 0, y.f || 0), t: [...new Set([...(y.t || []), ...(x.t || [])])] };
+    }
+  }
   return m;
 }
 
