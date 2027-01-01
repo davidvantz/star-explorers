@@ -21,7 +21,7 @@ function backFrom(V) {
     case 'play': return ['quit'];
     case 'result': return ['world', V.wi];
     case 'world': return ['go', 'map'];
-    case 'egg': return ['go', 'shop'];
+    case 'egg': case 'care': return ['go', 'shop'];
     default: return ['go', 'home'];
   }
 }

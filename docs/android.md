@@ -85,7 +85,7 @@ This applies if your account is **personal** and was **created after 13 November
 | Data safety | No data collected, no data shared |
 | Advertising ID | Not used |
 
-Merge the privacy page change that came with this guide before you submit: the page used to name only iPhone and iPad.
+Before you submit, check that the app section of the privacy page doesn't name only iPhone and iPad.
 
 ### 5. What choosing children means
 
