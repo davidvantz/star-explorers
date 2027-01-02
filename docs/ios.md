@@ -77,7 +77,7 @@ Add yourself as an internal tester, install TestFlight on your phone, and let ch
 | Age rating | See below |
 | App Privacy | "No, we do not collect data from this app" |
 | Privacy Policy URL | `https://davidvantz.github.io/star-explorers/privacy.html` |
-| Support URL | A page that shows a real way to contact you, such as an email address. Apple asks for this, so the GitHub issues page alone may not be enough |
+| Support URL | English: `https://davidvantz.github.io/star-explorers/privacy.html#contact`, Hebrew: the same with `#contact-he`. Apple wants a page with real contact details, and this one shows the email address |
 | Copyright | `2027` and your full name |
 | Content rights | No third-party content |
 | Price | Free |
