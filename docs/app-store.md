@@ -1,8 +1,10 @@
 # App Store listing
 
-Ready to paste into App Store Connect. Apple's limits: name 30, subtitle 30, promotional text 170, keywords 100, description 4000 characters.
+Ready to paste into App Store Connect. Apple's limits: name 30, subtitle 30, promotional text 170 and description 4000 characters. Keywords are limited to 100 **bytes**, and a Hebrew letter takes 2 bytes, so the Hebrew list is short. Each keyword must be longer than two characters.
 
-If you do **not** choose the Kids category, don't add words like "for kids" or "for children" to the name, subtitle or keywords. Apple reserves them for that category.
+The listing doesn't promise "no ads", because ads are planned for a later version.
+
+We don't choose the Kids category (see [ios.md](ios.md)), so don't add words like "for kids" or "for children" to the name, subtitle or keywords. Apple reserves them for that category.
 
 ## English
 
@@ -10,7 +12,7 @@ If you do **not** choose the Kids category, don't add words like "for kids" or "
 
 **Subtitle:** Numbers, letters & fun worlds
 
-**Promotional text:** Explore 7 worlds, solve 81 stages and collect heroes, pets and rides. In Hebrew and English, with no ads and no sign-in.
+**Promotional text:** Explore 7 worlds, solve 81 stages and collect heroes, pets and rides. In Hebrew and English, with no sign-in and no internet needed.
 
 **Keywords:** learning,counting,math,alphabet,hebrew,shapes,memory,clock,preschool,first grade,educational,puzzle
 
@@ -28,7 +30,7 @@ SEVEN WORLDS, 81 STAGES
 • Nature Island: animals and nature
 
 PLAY, EARN, COLLECT
-Every stage gives stars, and stars open new worlds. Correct answers earn coins for the shop: heroes, pets, hats, rides, toys and decorations. Coins are only earned by playing. They can't be bought.
+Every stage gives stars, and stars open new worlds. From the fourth stage of each world, correct answers also earn coins for the shop: heroes, pets, hats, rides, toys and decorations. Coins are only earned by playing. They can't be bought.
 
 MADE FOR SMALL PLAYERS
 • Questions are read aloud, so reading isn't needed to start
@@ -37,7 +39,6 @@ MADE FOR SMALL PLAYERS
 • Hebrew and English, switch at any time
 
 PARENTS CAN RELAX
-• No ads
 • No in-app purchases
 • No account and no data collection
 • Works without internet
@@ -51,9 +52,9 @@ Progress is saved on the device.
 
 **כותרת משנה:** מספרים, אותיות ועולמות של כיף
 
-**טקסט קידומי:** 7 עולמות, 81 שלבים והמון גיבורים, חיות וכלי רכב לאסוף. בעברית ובאנגלית, בלי פרסומות ובלי הרשמה.
+**טקסט קידומי:** 7 עולמות, 81 שלבים והמון גיבורים, חיות וכלי רכב לאסוף. בעברית ובאנגלית, בלי הרשמה ובלי צורך באינטרנט.
 
-**מילות מפתח:** לימוד,חשבון,ספירה,אותיות,אלף בית,אנגלית,צורות,זיכרון,שעון,גן,כיתה א,חינוכי,משחק
+**מילות מפתח:** חשבון,ספירה,אותיות,אנגלית,צורות,זיכרון,שעון,חינוכי
 
 **תיאור:**
 
@@ -69,7 +70,7 @@ Progress is saved on the device.
 • אי הטבע: חיות וטבע
 
 משחקים, מרוויחים ואוספים
-כל שלב מזכה בכוכבים, והכוכבים פותחים עולמות חדשים. על תשובות נכונות מקבלים מטבעות לחנות: גיבורים, חיות מחמד, כובעים, כלי רכב, צעצועים וקישוטים. מטבעות מרוויחים רק במשחק, ואי אפשר לקנות אותם בכסף.
+כל שלב מזכה בכוכבים, והכוכבים פותחים עולמות חדשים. מהשלב הרביעי בכל עולם מקבלים על תשובות נכונות גם מטבעות לחנות: גיבורים, חיות מחמד, כובעים, כלי רכב, צעצועים וקישוטים. מטבעות מרוויחים רק במשחק, ואי אפשר לקנות אותם בכסף.
 
 מתאים לשחקנים קטנים
 • השאלות מוקראות בקול, אז לא צריך לדעת לקרוא כדי להתחיל
@@ -78,7 +79,6 @@ Progress is saved on the device.
 • עברית ואנגלית, אפשר להחליף בכל רגע
 
 שקט להורים
-• בלי פרסומות
 • בלי רכישות באפליקציה
 • בלי חשבון ובלי איסוף מידע
 • עובד בלי אינטרנט
