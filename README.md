@@ -105,3 +105,7 @@ The tests check every stage type in both languages: one right answer per questio
 ## Deploy
 
 GitHub Pages deploys `main` from the repository root. There is no build step.
+
+## Android app
+
+The Android project is in `android/`. With Android Studio installed, run `npm run android`. See [docs/android.md](docs/android.md). Same app mode as the iPhone app.

@@ -1,6 +1,7 @@
 // Star Explorers: audio
 import {S} from './state.js';
 import {go} from './ui.js';
+import {hushAndroid, speakAndroid} from './android.js';
 
 let AC,audioReady=false,VOICES=[];
 /* Phones only allow sound after a tap, and iPhones mute Web Audio when the silent switch is on. */
@@ -22,10 +23,11 @@ function tone(f,d=.15,type='sine',when=0,vol=.16){if(!S.sound)return;try{const a
   const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+.01+when;o.type=type;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.setValueAtTime(vol,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g);g.connect(ac.destination);o.start(s);o.stop(s+d+.02)}catch(e){}}
 const sfx={ok(){tone(660,.12);tone(880,.2,'sine',.1)},bad(){tone(170,.22,'triangle')},tap(){tone(440,.06)},buy(){tone(784,.1);tone(1175,.28,'sine',.1)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.22,'sine',i*.13))}};
 let speakT;
-function speak(txt){if(!S.sound||!txt||!window.speechSynthesis)return;try{
+function speak(txt){if(!S.sound||!txt)return;if(speakAndroid(txt,S.lang==='he'?'he-IL':'en-US')||!window.speechSynthesis)return;try{
   const lang=S.lang==='he'?'he-IL':'en-US',u=new SpeechSynthesisUtterance(txt),v=voiceFor(lang);u.lang=v?v.lang:lang;if(v)u.voice=v;u.rate=.9;
   clearTimeout(speakT);const busy=speechSynthesis.speaking||speechSynthesis.pending;if(busy)speechSynthesis.cancel();
   const go=()=>{try{speechSynthesis.resume();speechSynthesis.speak(u)}catch(e){}};
   if(busy)speakT=setTimeout(go,120);else go()}catch(e){}}
+function hush(){hushAndroid();try{speechSynthesis.cancel()}catch(e){}}
 
-export {AC, VOICES, audioReady, getAC, loadVoices, sfx, speak, speakT, tone, unlockAudio, voiceFor};
+export {AC, VOICES, audioReady, getAC, hush, loadVoices, sfx, speak, speakT, tone, unlockAudio, voiceFor};
