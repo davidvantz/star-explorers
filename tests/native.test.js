@@ -30,3 +30,15 @@ test('a wiped localStorage is restored, an existing one is kept', async () => {
   backupNative({ coins: 9 });
   assert.equal(native.get(LS), '{"coins":9}');
 });
+
+test('pet growth survives a wiped localStorage in the app', async () => {
+  const state = await import('../src/state.js');
+  const { feed, hearts } = await import('../src/pet.js');
+  state.load({ coins: 50, own: { hero: ['fox'], pet: ['chick'] }, eq: { hero: 'fox', pet: 'chick' } });
+  assert.equal(feed('chick', 'fruit'), 'ok');
+  backupNative(state.S);
+  localStorage.clear();
+  assert.equal(await restoreNative(), true);
+  state.load({});
+  assert.equal(hearts('chick'), 2);
+});
