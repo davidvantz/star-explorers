@@ -10,7 +10,8 @@ import {freshQ} from './questions.js';
 import {DEF, S, WELCOME, item, load, readKey, save, storeKey, totalStars, useKey} from './state.js';
 import {addProfile, cloud, deleteAccount, flushSave, openProfile, removeProfile, renameProfile, signIn, signOut, startCloud} from './cloud.js';
 import {profileKey} from './sync.js';
-import {R, V, dayDeal, draw, eggPool, equip, go, purchase, setBg, setV, updCoins} from './ui.js';
+import {FOOD, TOYS, feed, giveToy, stageOf} from './pet.js';
+import {R, V, carePet, dayDeal, draw, eggPool, equip, go, purchase, setBg, setV, updCoins} from './ui.js';
 import {pick, rnd, sample, shuffle} from './util.js';
 
 let G=null;
@@ -92,11 +93,20 @@ const ACT={
   else if(S.coins>=it[2])purchase(cat,it,it[2]);
   else{V.msg=t('poor',it[2]-S.coins);sfx.bad()}
   save();draw();if(!had&&S.own[cat].includes(v))celebrate(`[data-a="buy"][data-v="${v}"]`)},
+ care(){sfx.tap();if(!carePet())return go('shop',{tab:'pet',msg:t('care_none')});go('pet')},
+ carepet(v){if(!S.own.pet.includes(v))return;S.eq.pet=v;V.pet=v;V.msg='';sfx.tap();save();draw()},
+ feed(v){const it=carePet();if(it)cared(it[0],FOOD.find(x=>x[0]===v),feed,'care_yum')},
+ toy(v){const it=carePet();if(it)cared(it[0],TOYS.find(x=>x[0]===v),giveToy,'care_fun')},
  deal(){const d=dayDeal();V.msg='';if(!d)return;if(S.coins<d.price){V.msg=t('poor',d.price-S.coins);sfx.bad()}else{purchase(d.c,d.it,d.price);V.tab=d.c;save();draw();return celebrate(`[data-a="buy"][data-v="${d.it[0]}"]`)}save();draw()},
  egg(){const pool=eggPool();V.msg='';if(!pool.length){sfx.bad();return go('shop',{tab:V.tab,msg:t('egg_none')})}
   if(S.coins<EGG){V.msg=t('poor',EGG-S.coins);sfx.bad();return go('shop',{tab:V.tab,msg:V.msg})}
   const got=pick(pool);purchase(got[0],got[1],EGG);save();go('egg',{got,tab:got[0]})}
 };
+/* Give the pet one food or toy, then show how it liked it. Nothing is charged unless the pet can use it. */
+function cared(id,x,give,liked){if(!x)return;const before=stageOf(id),r=give(id,x[0]),now=stageOf(id),grew=now>before;
+  if(r==='ok'||r==='play'){V.treat=x[1];V.msg=grew?t('care_grew',t('pg'+now)):t(liked);grew?sfx.win():r==='ok'?sfx.buy():sfx.tap();if(r==='ok')save()}
+  else{V.msg=r==='poor'?t('poor',x[2]-S.coins):t('care_'+r);sfx.tap()}
+  draw();if(grew&&typeof document!=='undefined'&&document.querySelector)burst(document.querySelector('.carepet'),350)}
 function armHold(){const b=document.getElementById('hold'),f=document.getElementById('holdfill');if(!b)return;let t0=0,raf=0;
   const stop=()=>{cancelAnimationFrame(raf);t0=0;f.style.width='0%'};
   const step=ts=>{if(!t0)t0=ts;const p=Math.min(1,(ts-t0)/3000);f.style.width=(p*100)+'%';if(p>=1){holdDone();return}raf=requestAnimationFrame(step)};
